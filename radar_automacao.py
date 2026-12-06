@@ -40,6 +40,9 @@ DOMINIOS = (
     "distrito.me", "conexo.solutions", "dasa.com.br", "tupy.com.br", "ache.com.br",
     "innovationlatam.com", "mininglab.com.br", "natura.com.br", "elo.com.br", "fundinnovation.dev",
     "tetrapak.com", "fundacaolemann.org.br", "institutoayrtonsenna.org.br", "terracotta.ventures",
+    "acate.com.br", "startupsc.com.br", "midihub.com.br", "blog.youtube", "hotmilk.pucpr.br",
+    "fiemglab.com.br", "brdelabs.com.br", "institutocaldeira.org.br", "baita.ac",
+    "abstartups.com.br", "anprotec.org.br", "softex.br", "artemisia.org.br",
 )
 FONTES = (
     ("Finep Tecnologias Digitais — fonte oficial", "https://www.finep.gov.br/e/chamada-publica/222684/755485"),
@@ -65,7 +68,7 @@ sem_data_final=true somente para inscrições abertas sem data final definida.
 Não confunda newsletter, banco genérico de contatos ou "em breve" com seleção aberta.
 Não use sem_data_final para ignorar uma data vencida. Em notícias antigas sem
 situação atual verificável, inscricoes_abertas=false.
-fonte_responsavel também pode ser notícia do próprio responsável sobre sua chamada.
+fonte_responsavel também pode ser notícia do próprio responsável ou co-realizador sobre sua chamada (ex.: programas.sebraestartups.com.br, acate.com.br, startupsc.com.br, blog oficial de empresa co-realizadora).
 fonte_responsavel=true somente para página/documento do responsável pela
 chamada, executor ou plataforma oficial de inscrição. Notícias de terceiros,
 apresentações gerais, agregadores e cópias de documentos não são fonte oficial.
@@ -204,6 +207,8 @@ def _links_oficiais_no_html(url, ctype, conteudo, titulo_alvo=None):
         h_alvo = host(alvo)
         if not h_alvo or any(h_alvo.endswith(s) for s in ("facebook.com", "instagram.com", "linkedin.com", "youtube.com", "twitter.com", "x.com", "whatsapp.com")):
             continue
+        if re.search(r"politica[-_]?de[-_]?privacidade|politica[-_]?privacidade|privacidade|termos[-_]?de[-_]?uso|lgpd|cookies|ouvidoria|login|cadastro", alvo, re.I):
+            continue
         rotulo_limpo = normalizar(re.sub(r"<[^>]+>", " ", rotulo))
         alvo_norm = normalizar(alvo)
         eh_pdf = bool(re.search(r"\.pdf(?:\?|$)", alvo, re.I))
@@ -229,7 +234,7 @@ def _resolver(r, con, url, d, total, ctype=None, conteudo=None):
                 return True
 
     # 2º Passo: busca na web (Tavily com fallback automático para DuckDuckGo)
-    if _resolucoes >= 12:
+    if _resolucoes >= 35:
         return False
     chave = r.os.getenv("TAVILY_API_KEY")
     if not chave and not hasattr(r, "buscar_ddg"):

@@ -354,6 +354,52 @@
       "url": "https://cubo.network/",
       "tipo": "listagem",
       "max_links": 25
+    },
+    {
+      "nome": "CapitaAI — Radar de Editais Abertos para Startups",
+      "url": "https://capitaai.com.br/editais-abertos/para-startup",
+      "tipo": "listagem",
+      "max_links": 40,
+      "seguir_links_externos": true
+    },
+    {
+      "nome": "MeuFomento — Central de Editais de Fomento",
+      "url": "https://meufomento.com.br/editais",
+      "tipo": "listagem",
+      "max_links": 40,
+      "seguir_links_externos": true
+    },
+    {
+      "nome": "Startup SC / Rede MIDIHUB — Programas e Editais",
+      "url": "https://www.startupsc.com.br/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "ACATE — Chamadas e Editais para Startups",
+      "url": "https://www.acate.com.br/noticias/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "Hub Goiás — Programa GovTech (CPSI)",
+      "url": "https://hubgoias.org/govtech-2/",
+      "tipo": "listagem",
+      "max_links": 25,
+      "seguir_links_externos": true
+    },
+    {
+      "nome": "Hub Goiás — Programas e Editais (GovTech, E-Goiás, Eleve)",
+      "url": "https://hubgoias.org/",
+      "tipo": "listagem",
+      "max_links": 30
+    },
+    {
+      "nome": "Alerta de Editais — Radar de Oportunidades para Startups",
+      "url": "https://alertaeditais.com.br/",
+      "tipo": "listagem",
+      "max_links": 30,
+      "seguir_links_externos": true
     }
   ],
   "programas": [
@@ -680,7 +726,8 @@
       "edital insurtech seguros sandbox SUSEP startups inovação Brasil {ano}",
       "edital foodtech alimentos bebidas proteínas alternativas startups Brasil {ano}",
       "edital martech adtech marketing publicidade dados startups Brasil {ano}",
-      "desafio aceleração construtech engenharia construção civil startups Brasil {ano}"
+      "desafio aceleração construtech engenharia construção civil startups Brasil {ano}",
+      "edital CPSI contratação pública solução inovadora startups Brasil {ano}"
     ],
     "links_por_resultado": 3
   },

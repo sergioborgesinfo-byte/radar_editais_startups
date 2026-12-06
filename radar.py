@@ -72,7 +72,7 @@ def _agora():
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 CHAVES = re.compile(
-    r"edital|editais|chamada|chamamento|sele[cç][aã]o|inscri[cç][oõ]es|fomento|subven[cç][aã]o|incuba|acelera|desafio|pr[eê]mio|concurso|oportunidade|programa|ciclo|residente|associad|parque|spin-?off|base\s+tecnol[oó]gica|fintech|insurtech|edtech|healthtech|medtech|biotech|femtech|agtech|agritech|foodtech|logtech|retailtech|martech|adtech|proptech|construtech|govtech|cleantech|greentech|energytech|climatetech|legaltech|lawtech|hrtech|mediatech|sportstech|sportech|fashiontech|traveltech|deeptech|sandbox|hackathon|open\s+innovation",
+    r"edital|editais|chamada|chamamento|sele[cç][aã]o|inscri[cç][oõ]es|fomento|subven[cç][aã]o|incuba|acelera|desafio|pr[eê]mio|concurso|oportunidade|programa|ciclo|residente|associad|parque|spin-?off|base\s+tecnol[oó]gica|fintech|insurtech|edtech|healthtech|medtech|biotech|femtech|agtech|agritech|foodtech|logtech|retailtech|martech|adtech|proptech|construtech|govtech|cpsi|cleantech|greentech|energytech|climatetech|legaltech|lawtech|hrtech|mediatech|sportstech|sportech|fashiontech|traveltech|deeptech|sandbox|hackathon|open\s+innovation",
     re.I,
 )
 
@@ -172,6 +172,12 @@ def para_texto(ctype, conteudo):
     return re.sub(r"\n{3,}", "\n\n", sopa.get_text("\n", strip=True))
 
 
+IGNORAR_URL = re.compile(
+    r"politica[-_]?de[-_]?privacidade|politica[-_]?privacidade|privacidade|termos[-_]?de[-_]?uso|lgpd|cookies|trabalhe[-_]?conosco|fale[-_]?conosco|ouvidoria|login|signin|cadastro|sitemap|wp-login|/feed/?$",
+    re.I,
+)
+
+
 def candidatos(fonte):
     """Devolve as URLs a processar para uma fonte."""
     if fonte.get("tipo") == "pagina":
@@ -185,7 +191,7 @@ def candidatos(fonte):
     achados = [fonte["url"]]  # a própria página também pode ser um edital
     for a in sopa.find_all("a", href=True):
         href = urljoin(fonte["url"], a["href"]).split("#")[0]
-        if not href.startswith("http"):
+        if not href.startswith("http") or IGNORAR_URL.search(href):
             continue
         mesmo_site = urlparse(href).netloc == urlparse(fonte["url"]).netloc
         aceita_externo = bool(fonte.get("seguir_links_externos")) and not urlparse(href).netloc.lower().endswith(SOCIAIS + RUIDO)
@@ -198,8 +204,10 @@ def candidatos(fonte):
 
 
 # ---------- extração com IA ----------
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
+GEMINI_FALLBACKS = ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash")
 _ultima_chamada = [0.0]
+_modelos_pausados = {}  # modelo -> timestamp até quando está em cooldown após HTTP 429
 
 
 def _limpar_json(bruto):
@@ -208,35 +216,56 @@ def _limpar_json(bruto):
 
 
 def extrair_gemini(texto, url, chave):
-    """Extração pelo Gemini (plano gratuito do Google AI Studio)."""
+    """Extração pelo Gemini (plano gratuito do Google AI Studio) com troca automática de modelo e proteção contra travamento por HTTP 429."""
     corpo = {
         "systemInstruction": {"parts": [{"text": PROMPT.replace("{hoje}", agora().date().isoformat())}]},
         "contents": [{"role": "user", "parts": [{"text": f"URL: {url}\n\nTEXTO:\n{texto[:MAX_CHARS]}"}]}],
         "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
     }
-    for tentativa in range(4):
-        espera = 7 - (time.time() - _ultima_chamada[0])  # respeita o limite por minuto
-        if espera > 0:
-            time.sleep(espera)
-        _ultima_chamada[0] = time.time()
-        r = requests.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
-            headers={"x-goog-api-key": chave, "Content-Type": "application/json"},
-            json=corpo,
-            timeout=90,
-        )
-        if r.status_code == 429 or 500 <= r.status_code <= 599:
-            codigo = r.status_code
-            r.close()
-            if tentativa < 3:
-                time.sleep((20 if codigo == 429 else 5) * (tentativa + 1))
-                continue
-            raise RuntimeError(f"Gemini indisponível após 4 tentativas (HTTP {codigo}); a página será tentada na próxima execução")
-        r.raise_for_status()
-        partes = r.json()["candidates"][0]["content"]["parts"]
-        time.sleep(3)
-        return _limpar_json("".join(x.get("text", "") for x in partes))
-    raise RuntimeError("limite gratuito do Gemini atingido; a página será tentada de novo na próxima execução")
+    agora_ts = time.time()
+    modelos = list(dict.fromkeys([GEMINI_MODEL, *GEMINI_FALLBACKS]))
+    disponiveis = [m for m in modelos if _modelos_pausados.get(m, 0) <= agora_ts]
+    if not disponiveis:
+        raise RuntimeError("Cota gratuita do Gemini temporariamente esgotada em todos os modelos (HTTP 429); pulando sem travar")
+
+    ultimo_codigo = None
+    for modelo in disponiveis:
+        for tentativa in range(2):
+            espera = 5 - (time.time() - _ultima_chamada[0])  # respeita o limite por minuto
+            if espera > 0:
+                time.sleep(espera)
+            _ultima_chamada[0] = time.time()
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+                headers={"x-goog-api-key": chave, "Content-Type": "application/json"},
+                json=corpo,
+                timeout=90,
+            )
+            if r.status_code == 404:
+                r.close()
+                _modelos_pausados[modelo] = time.time() + 3600
+                break
+            if r.status_code == 429:
+                ultimo_codigo = 429
+                r.close()
+                if tentativa == 0:
+                    time.sleep(8)
+                    continue
+                # Coloca este modelo em pausa por 10 min e tenta o próximo modelo de fallback imediatamente
+                _modelos_pausados[modelo] = time.time() + 600
+                break
+            if 500 <= r.status_code <= 599:
+                ultimo_codigo = r.status_code
+                r.close()
+                if tentativa == 0:
+                    time.sleep(5)
+                    continue
+                break
+            r.raise_for_status()
+            partes = r.json()["candidates"][0]["content"]["parts"]
+            time.sleep(2)
+            return _limpar_json("".join(x.get("text", "") for x in partes))
+    raise RuntimeError(f"Gemini indisponível nos modelos disponíveis (HTTP {ultimo_codigo or 429}); a página será tentada na próxima execução")
 
 
 def extrair(texto, url):

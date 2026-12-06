@@ -3,18 +3,18 @@ import re
 from datetime import datetime
 
 MESES = {
-    'janeiro': 1, 'jan': 1,
-    'fevereiro': 2, 'fev': 2,
-    'março': 3, 'marco': 3, 'mar': 3,
-    'abril': 4, 'abr': 4,
-    'maio': 5, 'mai': 5,
-    'junho': 6, 'jun': 6,
-    'julho': 7, 'jul': 7,
-    'agosto': 8, 'ago': 8,
-    'setembro': 9, 'set': 9,
-    'outubro': 10, 'out': 10,
-    'novembro': 11, 'nov': 11,
-    'dezembro': 12, 'dez': 12
+    'janeiro': 1, 'january': 1, 'jan': 1,
+    'fevereiro': 2, 'february': 2, 'fev': 2, 'feb': 2,
+    'março': 3, 'marco': 3, 'march': 3, 'mar': 3,
+    'abril': 4, 'april': 4, 'abr': 4, 'apr': 4,
+    'maio': 5, 'may': 5, 'mai': 5,
+    'junho': 6, 'june': 6, 'jun': 6,
+    'julho': 7, 'july': 7, 'jul': 7,
+    'agosto': 8, 'august': 8, 'ago': 8, 'aug': 8,
+    'setembro': 9, 'september': 9, 'set': 9, 'sep': 9, 'sept': 9,
+    'outubro': 10, 'october': 10, 'out': 10, 'oct': 10,
+    'novembro': 11, 'november': 11, 'nov': 11,
+    'dezembro': 12, 'december': 12, 'dez': 12, 'dec': 12
 }
 
 REGEX_MESES = '|'.join(sorted(MESES.keys(), key=len, reverse=True))
@@ -46,6 +46,17 @@ def extrair_datas_regex(trecho, texto_apoio="", ano_padrao=None):
     padrao_extenso_ano = rf'\b(\d{{1,2}})[º°]?\s+(?:de\s+)?({REGEX_MESES})\.?\s+(?:de\s+)?(\d{{4}})\b'
     for match in re.finditer(padrao_extenso_ano, trecho, re.IGNORECASE):
         dia, mes_nome, ano = match.groups()
+        mes_num = MESES.get(mes_nome.lower().rstrip('.'))
+        if mes_num:
+            try:
+                datas.append(datetime(int(ano), int(mes_num), int(dia)))
+            except ValueError:
+                pass
+
+    # Padrão 2b (inglês): December 1, 2026 ou Dec 15th, 2026
+    padrao_en_ano = rf'\b({REGEX_MESES})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{4}})\b'
+    for match in re.finditer(padrao_en_ano, trecho, re.IGNORECASE):
+        mes_nome, dia, ano = match.groups()
         mes_num = MESES.get(mes_nome.lower().rstrip('.'))
         if mes_num:
             try:
