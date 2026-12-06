@@ -34,7 +34,12 @@ DOMINIOS = (
     "fleury.com.br", "iaf.gov", "institutoacp.org.br", "microsoft.com", "neoventures.global",
     "nvidia.com", "senai.br", "portaldaindustria.com.br", "sesi.org.br", "shell.com.br",
     "rockstart.com", "unknowngroup.com", "vivo.com.br", "wayra.com.br", "wayra.com",
-    "acolab.com.br", "aevoinnovate.net", "fundacionmapfre.com.br", "curitiba.pr.gov.br",
+    "acolab.com.br", "acolabam.com.br", "aevoinnovate.net", "fundacionmapfre.com.br", "curitiba.pr.gov.br",
+    "fenasbac.com.br", "bcb.gov.br", "eretz.bio", "inovahc.com.br", "agtechgarage.com",
+    "pulsehub.com.br", "embrapa.br", "brazillab.org.br", "vedacitlabs.com.br", "cubo.network",
+    "distrito.me", "conexo.solutions", "dasa.com.br", "tupy.com.br", "ache.com.br",
+    "innovationlatam.com", "mininglab.com.br", "natura.com.br", "elo.com.br", "fundinnovation.dev",
+    "tetrapak.com", "fundacaolemann.org.br", "institutoayrtonsenna.org.br", "terracotta.ventures",
 )
 FONTES = (
     ("Finep Tecnologias Digitais — fonte oficial", "https://www.finep.gov.br/e/chamada-publica/222684/755485"),

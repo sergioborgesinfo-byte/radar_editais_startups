@@ -273,19 +273,85 @@
     },
     {
       "nome": "Wayra Brasil / Vivo — Inovação Aberta e Chamadas",
-      "url": "https://wayra.com.br/",
+      "url": "https://br.wayra.com/",
       "tipo": "listagem",
       "max_links": 25
     },
     {
       "nome": "ArcelorMittal Açolab — Inovação Aberta com Startups",
-      "url": "https://acolab.com.br/",
+      "url": "https://www.acolabam.com.br/",
       "tipo": "listagem",
       "max_links": 25
     },
     {
       "nome": "AEVO — Desafios e Programas de Inovação Aberta",
       "url": "https://aevo.com.br/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "Fenasbac Next — Aceleração Fintech e Open Finance",
+      "url": "https://next.fenasbac.com.br/",
+      "tipo": "listagem",
+      "max_links": 20
+    },
+    {
+      "nome": "Eretz.bio (Hospital Albert Einstein) — Healthtech e Biotech",
+      "url": "https://www.eretz.bio/programas/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "InovaHC (Hospital das Clínicas USP) — Inovação em Saúde",
+      "url": "https://inovahc.com.br/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "Embrapa — Chamadas Públicas e Inovação Aberta Agtech",
+      "url": "https://www.embrapa.br/chamadas-publicas",
+      "tipo": "listagem",
+      "max_links": 30
+    },
+    {
+      "nome": "AgTech Garage — Hub de Inovação Agtech e Foodtech",
+      "url": "https://www.agtechgarage.com/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "Pulse Hub (Raízen) — Desafios Agtech, Energia e Logtech",
+      "url": "https://pulsehub.com.br/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "BrazilLAB — Hub de Aceleração GovTech",
+      "url": "https://brazillab.org.br/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "Vedacit Labs — Aceleração Construtech e Proptech",
+      "url": "https://www.vedacitlabs.com.br/",
+      "tipo": "listagem",
+      "max_links": 20
+    },
+    {
+      "nome": "Conexo (Randoncorp) — Inovação Aberta Logtech e Indústria",
+      "url": "https://conexo.solutions/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "CEMIG Inova — Chamadas Públicas de Inovação e Energia",
+      "url": "https://inova.cemig.com.br/",
+      "tipo": "listagem",
+      "max_links": 25
+    },
+    {
+      "nome": "Cubo Itaú — Programas e Desafios Setoriais (Fintech, Retail, Health, Agro)",
+      "url": "https://cubo.network/",
       "tipo": "listagem",
       "max_links": 25
     }
@@ -405,7 +471,7 @@
     },
     {
       "nome": "CEMIG — Chamada de Inovação Aberta e P&D Startups",
-      "url": "https://www.cemig.com.br/inovacao/",
+      "url": "https://inova.cemig.com.br/",
       "busca": "CEMIG edital chamada inovação aberta startups P&D",
       "dominios": [
         "cemig.com.br"
@@ -432,10 +498,10 @@
     },
     {
       "nome": "Wayra / Vivo Ventures — Seleção de Startups",
-      "url": "https://wayra.com.br/",
+      "url": "https://br.wayra.com/",
       "busca": "Wayra Vivo seleção chamada inovação aberta startups Brasil",
       "dominios": [
-        "wayra.com.br",
+        "wayra.com",
         "vivo.com.br"
       ]
     },
@@ -482,13 +548,57 @@
       ]
     },
     {
+      "nome": "LIFT Challenge / Fenasbac Next — Fintechs e Inovação Financeira",
+      "url": "https://next.fenasbac.com.br/",
+      "busca": "Fenasbac Next OR LIFT Challenge Banco Central edital fintech startups inscrições",
+      "dominios": [
+        "fenasbac.com.br",
+        "bcb.gov.br"
+      ]
+    },
+    {
+      "nome": "BrazilLAB — Aceleração e Desafios GovTech",
+      "url": "https://brazillab.org.br/",
+      "busca": "BrazilLAB edital chamada aceleração govtech startups inscrições",
+      "dominios": [
+        "brazillab.org.br"
+      ]
+    },
+    {
+      "nome": "Eretz.bio / InovaHC — Aceleração e Desafios Healthtech",
+      "url": "https://www.eretz.bio/programas/",
+      "busca": "Eretz.bio OR InovaHC edital aceleração healthtech saúde startups inscrições",
+      "dominios": [
+        "eretz.bio",
+        "inovahc.com.br"
+      ]
+    },
+    {
+      "nome": "AgTech Garage / Pulse / Embrapa — Desafios Agtech e Foodtech",
+      "url": "https://www.embrapa.br/chamadas-publicas",
+      "busca": "Embrapa OR AgTech Garage OR Pulse Raízen edital agtech agritech startups inscrições",
+      "dominios": [
+        "embrapa.br",
+        "agtechgarage.com",
+        "pulsehub.com.br"
+      ]
+    },
+    {
+      "nome": "Vedacit Labs — Aceleração Construtech e Proptech",
+      "url": "https://www.vedacitlabs.com.br/",
+      "busca": "Vedacit Labs edital aceleração construtech proptech startups inscrições",
+      "dominios": [
+        "vedacitlabs.com.br"
+      ]
+    },
+    {
       "nome": "SAA Aquário",
       "ativo": false,
       "busca": "SAA Aquário startups programa chamada"
     }
   ],
   "busca_aberta": {
-    "por_execucao": 10,
+    "por_execucao": 14,
     "resultados": 10,
     "consultas": [
       "aceleradora startups inscrições abertas Brasil {ano}",
@@ -541,7 +651,26 @@
       "\"Wayra\" OR \"Vivo\" OR \"Claro\" OR \"inovabra\" OR \"ArcelorMittal\" desafio startups inscrições {ano}",
       "\"Grupo Fleury\" OR \"NeoVentures\" OR \"AEVO\" OR \"Embratur\" desafio inovação aberta startups {ano}",
       "\"Banco do Nordeste\" OR \"Fundeci\" OR \"Instituto ACP\" OR \"Inter-American Foundation\" edital inovação {ano}",
-      "\"Microsoft for Startups\" OR \"NVIDIA Inception\" programa benefícios créditos startups Brasil"
+      "\"Microsoft for Startups\" OR \"NVIDIA Inception\" programa benefícios créditos startups Brasil",
+      "edital fintech insurtech open finance startups inscrições Brasil {ano}",
+      "programa aceleração desafio fintech bancos pagamentos Brasil {ano}",
+      "edital edtech educação inovação tecnologia startups inscrições Brasil {ano}",
+      "chamada aceleração desafio edtech ensino aprendizagem Brasil {ano}",
+      "edital healthtech medtech biotech saúde startups inscrições Brasil {ano}",
+      "desafio inovação aberta hospital saúde healthtech Brasil {ano}",
+      "edital agtech agritech foodtech agronegócio startups inscrições Brasil {ano}",
+      "programa aceleração desafio agtech agro inovação Brasil {ano}",
+      "edital logtech logística supply chain mobilidade startups inscrições Brasil {ano}",
+      "edital retailtech varejo e-commerce martech startups inscrições Brasil {ano}",
+      "edital proptech construtech construção civil imobiliário startups inscrições Brasil {ano}",
+      "edital govtech setor público cidades inteligentes startups inscrições Brasil {ano}",
+      "edital cleantech energytech climatetech transição energética startups inscrições Brasil {ano}",
+      "edital legaltech lawtech regtech compliance startups inscrições Brasil {ano}",
+      "edital hrtech recursos humanos futuro do trabalho startups inscrições Brasil {ano}",
+      "edital indústria 4.0 hardtech manufatura robótica startups inscrições Brasil {ano}",
+      "edital traveltech turismo hospitalidade startups inscrições Brasil {ano}",
+      "edital sandbox regulatório inovação aberta startups Brasil {ano}",
+      "edital deeptech inteligência artificial cibersegurança startups inscrições Brasil {ano}"
     ],
     "links_por_resultado": 3
   },
@@ -688,7 +817,18 @@
       "startups missão empresarial feira exposição rodada negócios Brasil",
       "startups bolsas benefícios créditos nuvem programas Brasil",
       "site:gestaoclick.com.br/blog oportunidades startup",
-      "\"Conexão Startup Indústria\" programa startups"
+      "\"Conexão Startup Indústria\" programa startups",
+      "fintech insurtech edital chamada aceleração desafio Brasil {ano}",
+      "edtech educação edital chamada aceleração desafio Brasil {ano}",
+      "healthtech medtech biotech edital chamada aceleração desafio Brasil {ano}",
+      "agtech agritech foodtech edital chamada aceleração desafio Brasil {ano}",
+      "logtech logística mobilidade edital chamada aceleração desafio Brasil {ano}",
+      "retailtech varejo martech edital chamada aceleração desafio Brasil {ano}",
+      "proptech construtech imobiliário edital chamada aceleração desafio Brasil {ano}",
+      "govtech setor público edital chamada aceleração desafio Brasil {ano}",
+      "cleantech energytech climatetech edital chamada aceleração desafio Brasil {ano}",
+      "legaltech lawtech hrtech edital chamada aceleração desafio Brasil {ano}",
+      "sandbox regulatório BCB CVM SUSEP ANEEL ANATEL startups {ano}"
     ],
     "urls": [
       {

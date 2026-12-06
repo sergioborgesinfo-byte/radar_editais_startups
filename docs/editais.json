@@ -20,14 +20,17 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "healthtech"
+   "fintech",
+   "edtech",
+   "healthtech",
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "BNDES Finame - Máquinas 4.0",
@@ -50,14 +53,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "AÇOLAB VENTURES - Arcelor Mittal",
@@ -87,7 +90,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "INOVA + PARCERIA EMBRAPII E BNDES - TRANSFORMAÇÃO DIGITAL",
@@ -110,15 +113,17 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "healthtech",
    "agritech_bio",
-   "healthtech"
+   "proptech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "INOVA + PARCERIA EMBRAPII E BNDES - NOVOS BIOCOMBUSTÍVEIS",
@@ -141,6 +146,9 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "agritech_bio",
+   "logtech",
+   "cleantech",
    "impacto_esg"
   ],
   "perfis": [],
@@ -148,7 +156,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "PROGRAMA BNDES – MAIS INOVAÇÃO",
@@ -171,14 +179,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech",
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "BNDES - CRÉDITO INOVAÇÃO DIRETO",
@@ -208,7 +217,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "INOVA + PARCERIA EMBRAPII E BNDES - MATERIAIS AVANÇADOS",
@@ -231,14 +240,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Banco do Nordeste – Inovacred",
@@ -261,14 +270,14 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Finep Inovacred 4.0",
@@ -291,14 +300,15 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "ia_deeptech",
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "FINEP – AQUISIÇÃO INOVADORA",
@@ -321,14 +331,16 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "healthtech"
+   "healthtech",
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Plataforma Inovação para a Indústria - MOVER: Aliança Industrial",
@@ -351,7 +363,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech"
   ],
   "perfis": [
    "exige_contrapartida",
@@ -361,7 +373,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "INOVA + PARCERIA EMBRAPII E BNDES - ECONOMIA CIRCULAR",
@@ -384,14 +396,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "agritech_bio"
+   "cleantech",
+   "impacto_esg"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Plataforma Inovação para a Indústria - MOVER: Alianças de Startups, Pequenas e/ou Médias Empresas",
@@ -414,7 +427,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech"
   ],
   "perfis": [
    "exige_contrapartida",
@@ -424,17 +437,17 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
-  "t": "Batch #36 - WOW Aceleradora",
+  "t": "Batch #36 - Inscrição, WOW Aceleradora",
   "o": "WOW Aceleradora",
   "tipo": "Aceleração",
   "est": "Qualquer",
   "v": 500000.0,
   "prazo": "2026-12-13",
   "d": 7,
-  "desc": "Programa de aceleração Batch #36 da WOW Aceleradora com investimento inicial de até R$ 500K por equity em rodada futura.",
+  "desc": "Investimento inicial de até R$ 500K e programa de aceleração para startups de todos os estados do Brasil.",
   "link": "https://www.wow.ac/inscricao",
   "n": 1,
   "r": 0,
@@ -507,7 +520,8 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "healthtech"
+   "healthtech",
+   "ia_deeptech"
   ],
   "perfis": [
    "ict_pesquisa",
@@ -517,7 +531,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "BASF - AGROSTART",
@@ -540,14 +554,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "agritech_bio"
+   "agritech_bio",
+   "logtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "EMBRAPII e Sebrae: Inovação para os Pequenos Negócios e Startups",
@@ -577,7 +592,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Parceria Sebrae e Embrapii",
@@ -607,7 +622,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Silicon Valley Spring 2027",
@@ -670,6 +685,38 @@
   "verificacao_valida_ate": "2026-12-15T23:59:59.999-03:00"
  },
  {
+  "t": "PIPE Jornada Tecnológica Indústria do Futuro – Fase 1",
+  "o": "FAPESP",
+  "tipo": "Subvenção",
+  "est": "Qualquer",
+  "v": 0,
+  "prazo": "2026-12-09",
+  "d": 3,
+  "desc": "Programa PIPE da FAPESP voltado para inovação na Indústria do Futuro - Fase 1.",
+  "link": "https://fapesp.br/chamadas/",
+  "n": 1,
+  "r": 0,
+  "revisar": 0,
+  "status": "aberto",
+  "requisitos": "Empresas inovadoras e startups elegíveis para o programa PIPE FAPESP na área de inovação.",
+  "ufs": [
+   "SP"
+  ],
+  "exige_cnpj": false,
+  "aceita_pf": true,
+  "setores": [
+   "geral"
+  ],
+  "perfis": [
+   "mestre_doutor"
+  ],
+  "validado_automaticamente": true,
+  "validado_manualmente": false,
+  "sem_data_final": false,
+  "prazo_iso": "2026-12-09T23:59:59.999-03:00",
+  "verificacao_valida_ate": "2026-12-09T23:59:59.999-03:00"
+ },
+ {
   "t": "NEO VENTURES - CAPITAL",
   "o": "NEOVENTURES",
   "tipo": "Aceleração",
@@ -690,14 +737,47 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
+ },
+ {
+  "t": "InovaCAR - Soluções para o Futuro do Cadastro Ambiental Rural",
+  "o": "MGI - FBDS - Enap - Impact Hub",
+  "tipo": "Inovação aberta",
+  "est": "Qualquer",
+  "v": 0,
+  "prazo": "2027-01-22",
+  "d": 47,
+  "desc": "InovaCAR - Soluções para o Futuro do Cadastro Ambiental Rural. Inscrições até 22/01/2027.",
+  "link": "https://desafios.enap.gov.br/",
+  "n": 1,
+  "r": 0,
+  "revisar": 0,
+  "status": "aberto",
+  "requisitos": "Startups, Institutos de Ciência e Tecnologia ou pessoas que querem construir soluções inovadoras para o Cadastro Ambiental Rural.",
+  "ufs": [
+   "NACIONAL"
+  ],
+  "exige_cnpj": false,
+  "aceita_pf": true,
+  "setores": [
+   "agritech_bio",
+   "govtech",
+   "impacto_esg"
+  ],
+  "perfis": [],
+  "validado_automaticamente": true,
+  "validado_manualmente": false,
+  "sem_data_final": false,
+  "prazo_iso": "2027-01-22T23:59:59.999-03:00",
+  "verificacao_valida_ate": "2027-01-22T23:59:59.999-03:00"
  },
  {
   "t": "Apoio a projetos de PD&I para a Base Industrial da Defesa",
@@ -727,7 +807,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Inova + Parceria EMBRAPII e BNDES - Bioeconomia Florestal",
@@ -760,7 +840,40 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
+ },
+ {
+  "t": "CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA",
+  "o": "FAPEMIG - Fundação de Amparo à Pesquisa do Estado de Minas Gerais",
+  "tipo": "Inovação aberta",
+  "est": "Qualquer",
+  "v": 0,
+  "prazo": "2026-12-09",
+  "d": 3,
+  "desc": "Resolução de desafios públicos por meio de inovação aberta, promovida pela FAPEMIG.",
+  "link": "https://fapemig.br/pt/chamadas/",
+  "n": 1,
+  "r": 0,
+  "revisar": 0,
+  "status": "aberto",
+  "requisitos": "Empresas, ICT e pesquisadores para resolução de desafios públicos por meio de inovação aberta em Minas Gerais.",
+  "ufs": [
+   "MG"
+  ],
+  "exige_cnpj": false,
+  "aceita_pf": true,
+  "setores": [
+   "govtech"
+  ],
+  "perfis": [
+   "ict_pesquisa",
+   "mestre_doutor"
+  ],
+  "validado_automaticamente": true,
+  "validado_manualmente": false,
+  "sem_data_final": false,
+  "prazo_iso": "2026-12-09T23:59:59.999-03:00",
+  "verificacao_valida_ate": "2026-12-09T23:59:59.999-03:00"
  },
  {
   "t": "Processo Seletivo para o Programa de Residência em Inovação NIDUS",
@@ -823,7 +936,37 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
+ },
+ {
+  "t": "SELEÇÃO PÚBLICA MCTI/FINEP/FNDCT - Subvenção Econômica à Inovação em Fluxo Contínuo – Finep COOPERAMAIS Brasil Tecnologias – Empresas",
+  "o": "Finep",
+  "tipo": "Subvenção",
+  "est": "Qualquer",
+  "v": 0,
+  "prazo": "2027-04-30",
+  "d": 145,
+  "desc": "Concessão de subvenção econômica para o desenvolvimento de produtos ou processos inovadores, promovendo o desenvolvimento da agroindústria nacional.",
+  "link": "https://www.finep.gov.br/l/1060720",
+  "n": 1,
+  "r": 0,
+  "revisar": 0,
+  "status": "aberto",
+  "requisitos": "Empresas com foco no desenvolvimento de produtos ou processos inovadores, visando a segurança alimentar e nutricional da população brasileira.",
+  "ufs": [
+   "NACIONAL"
+  ],
+  "exige_cnpj": false,
+  "aceita_pf": true,
+  "setores": [
+   "geral"
+  ],
+  "perfis": [],
+  "validado_automaticamente": true,
+  "validado_manualmente": false,
+  "sem_data_final": false,
+  "prazo_iso": "2027-04-30T23:59:59.999-03:00",
+  "verificacao_valida_ate": "2027-04-30T23:59:59.999-03:00"
  },
  {
   "t": "NATURA - STARTUPS",
@@ -846,6 +989,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "retailtech",
    "impacto_esg"
   ],
   "perfis": [],
@@ -853,7 +997,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Selo Cubo",
@@ -885,37 +1029,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
- },
- {
-  "t": "SELEÇÃO PÚBLICA MCTI/FINEP/FNDCT - Subvenção Econômica à Inovação em Fluxo Contínuo – Finep COOPERAMAIS Brasil Tecnologias – Empresas",
-  "o": "Finep",
-  "tipo": "Subvenção",
-  "est": "Qualquer",
-  "v": 0,
-  "prazo": "2027-04-30",
-  "d": 145,
-  "desc": "Concessão de subvenção econômica para o desenvolvimento de produtos ou processos inovadores, promovendo o desenvolvimento da agroindústria nacional.",
-  "link": "https://www.finep.gov.br/l/1060720",
-  "n": 1,
-  "r": 0,
-  "revisar": 0,
-  "status": "aberto",
-  "requisitos": "Empresas com foco no desenvolvimento de produtos ou processos inovadores, visando a segurança alimentar e nutricional da população brasileira.",
-  "ufs": [
-   "NACIONAL"
-  ],
-  "exige_cnpj": false,
-  "aceita_pf": true,
-  "setores": [
-   "agritech_bio"
-  ],
-  "perfis": [],
-  "validado_automaticamente": true,
-  "validado_manualmente": false,
-  "sem_data_final": false,
-  "prazo_iso": "2027-04-30T23:59:59.999-03:00",
-  "verificacao_valida_ate": "2027-04-30T23:59:59.999-03:00"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Banco do Nordeste – FNE Proinfra",
@@ -945,7 +1059,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "FNE Inovação",
@@ -968,14 +1082,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Fund for Innovation in Development (FID) - Prepare Grant",
@@ -1005,7 +1119,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Programa de Investimento Rural Ventures",
@@ -1028,15 +1142,18 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "ia_deeptech",
-   "agritech_bio"
+   "fintech",
+   "agritech_bio",
+   "logtech",
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Wayra Ventures",
@@ -1059,14 +1176,17 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "healthtech"
+   "fintech",
+   "edtech",
+   "healthtech",
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "CHAMADA PROSPECTIVA CONTÍNUA PARA PORTFÓLIO FINATEC E APOIADAS",
@@ -1098,7 +1218,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Programa Amplia",
@@ -1122,6 +1242,7 @@
   "aceita_pf": true,
   "setores": [
    "healthtech",
+   "legaltech_hr",
    "impacto_esg"
   ],
   "perfis": [],
@@ -1129,7 +1250,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "TIVIT Labs",
@@ -1159,7 +1280,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "MINING LAB CHANNEL",
@@ -1189,7 +1310,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Programa Elo Conecta",
@@ -1212,7 +1333,8 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "fintech",
+   "legaltech_hr"
   ],
   "perfis": [
    "equipe_dedicada"
@@ -1221,38 +1343,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
- },
- {
-  "t": "InovaCAR - Soluções para o Futuro do Cadastro Ambiental Rural",
-  "o": "MGI - FBDS - Enap - Impact Hub",
-  "tipo": "Inovação aberta",
-  "est": "Qualquer",
-  "v": 0,
-  "prazo": "2027-01-22",
-  "d": 47,
-  "desc": "Soluções para o Futuro do Cadastro Ambiental Rural no âmbito da plataforma Desafios ENAP.",
-  "link": "https://desafios.enap.gov.br/propor-solução/",
-  "n": 1,
-  "r": 0,
-  "revisar": 0,
-  "status": "aberto",
-  "requisitos": "Startups, Institutos de Ciência e Tecnologia ou pessoas que queiram construir soluções para impactar a realidade do país.",
-  "ufs": [
-   "NACIONAL"
-  ],
-  "exige_cnpj": false,
-  "aceita_pf": true,
-  "setores": [
-   "agritech_bio",
-   "impacto_esg"
-  ],
-  "perfis": [],
-  "validado_automaticamente": true,
-  "validado_manualmente": false,
-  "sem_data_final": false,
-  "prazo_iso": "2027-01-22T23:59:59.999-03:00",
-  "verificacao_valida_ate": "2027-01-22T23:59:59.999-03:00"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Startups Dasa",
@@ -1282,7 +1373,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Soluções circulares para um ciclo de vida prolongado de ativos",
@@ -1305,6 +1396,8 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
+   "cleantech",
+   "legaltech_hr",
    "impacto_esg"
   ],
   "perfis": [],
@@ -1312,7 +1405,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Programa Mover - Embrapii",
@@ -1335,7 +1428,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech"
   ],
   "perfis": [
    "exige_contrapartida"
@@ -1344,7 +1437,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "ANÁLISE DE DADOS PARA TOMADA DE DECISÃO EM ATENDIMENTO",
@@ -1374,7 +1467,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "ANÁLISE DE VOZ EM ATENDIMENTO",
@@ -1404,7 +1497,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "GAMIFICAÇÃO E GESTÃO DE CURVA DE APRENDIZAGEM",
@@ -1427,14 +1520,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "edtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "GESTÃO DE TREINAMENTO E CONHECIMENTO",
@@ -1457,14 +1550,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "edtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "GESTÃO PARA COMISSIONAMENTO DE RECRUTADORES",
@@ -1487,14 +1580,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "ia_deeptech"
+   "ia_deeptech",
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "IA PARA DETECÇÃO E RESOLUÇÃO DE FALHAS EM SERVIDORES (AUTO CURA)",
@@ -1524,7 +1618,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "IA PARA GANHO DE EFICIÊNCIA EM OBSERVALIDADE",
@@ -1554,7 +1648,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "IA PARA GEOLOCALIZAÇÃO E ROTEIRIZAÇÃO DE TECNICOS EM CAMPO",
@@ -1577,6 +1671,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "logtech",
    "ia_deeptech"
   ],
   "perfis": [],
@@ -1584,7 +1679,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "IA PARA MAIOR CONTROLE SOBRE ATIVOS DE TI",
@@ -1614,7 +1709,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "INTELIGÊNCIA DE DADOS PARA RH - PEOPLE ANALITYCS",
@@ -1637,14 +1732,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "ia_deeptech",
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "LATAM - STEFANINI GROUP – 87.CO",
@@ -1674,7 +1770,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "MICROSOFT FOR STARTUPS FOUNDERS",
@@ -1697,14 +1793,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "ACATE Startups",
@@ -1734,7 +1830,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "IFOOD DA QUEBRADA - SOLUÇÕES PARA DELIVERY",
@@ -1757,14 +1853,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech",
+   "retailtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "IFOOD MERCADO & GESTÃO LOGÍSITICA",
@@ -1787,14 +1884,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech",
+   "retailtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Plataforma de Patrocínios Claro",
@@ -1824,7 +1922,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Inovabra - Ambiente de Coinovação e Venture Capital do Bradesco",
@@ -1847,14 +1945,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "fintech",
+   "logtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Programa Nacional de Incubadoras Tecnológicas de Cooperativas Populares (Proninc) / 2026",
@@ -1864,19 +1963,20 @@
   "v": 0,
   "prazo": "2027-01-14",
   "d": 39,
-  "desc": "Seleção pública de propostas para apoio financeiro não reembolsável para o desenvolvimento de tecnologias e inovação social em economia solidária.",
+  "desc": "Apoio financeiro não reembolsável para desenvolvimento de tecnologias e inovação social em economia solidária por ICTs, ITCPs e NITs.",
   "link": "https://finep.gov.br/e/chamada-publica/222684/1057230",
   "n": 1,
   "r": 0,
   "revisar": 0,
   "status": "aberto",
-  "requisitos": "ICTs públicas e ICTs privadas sem fins lucrativos, por meio da atuação conjunta de Incubadoras Tecnológicas de Cooperativas Populares (ITCPs) e Núcleos de Inovação Tecnológica (NITs), voltados à economia solidária.",
+  "requisitos": "Instituições Científicas, Tecnológicas e de Inovação (ICTs) públicas ou privadas sem fins lucrativos, por meio de atuação conjunta de ITCP e NIT.",
   "ufs": [
    "NACIONAL"
   ],
-  "exige_cnpj": true,
-  "aceita_pf": false,
+  "exige_cnpj": false,
+  "aceita_pf": true,
   "setores": [
+   "ia_deeptech",
    "impacto_esg"
   ],
   "perfis": [
@@ -1909,6 +2009,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "legaltech_hr",
    "impacto_esg"
   ],
   "perfis": [],
@@ -1916,7 +2017,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Programa de Inovação Aberta Aché - Desafio Dados",
@@ -1939,14 +2040,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "healthtech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Subsídio de Desenvolvimento Comunitário",
@@ -1969,7 +2071,8 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech",
+   "impacto_esg"
   ],
   "perfis": [
    "exige_contrapartida"
@@ -1978,7 +2081,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Startup Competition 2027 | South Summit Madrid",
@@ -2038,7 +2141,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "PROCOMPI - Programa de Apoio à Competitividade das Micro e Pequenas Indústrias",
@@ -2061,6 +2164,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "ia_deeptech",
    "impacto_esg"
   ],
   "perfis": [],
@@ -2068,7 +2172,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "STARTUP TETRA PAK",
@@ -2091,14 +2195,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "agritech_bio"
+   "agritech_bio",
+   "retailtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "CHAMADA PÚBLICA FINEP MAIS INOVAÇÃO BRASIL\nRESÍDUOS – SANEAMENTO / MORADIA (MCTI/FINEP/FNDCT)",
@@ -2121,6 +2226,8 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "proptech",
+   "cleantech",
    "impacto_esg"
   ],
   "perfis": [
@@ -2130,7 +2237,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Finep Mais Inovação Brasil – Rodada 2 – Economia Circular e Cidades Sustentáveis (Arranjo em Rede)",
@@ -2153,7 +2260,8 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "proptech",
+   "impacto_esg"
   ],
   "perfis": [
    "ict_pesquisa"
@@ -2162,7 +2270,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Finep Mais Inovação Brasil – Rodada 2 – Transformação Mineral",
@@ -2185,7 +2293,7 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [
    "ict_pesquisa"
@@ -2194,7 +2302,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Finep Mais Inovação Brasil – Rodada 2 – Transição Energética",
@@ -2217,7 +2325,8 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "logtech",
+   "cleantech"
   ],
   "perfis": [
    "ict_pesquisa"
@@ -2226,7 +2335,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Finep Mais Inovação Brasil – Rodada 2: Subvenção para Inovação na Base Industrial de Defesa",
@@ -2256,7 +2365,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Finep/MCTI Inovações Radicais Setor Elétrico",
@@ -2279,7 +2388,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [
    "ict_pesquisa",
@@ -2289,7 +2398,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "MAIS INOVAÇÃO BRASIL - CADEIAS AGROINDUSTRIAIS SUSTENTÁVEIS",
@@ -2312,8 +2421,8 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "agritech_bio",
-   "healthtech"
+   "healthtech",
+   "agritech_bio"
   ],
   "perfis": [
    "exige_contrapartida"
@@ -2322,7 +2431,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Mais Inovação Brasil - Energias Renováveis",
@@ -2345,7 +2454,7 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [
    "ict_pesquisa",
@@ -2355,7 +2464,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "SELEÇÃO PÚBLICA MCTI/FINEP/FNDCT - Mais Inovação Brasil - Soberania e Defesa Nacional",
@@ -2378,7 +2487,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "govtech"
   ],
   "perfis": [
    "ict_pesquisa",
@@ -2388,7 +2497,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "SELEÇÃO PÚBLICA MCTI/FINEP/FNDCT - Programa de Apoio à Comercialização de Propriedade Intelectual",
@@ -2422,7 +2531,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "SELEÇÃO PÚBLICA MCTI/FINEP/FNDCT - SOLUÇÕES TECNOLÓGICAS PARA AUMENTO DA PRODUTIVIDADE NA AGRICULTURA FAMILIAR",
@@ -2445,14 +2554,14 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "agritech_bio"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "SELEÇÃO PÚBLICA MDIC/FINEP/MOVER - FINEP MOVER EMPRESARIAL",
@@ -2475,7 +2584,7 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "logtech"
   ],
   "perfis": [
    "exige_contrapartida",
@@ -2485,7 +2594,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Finep Mais Inovação Brasil – Subvenção para Projetos em Semicondutores (Arranjo em Rede)",
@@ -2508,7 +2617,7 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "ia_deeptech"
   ],
   "perfis": [
    "ict_pesquisa"
@@ -2517,40 +2626,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
- },
- {
-  "t": "CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA",
-  "o": "FAPEMIG - Fundação de Amparo à Pesquisa do Estado de Minas Gerais",
-  "tipo": "Inovação aberta",
-  "est": "Qualquer",
-  "v": 0,
-  "prazo": "2026-12-09",
-  "d": 3,
-  "desc": "Resolução de desafios públicos por meio de inovação aberta, promovendo a conexão com empresas e ICTs.",
-  "link": "https://fapemig.br/oportunidades/chamadas-e-editais?status=aberta",
-  "n": 1,
-  "r": 0,
-  "revisar": 0,
-  "status": "aberto",
-  "requisitos": "Empresas, ICT e Pesquisadores com foco em inovação e resolução de desafios públicos.",
-  "ufs": [
-   "MG"
-  ],
-  "exige_cnpj": false,
-  "aceita_pf": true,
-  "setores": [
-   "govtech"
-  ],
-  "perfis": [
-   "ict_pesquisa",
-   "mestre_doutor"
-  ],
-  "validado_automaticamente": true,
-  "validado_manualmente": false,
-  "sem_data_final": false,
-  "prazo_iso": "2026-12-09T23:59:59.999-03:00",
-  "verificacao_valida_ate": "2026-12-09T23:59:59.999-03:00"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio 1: Identificação de Padrões de Irregularidade na Medição de Energia",
@@ -2573,14 +2649,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio 2: Mapeamento de Cobertura de Celular e Topologia de Rede",
@@ -2603,14 +2680,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio 3: Identificação Proativa de Falta de Energia via Internet",
@@ -2633,14 +2710,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio 4: Apoio à Tomada de Decisão em Teses Jurídicas",
@@ -2663,14 +2741,16 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "ia_deeptech"
+   "cleantech",
+   "ia_deeptech",
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio 5: Eletrificação de Implementos Hidráulicos",
@@ -2693,14 +2773,16 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech",
+   "retailtech",
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio 6: Gestão Unificada de Programas de Inovação",
@@ -2723,14 +2805,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech",
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio 7: E-commerce de REC e Créditos de Carbono",
@@ -2753,14 +2836,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "retailtech",
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio 8: Confirmação de Restabelecimento de Energia",
@@ -2783,14 +2867,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech",
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Black Founders Fund Brasil",
@@ -2820,7 +2905,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Programa Ventures EPM - Fondo de Capital Privado I",
@@ -2843,6 +2928,10 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "logtech",
+   "proptech",
+   "cleantech",
+   "ia_deeptech",
    "impacto_esg"
   ],
   "perfis": [],
@@ -2850,7 +2939,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio Open Lab Petrobras - 3w: Machine Learning para Eventos em Poços",
@@ -2873,7 +2962,9 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech",
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [
    "ict_pesquisa"
@@ -2882,7 +2973,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio Open Lab Petrobras: Biblioteca CCP em Python para Compressores Centrífugos",
@@ -2905,14 +2996,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio Open Lab WAID - Wellbore Acoustic Image Database",
@@ -2935,7 +3027,10 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech",
+   "cleantech",
+   "ia_deeptech",
+   "legaltech_hr"
   ],
   "perfis": [
    "ict_pesquisa",
@@ -2945,7 +3040,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Inovação nos fluxos de processo de Compras",
@@ -2968,14 +3063,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "retailtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "ROSS - Desenvolvimento Colaborativo de Biblioteca Python para Análise Rotordinâmica",
@@ -2998,14 +3093,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "BibMon - Desenvolvimento Colaborativo de Pacote Python para Monitoramento de Processos",
@@ -3028,7 +3124,9 @@
   "exige_cnpj": true,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "healthtech",
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [
    "ict_pesquisa",
@@ -3038,7 +3136,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Economia Circular também é melhoria contínua",
@@ -3061,14 +3159,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech",
+   "impacto_esg"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "GeoSlicer - Plataforma para Visualização Digital de Rochas",
@@ -3091,14 +3190,14 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "FINEP -IOT",
@@ -3121,14 +3220,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "healthtech"
+   "healthtech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "FIP TRENDS - Fundo de Investimento em Transição Energética e Descarbonização",
@@ -3151,14 +3251,16 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "agritech_bio",
+   "logtech",
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Aprimorar fluxos de abastecimento da cadeia logística",
@@ -3181,14 +3283,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "DETECÇÃO DE NEMATÓIDES",
@@ -3218,7 +3320,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "FINEP EDUCAÇÃO",
@@ -3241,14 +3343,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "edtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Avaliação de tecnologias para aproveitamento das emissões de hidrocarbonetos em vents (Petrobras)",
@@ -3271,14 +3373,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desafio de Tecnologia: Eletrotermia para Aquecimento de Dutos na Petrobras",
@@ -3301,14 +3403,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "BNDES Microcrédito - Linha Mais Microcrédito",
@@ -3331,14 +3433,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "logtech",
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Petrobras no GitHub - Módulo Open Lab",
@@ -3361,14 +3464,16 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "logtech",
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "EDITAL Nº 07/2026-FACEPE PRÓ-STARTUPS: MULHERES QUE INOVAM",
@@ -3431,7 +3536,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Estudo de confiabilidade e diagnóstico de Sistema de Tocha, visando closed Flare",
@@ -3454,14 +3559,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "healthtech",
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "BNDES Crédito Serviços 4.0",
@@ -3484,14 +3590,17 @@
   "exige_cnpj": true,
   "aceita_pf": true,
   "setores": [
-   "agritech_bio"
+   "agritech_bio",
+   "proptech",
+   "ia_deeptech",
+   "legaltech_hr"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Programa NVIDIA Inception",
@@ -3514,14 +3623,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "fintech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "ANÁLISE DE DADOS EM SAÚDE",
@@ -3544,14 +3654,15 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "healthtech"
+   "healthtech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Apoio Direto à Inovação - Difusão Tecnológica para Inovação",
@@ -3574,14 +3685,14 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "FINEP SUSTENTABILIDADE",
@@ -3604,6 +3715,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "retailtech",
    "impacto_esg"
   ],
   "perfis": [],
@@ -3611,7 +3723,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Chamada Técnica SESI - INOVA MES: Estudos e Pesquisas em Modelos Sustentáveis de Saúde Suplementar",
@@ -3643,7 +3755,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Chamada Técnica SESI - Soluções em Saúde Mental para a Indústria",
@@ -3666,8 +3778,8 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "ia_deeptech",
-   "healthtech"
+   "healthtech",
+   "ia_deeptech"
   ],
   "perfis": [
    "pi_patente"
@@ -3676,7 +3788,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Desenvolvimento de Soluções em IA para Saúde do Trabalhador - SENAI/SESI",
@@ -3699,8 +3811,8 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "ia_deeptech",
-   "healthtech"
+   "healthtech",
+   "ia_deeptech"
   ],
   "perfis": [
    "ict_pesquisa"
@@ -3709,7 +3821,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "IFOOD LABS",
@@ -3732,14 +3844,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "retailtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Shell GameChanger",
@@ -3762,14 +3874,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Sebraetec",
@@ -3792,14 +3904,15 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "agritech_bio"
+   "agritech_bio",
+   "logtech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "FINEP Amazônia - Bioeconomia e Desenvolvimento Regional (Subvenção Econômica em Fluxo Contínuo)",
@@ -3837,7 +3950,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Horizon Europe (2028-2034)",
@@ -3860,6 +3973,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
+   "healthtech",
    "ia_deeptech"
   ],
   "perfis": [],
@@ -3867,7 +3981,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Radar de Soluções - Ciclo 4 - Quarto Trimestre 2026",
@@ -3890,7 +4004,7 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [
    "mestre_doutor"
@@ -3938,7 +4052,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "2ª edição do Desafio COB de Startups",
@@ -3991,7 +4105,7 @@
   "exige_cnpj": true,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [
    "ict_pesquisa",
@@ -4002,7 +4116,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Oferta Pública - Aletas Supressoras de Movimento Induzido por Vortex",
@@ -4025,14 +4139,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Oferta Pública - Dispositivo Ciclônico Gerador de Escoamento Anular",
@@ -4055,14 +4169,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Oferta Pública - Sistema Submarino de Despressurização por Recirculação",
@@ -4085,14 +4199,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Oferta Pública para Licenciamento: Equipamento Anti-incrustação para Válvula de Completação Inteligente",
@@ -4115,14 +4229,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Oferta Pública: Sensor de Impedância Elétrica para Escoamento Gás-Óleo",
@@ -4145,14 +4259,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Licenciamento de Tecnologia: Processo para Inibir a Formação de Gel em Petróleo",
@@ -4175,7 +4289,7 @@
   "exige_cnpj": true,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [
    "ict_pesquisa",
@@ -4185,7 +4299,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Oferta Pública - Licenciamento de Tecnologia de Separador Multifásico de Primeiro Estágio",
@@ -4208,14 +4322,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Oferta Pública: Método para Adequar Instalação de Produção Marítima",
@@ -4238,14 +4352,14 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "cleantech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Chamada Pública PRONINC 2026",
@@ -4300,7 +4414,8 @@
   "exige_cnpj": true,
   "aceita_pf": false,
   "setores": [
-   "geral"
+   "logtech",
+   "cleantech"
   ],
   "perfis": [
    "ict_pesquisa",
@@ -4310,7 +4425,7 @@
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  },
  {
   "t": "Climate Innovation Fund",
@@ -4333,13 +4448,14 @@
   "exige_cnpj": false,
   "aceita_pf": true,
   "setores": [
-   "impacto_esg"
+   "cleantech",
+   "ia_deeptech"
   ],
   "perfis": [],
   "validado_automaticamente": true,
   "validado_manualmente": false,
   "sem_data_final": true,
   "prazo_iso": null,
-  "verificacao_valida_ate": "2027-01-05T16:20:02.000Z"
+  "verificacao_valida_ate": "2027-01-05T13:47:34.000Z"
  }
 ]

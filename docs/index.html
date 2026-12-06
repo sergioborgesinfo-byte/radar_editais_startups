@@ -183,10 +183,17 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
           <label for="p-setor">Setor / Vertical principal</label>
           <select id="p-setor">
             <option value="geral">SaaS / B2B / B2C / Tecnologia Geral</option>
-            <option value="ia_deeptech">Inteligência Artificial / DeepTech / Ciência</option>
-            <option value="govtech">GovTech / Inovação Aberta & Setor Público</option>
-            <option value="agritech_bio">Agritech / Bioeconomia / Alimentos</option>
-            <option value="healthtech">Healthtech / Saúde / Biotecnologia</option>
+            <option value="fintech">Fintech / Insurtech / Serviços Financeiros</option>
+            <option value="edtech">Edtech / Educação & Capacitação</option>
+            <option value="healthtech">Healthtech / Medtech / Saúde & Biotech</option>
+            <option value="agritech_bio">Agtech / Agritech / Foodtech & Bioeconomia</option>
+            <option value="logtech">Logtech / Logística / Supply Chain & Mobilidade</option>
+            <option value="retailtech">Retailtech / Varejo / E-commerce & Martech</option>
+            <option value="proptech">Proptech / Construtech / Imobiliário & Cidades</option>
+            <option value="govtech">Govtech / Inovação Aberta & Setor Público</option>
+            <option value="cleantech">Cleantech / Energytech / Energia & Clima</option>
+            <option value="ia_deeptech">IA / DeepTech / Indústria 4.0 & Hardware</option>
+            <option value="legaltech_hr">Legaltech / Lawtech / HRtech & Gestão</option>
             <option value="impacto_esg">Impacto Socioambiental / Sustentabilidade (ESG)</option>
           </select>
         </div>
@@ -284,6 +291,7 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
       <option value="80">🔥 Alta afinidade (80%+)</option>
       <option value="0">📋 Todos os editais (0%+)</option>
     </select>
+    <select id="setor" aria-label="Setor ou Vertical"><option value="">Todos os setores</option></select>
     <select id="tipo" aria-label="Tipo"><option value="">Todos os tipos</option></select>
     <select id="est" aria-label="Estágio"><option value="">Todos os estágios</option></select>
     <select id="ord" aria-label="Ordenar"><option value="match">Ordenar por Match</option><option value="prazo">Prazo mais próximo</option><option value="valor">Maior valor</option></select>
@@ -342,11 +350,18 @@ function inferirMeta(e){
   var exige_cnpj=typeof e.exige_cnpj==="boolean"?e.exige_cnpj:(/cnpj ativo|empresas brasileiras|sede ou filial|inscricao no cnpj|pessoas juridicas|faturamento|cooperativas/.test(req)&&!/inclusive sem cnpj|pessoas fisicas e juridicas|com ou sem cnpj/.test(req));
   var setores=Array.isArray(e.setores)&&e.setores.length?e.setores.slice():[];
   if(!setores.length){
-    if(/inteligencia artificial|\bia\b|\bai\b|deep tech|vibe coding|cientific|biotecnologia|hardware/.test(txt))setores.push("ia_deeptech");
-    if(/govtech|setor publico|desafios publicos|inovacao publica|governo|prefeitura|sicar|\bcar\b|bem publico digital/.test(txt))setores.push("govtech");
-    if(/agritech|agro|bioeconomia|bionegocios|biodiversidade|rural|alimentos|foodtech/.test(txt))setores.push("agritech_bio");
-    if(/healthtech|saude|medic|hospital|biominas|farmaco/.test(txt))setores.push("healthtech");
-    if(/impacto socioambiental|impacto social|sustentavel|sustentabilidade|economia solidaria|ambiental|esg/.test(txt))setores.push("impacto_esg");
+    if(/fintech|insurtech|servicos financeiros|open finance|open banking|meios de pagamento|pagamentos digitais|mercado financeiro|banco central|fenasbac|lift challenge|seguros|blockchain|cripto|drex|credito digital|bradesco|inovabra|elo conecta|mercado de capitais|\bcvm\b/.test(txt))setores.push("fintech");
+    if(/edtech|educacao|ensino|aprendizagem|escola|pedagogic|treinamento e conhecimento|gamificacao|capacitacao educacional|lemann|ayrton senna/.test(txt))setores.push("edtech");
+    if(/healthtech|medtech|saude|medic|hospital|biominas|farmaco|farmaceutic|fleury|dasa|eretz|inovahc|ache\b|clinic|diagnostic|terapia|bem estar|saude mental|medicamentos/.test(txt))setores.push("healthtech");
+    if(/agtech|agritech|\bagro\b|agronegocio|agroindustr|agricultura|pecuaria|bioeconomia|bionegocios|biodiversidade|rural|alimentos|foodtech|florestal|basf|embrapa|nematoides|biocombustiveis/.test(txt))setores.push("agritech_bio");
+    if(/logtech|logistica|supply chain|cadeia de suprimentos|abastecimento|transporte|mobilidade|fretes|porto|portuari|roteirizacao|delivery|frota|veiculos|automotiv|\bmover\b|aviacao/.test(txt))setores.push("logtech");
+    if(/retailtech|varejo|e commerce|ecommerce|comercio eletronico|social commerce|consumidor|consumo|martech|supermercado|ifood|compras|atendimento ao cliente|omnichannel|natura|tetra pak/.test(txt))setores.push("retailtech");
+    if(/proptech|construtech|imobiliari|construcao civil|moradia|habitacao|cidades inteligentes|cidades sustentaveis|infraestrutura urbana|vedacit|edificacoes|real estate/.test(txt))setores.push("proptech");
+    if(/govtech|setor publico|desafios publicos|inovacao publica|governo|prefeitura|sicar|\bcar\b|bem publico digital|brazillab|enap|policia federal|hubmg gov|administracao publica|soberania e defesa/.test(txt))setores.push("govtech");
+    if(/cleantech|energytech|climatetech|energia|energetic|transicao energetica|descarbonizacao|renovave|solar|eolic|hidrogenio|eletric|petroleo|gas|offshore|cemig|enel|shell|petrobras|saneamento|residuos|carbono|\bclima\b|climatic|mineracao|mineral/.test(txt))setores.push("cleantech");
+    if(/inteligencia artificial|\bia\b|\bai\b|machine learning|deep tech|vibe coding|cientific|biotecnologia|biotech|hardware|semicondutores|industria 4 0|smart factory|manufatura|materiais avancados|robotica|\biot\b|\b5g\b|telecom|nvidia|microsoft|python|dados/.test(txt))setores.push("ia_deeptech");
+    if(/legaltech|lawtech|juridic|compliance|regtech|hrtech|recursos humanos|\brh\b|recrutadores|people analytics|gestao de pessoas|talentos|trabalho/.test(txt))setores.push("legaltech_hr");
+    if(/impacto socioambiental|impacto social|sustentavel|sustentabilidade|economia solidaria|economia circular|ambiental|\besg\b|inclusao social|comunitari|cooperativas/.test(txt))setores.push("impacto_esg");
     if(!setores.length)setores.push("geral");
   }
   var perfis=Array.isArray(e.perfis)&&e.perfis.length?e.perfis.slice():[];
@@ -361,7 +376,21 @@ function inferirMeta(e){
   }
   return {ufs:ufs,exige_cnpj:exige_cnpj,setores:setores,perfis:perfis};
 }
-var NOMES_SETOR={geral:"Tecnologia Geral",ia_deeptech:"IA & DeepTech",govtech:"GovTech / Setor Público",agritech_bio:"Agritech & Bioeconomia",healthtech:"Healthtech & Saúde",impacto_esg:"Impacto Socioambiental"};
+var NOMES_SETOR={
+  geral:"Tecnologia Geral",
+  fintech:"Fintech & Finanças",
+  edtech:"Edtech & Educação",
+  healthtech:"Healthtech & Saúde",
+  agritech_bio:"Agtech / Agritech & Bio",
+  logtech:"Logtech & Mobilidade",
+  retailtech:"Retailtech & Varejo",
+  proptech:"Proptech & Construtech",
+  govtech:"Govtech & Setor Público",
+  cleantech:"Cleantech & Energia",
+  ia_deeptech:"IA, DeepTech & Ind. 4.0",
+  legaltech_hr:"Legaltech & HRtech",
+  impacto_esg:"Impacto & ESG"
+};
 var NOMES_CNPJ={nao:"Sem CNPJ (Pessoa Física / Equipe)",mei:"MEI",me_epp:"Micro/Pequena Empresa (ME/EPP)",media_grande:"Média/Grande Empresa ou ICT"};
 var NOMES_TITULACAO={graduado:"Graduação / Técnico",pos:"Especialização / MBA",mestre_doutor:"Mestre(s) ou Doutor(es)",estudante:"Estudante Universitário"};
 function avaliarMatch(e,p){
@@ -496,6 +525,14 @@ function setData(list,label,isDemo){
     if(!e.dup&&palavras.length>=2)codigosVistos.push(palavras);
   });
   fill("tipo","tipo");fill("est","est");
+  var selSetor=$("setor"),oldSetor=selSetor.value;selSetor.length=1;
+  Object.keys(NOMES_SETOR).forEach(function(k){
+    if(k==="geral")return;
+    var qtd=E.filter(function(e){return e.automatico&&!e.fora&&!e.dup&&inferirMeta(e).setores.indexOf(k)>=0}).length;
+    if(qtd>0)selSetor.add(new Option(NOMES_SETOR[k]+" ("+qtd+")",k));
+  });
+  selSetor.add(new Option("Multissetorial / Geral","geral"));
+  selSetor.value=oldSetor;if(selSetor.value!==oldSetor)selSetor.value="";
   $("src").className=isDemo?"demo":"real";$("src").textContent=label;render();
 }
 function atualizarBannerPerfil(){
@@ -517,18 +554,20 @@ function atualizarBannerPerfil(){
   }
 }
 function render(){
-  var q=$("q").value.toLowerCase(),tp=$("tipo").value,es=$("est").value,od=$("ord").value,minM=+($("min-match").value||0);
+  var q=$("q").value.toLowerCase(),st=$("setor").value,tp=$("tipo").value,es=$("est").value,od=$("ord").value,minM=+($("min-match").value||0);
   var temPerfil=!!(perfil&&perfil.ativo);
   $("min-match").hidden=!temPerfil;
   if(!temPerfil&&od==="match")od="prazo";
   E.forEach(function(e){e.match=temPerfil?avaliarMatch(e,perfil):null});
   var totalBase=0,ocultosMatch=0;
   var L=E.filter(function(e){
+    var mSetores=inferirMeta(e).setores;
     var okBase=e.automatico && e.limite>Date.now() && e.validade>Date.now() && (e.continuo || (e.d!==null && e.d>=0)) && !e.pend
       && !Number(e.rev) && !e.fora && !e.dup
+      && (!st||mSetores.indexOf(st)>=0)
       && (!tp||e.tipo===tp)
       && (!es||e.est===es)
-      && (!q||(e.t+e.o+e.desc+e.tipo+(e.requisitos||"")).toLowerCase().indexOf(q)>-1);
+      && (!q||(e.t+e.o+e.desc+e.tipo+(e.requisitos||"")+" "+mSetores.map(function(s){return s+" "+(NOMES_SETOR[s]||"")}).join(" ")).toLowerCase().indexOf(q)>-1);
     if(!okBase)return false;
     totalBase++;
     if(temPerfil&&minM>0&&e.match&&(e.match.incomp||e.match.score<minM)){
@@ -561,7 +600,9 @@ function render(){
     }
     var metaUfs=(e.ufs||(e.match&&e.match.ufs)||[]);
     var ufTag=(metaUfs.length&&metaUfs.indexOf("NACIONAL")<0)?'<span class="tag">📍 '+esc(metaUfs.join(", "))+'</span>':'<span class="tag">🇧🇷 Nacional</span>';
-    var tags=mTag+ufTag+'<span class="tag">'+esc(e.tipo)+'</span><span class="tag">'+esc(e.est)+'</span>'+(e.n?'<span class="tag new">Novo</span>':'')+(e.r?'<span class="tag ret">Prazo prorrogado</span>':'')+(e.rev?'<span class="tag ret">Prazo precisa de revisão</span>':'');
+    var metaSetores=inferirMeta(e).setores.filter(function(s){return s!=="geral"});
+    var setorTags=metaSetores.slice(0,2).map(function(s){return '<span class="tag">🏷️ '+esc(NOMES_SETOR[s]||s)+'</span>'}).join("");
+    var tags=mTag+ufTag+setorTags+'<span class="tag">'+esc(e.tipo)+'</span><span class="tag">'+esc(e.est)+'</span>'+(e.n?'<span class="tag new">Novo</span>':'')+(e.r?'<span class="tag ret">Prazo prorrogado</span>':'')+(e.rev?'<span class="tag ret">Prazo precisa de revisão</span>':'');
     tags+=(e.fora?'<span class="tag ret">Fora do foco de startups</span>':'')
       +(e.dup?'<span class="tag ret">Repetição exata</span>':'');
     var dias=e.continuo?'<b style="font-size:1rem">Inscrições abertas</b><span>Sem data final definida</span>':e.d===null?
@@ -577,7 +618,7 @@ $("list").addEventListener("click",function(ev){
   var b=ev.target.closest("button");if(!b||b.id==="btn-ver-todos-match")return;
   var e=E[+b.getAttribute("data-i")],k=e.t+"|"+e.o;saved[k]=!saved[k];persist();render()
 });
-["q","min-match","tipo","est","ord"].forEach(function(id){$(id).addEventListener("input",render)});
+["q","min-match","setor","tipo","est","ord"].forEach(function(id){$(id).addEventListener("input",render)});
 // ---------- Formulário Único: Captura de Lead (CRM & LGPD) + Perfil de Match ----------
 var CRM_EMAIL_DESTINO="silvanafanni@gmail.com";
 var CRM_WEBHOOK_URL="https://crmsilvana.vercel.app/api/webhook/leads?secret=86b24a30b3ef9269a373385a148f93ecf9d025864ac3ef00"; // Integração com CRM Silvana Fanni

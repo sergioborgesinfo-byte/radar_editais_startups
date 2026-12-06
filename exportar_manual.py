@@ -165,11 +165,18 @@ def extrair_metadados_match(e):
     # 3. Setores / Verticais de atuação
     setores = []
     mapa_setores = {
-        "ia_deeptech": r"intelig[eê]ncia artificial|\bia\b|\bai\b|deep\s*tech|vibe coding|cient[ií]fic|biotecnologia|hardware",
-        "govtech": r"govtech|setor p[uú]blico|desafios p[uú]blicos|inova[cç][aã]o p[uú]blica|governo|prefeitura|sicar|\bcar\b|bem p[uú]blico digital",
-        "agritech_bio": r"agritech|agro|bioeconomia|bioneg[oó]cios|biodiversidade|rural|alimentos|foodtech|florestal",
-        "healthtech": r"healthtech|sa[uú]de|m[eé]dic|hospital|biominas|f[aá]rmaco",
-        "impacto_esg": r"impacto socioambiental|impacto social|sustent[aá]vel|sustentabilidade|economia solid[aá]ria|ambiental|clim[aá]tic|esg",
+        "fintech": r"fintech|insurtech|servi[cç]os financeiros|open finance|open banking|meios de pagamento|pagamentos digitais|mercado financeiro|banco central|fenasbac|lift challenge|seguros|blockchain|cripto|drex|cr[eé]dito digital|bradesco|inovabra|elo conecta|mercado de capitais|cvm\b",
+        "edtech": r"edtech|educa[cç][aã]o|ensino|aprendizagem|escola|pedag[oó]gic|treinamento e conhecimento|gamifica[cç][aã]o|capacita[cç][aã]o educacional|lemann|ayrton senna",
+        "healthtech": r"healthtech|medtech|sa[uú]de|m[eé]dic|hospital|biominas|f[aá]rmaco|farmac[eê]utic|fleury|dasa|eretz|inovahc|ach[eé]|cl[ií]nic|diagn[oó]stic|terapia|bem-?estar|sa[uú]de mental|medicamentos",
+        "agritech_bio": r"agtech|agritech|agro\b|agroneg[oó]cio|agroindustr|agricultura|pecu[aá]ria|bioeconomia|bioneg[oó]cios|biodiversidade|rural|alimentos|foodtech|florestal|basf|embrapa|nemat[oó]ides|biocombust[ií]veis",
+        "logtech": r"logtech|log[ií]stica|supply chain|cadeia de suprimentos|abastecimento|transporte|mobilidade|fretes|porto|portu[aá]ri|roteiriza[cç][aã]o|delivery|frota|ve[ií]culos|automotiv|mover\b|avia[cç][aã]o",
+        "retailtech": r"retailtech|varejo|e-?commerce|com[eé]rcio eletr[oô]nico|social commerce|consumidor|consumo|martech|supermercado|ifood|compras|atendimento ao cliente|omnichannel|natura|tetra pak",
+        "proptech": r"proptech|construtech|imobili[aá]ri|constru[cç][aã]o civil|moradia|habita[cç][aã]o|cidades inteligentes|cidades sustent[aá]veis|infraestrutura urbana|vedacit|edifica[cç][oõ]es|real estate",
+        "govtech": r"govtech|setor p[uú]blico|desafios p[uú]blicos|inova[cç][aã]o p[uú]blica|governo|prefeitura|sicar|\bcar\b|bem p[uú]blico digital|brazillab|enap|pol[ií]cia federal|hubmg gov|administra[cç][aã]o p[uú]blica|soberania e defesa",
+        "cleantech": r"cleantech|energytech|climatetech|energia|energ[eé]tic|transi[cç][aã]o energ[eé]tica|descarboniza[cç][aã]o|renov[aá]ve|solar|e[oó]lic|hidrog[eê]nio|el[eé]tric|petr[oó]leo|g[aá]s|offshore|cemig|enel|shell|petrobras|saneamento|res[ií]duos|carbono|clima\b|clim[aá]tic|minera[cç][aã]o|mineral",
+        "ia_deeptech": r"intelig[eê]ncia artificial|\bia\b|\bai\b|machine learning|deep\s*tech|vibe coding|cient[ií]fic|biotecnologia|biotech|hardware|semicondutores|ind[uú]stria 4\.0|smart factory|manufatura|materiais avan[cç]ados|rob[oó]tica|iot\b|5g\b|telecom|nvidia|microsoft|python|dados",
+        "legaltech_hr": r"legaltech|lawtech|jur[ií]dic|compliance|regtech|hrtech|recursos humanos|\brh\b|recrutadores|people analytics|gest[aã]o de pessoas|talentos|trabalho",
+        "impacto_esg": r"impacto socioambiental|impacto social|sustent[aá]vel|sustentabilidade|economia solid[aá]ria|economia circular|ambiental|esg\b|inclus[aã]o social|comunit[aá]ri|cooperativas",
     }
     for chave_setor, padrao in mapa_setores.items():
         if re.search(padrao, texto):
