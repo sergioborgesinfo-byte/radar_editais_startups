@@ -185,15 +185,16 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
             <option value="geral">SaaS / B2B / B2C / Tecnologia Geral</option>
             <option value="fintech">Fintech / Insurtech / Serviços Financeiros</option>
             <option value="edtech">Edtech / Educação & Capacitação</option>
-            <option value="healthtech">Healthtech / Medtech / Saúde & Biotech</option>
+            <option value="healthtech">Healthtech / Biotech / Femtech & Saúde</option>
             <option value="agritech_bio">Agtech / Agritech / Foodtech & Bioeconomia</option>
             <option value="logtech">Logtech / Logística / Supply Chain & Mobilidade</option>
-            <option value="retailtech">Retailtech / Varejo / E-commerce & Martech</option>
+            <option value="retailtech">Retailtech / Martech / Adtech & Varejo</option>
             <option value="proptech">Proptech / Construtech / Imobiliário & Cidades</option>
             <option value="govtech">Govtech / Inovação Aberta & Setor Público</option>
-            <option value="cleantech">Cleantech / Energytech / Energia & Clima</option>
+            <option value="cleantech">Cleantech / Greentech / Energytech & Clima</option>
             <option value="ia_deeptech">IA / DeepTech / Indústria 4.0 & Hardware</option>
-            <option value="legaltech_hr">Legaltech / Lawtech / HRtech & Gestão</option>
+            <option value="legaltech_hr">Lawtech / Legaltech / HRtech & Gestão</option>
+            <option value="mediatech_sport">Mediatech / Sportstech / Fashiontech & Criativa</option>
             <option value="impacto_esg">Impacto Socioambiental / Sustentabilidade (ESG)</option>
           </select>
         </div>
@@ -350,17 +351,18 @@ function inferirMeta(e){
   var exige_cnpj=typeof e.exige_cnpj==="boolean"?e.exige_cnpj:(/cnpj ativo|empresas brasileiras|sede ou filial|inscricao no cnpj|pessoas juridicas|faturamento|cooperativas/.test(req)&&!/inclusive sem cnpj|pessoas fisicas e juridicas|com ou sem cnpj/.test(req));
   var setores=Array.isArray(e.setores)&&e.setores.length?e.setores.slice():[];
   if(!setores.length){
-    if(/fintech|insurtech|servicos financeiros|open finance|open banking|meios de pagamento|pagamentos digitais|mercado financeiro|banco central|fenasbac|lift challenge|seguros|blockchain|cripto|drex|credito digital|bradesco|inovabra|elo conecta|mercado de capitais|\bcvm\b/.test(txt))setores.push("fintech");
+    if(/fintech|insurtech|servicos financeiros|open finance|open banking|meios de pagamento|pagamentos digitais|mercado financeiro|banco central|fenasbac|lift challenge|seguros|susep|blockchain|cripto|drex|credito digital|bradesco|inovabra|elo conecta|mercado de capitais|\bcvm\b/.test(txt))setores.push("fintech");
     if(/edtech|educacao|ensino|aprendizagem|escola|pedagogic|treinamento e conhecimento|gamificacao|capacitacao educacional|lemann|ayrton senna/.test(txt))setores.push("edtech");
-    if(/healthtech|medtech|saude|medic|hospital|biominas|farmaco|farmaceutic|fleury|dasa|eretz|inovahc|ache\b|clinic|diagnostic|terapia|bem estar|saude mental|medicamentos/.test(txt))setores.push("healthtech");
-    if(/agtech|agritech|\bagro\b|agronegocio|agroindustr|agricultura|pecuaria|bioeconomia|bionegocios|biodiversidade|rural|alimentos|foodtech|florestal|basf|embrapa|nematoides|biocombustiveis/.test(txt))setores.push("agritech_bio");
+    if(/healthtech|medtech|biotech|femtech|biotecnologia|saude|medic|hospital|biominas|farmaco|farmaceutic|fleury|dasa|eretz|inovahc|ache\b|clinic|diagnostic|terapia|bem estar|saude mental|saude da mulher|medicamentos|ciencias da vida/.test(txt))setores.push("healthtech");
+    if(/agtech|agritech|foodtech|\bagro\b|agronegocio|agroindustr|agricultura|pecuaria|bioeconomia|bionegocios|biodiversidade|rural|alimentos|bebidas|florestal|basf|embrapa|nematoides|biocombustiveis/.test(txt))setores.push("agritech_bio");
     if(/logtech|logistica|supply chain|cadeia de suprimentos|abastecimento|transporte|mobilidade|fretes|porto|portuari|roteirizacao|delivery|frota|veiculos|automotiv|\bmover\b|aviacao/.test(txt))setores.push("logtech");
-    if(/retailtech|varejo|e commerce|ecommerce|comercio eletronico|social commerce|consumidor|consumo|martech|supermercado|ifood|compras|atendimento ao cliente|omnichannel|natura|tetra pak/.test(txt))setores.push("retailtech");
+    if(/retailtech|martech|adtech|varejo|e commerce|ecommerce|comercio eletronico|social commerce|consumidor|consumo|marketing|publicidade|supermercado|ifood|compras|atendimento ao cliente|omnichannel|natura|tetra pak/.test(txt))setores.push("retailtech");
     if(/proptech|construtech|imobiliari|construcao civil|moradia|habitacao|cidades inteligentes|cidades sustentaveis|infraestrutura urbana|vedacit|edificacoes|real estate/.test(txt))setores.push("proptech");
     if(/govtech|setor publico|desafios publicos|inovacao publica|governo|prefeitura|sicar|\bcar\b|bem publico digital|brazillab|enap|policia federal|hubmg gov|administracao publica|soberania e defesa/.test(txt))setores.push("govtech");
-    if(/cleantech|energytech|climatetech|energia|energetic|transicao energetica|descarbonizacao|renovave|solar|eolic|hidrogenio|eletric|petroleo|gas|offshore|cemig|enel|shell|petrobras|saneamento|residuos|carbono|\bclima\b|climatic|mineracao|mineral/.test(txt))setores.push("cleantech");
-    if(/inteligencia artificial|\bia\b|\bai\b|machine learning|deep tech|vibe coding|cientific|biotecnologia|biotech|hardware|semicondutores|industria 4 0|smart factory|manufatura|materiais avancados|robotica|\biot\b|\b5g\b|telecom|nvidia|microsoft|python|dados/.test(txt))setores.push("ia_deeptech");
+    if(/cleantech|greentech|energytech|climatetech|energia|energetic|transicao energetica|descarbonizacao|renovave|solar|eolic|hidrogenio|eletric|petroleo|gas|offshore|cemig|enel|shell|petrobras|saneamento|residuos|carbono|\bclima\b|climatic|mineracao|mineral|economia verde/.test(txt))setores.push("cleantech");
+    if(/inteligencia artificial|\bia\b|\bai\b|machine learning|deep tech|vibe coding|cientific|hardware|semicondutores|industria 4 0|smart factory|manufatura|materiais avancados|robotica|\biot\b|\b5g\b|telecom|nvidia|microsoft|python|dados/.test(txt))setores.push("ia_deeptech");
     if(/legaltech|lawtech|juridic|compliance|regtech|hrtech|recursos humanos|\brh\b|recrutadores|people analytics|gestao de pessoas|talentos|trabalho/.test(txt))setores.push("legaltech_hr");
+    if(/mediatech|sportstech|sportech|fashiontech|audiovisual|games|jogos digitais|entretenimento|economia criativa|esporte|esportiv|fitness|\bmoda\b|textil|vestuario|beleza|cosmeticos|cultura|midia/.test(txt))setores.push("mediatech_sport");
     if(/impacto socioambiental|impacto social|sustentavel|sustentabilidade|economia solidaria|economia circular|ambiental|\besg\b|inclusao social|comunitari|cooperativas/.test(txt))setores.push("impacto_esg");
     if(!setores.length)setores.push("geral");
   }
@@ -378,17 +380,18 @@ function inferirMeta(e){
 }
 var NOMES_SETOR={
   geral:"Tecnologia Geral",
-  fintech:"Fintech & Finanças",
+  fintech:"Fintech & Insurtech",
   edtech:"Edtech & Educação",
-  healthtech:"Healthtech & Saúde",
-  agritech_bio:"Agtech / Agritech & Bio",
+  healthtech:"Healthtech, Biotech & Femtech",
+  agritech_bio:"Agtech, Agritech & Foodtech",
   logtech:"Logtech & Mobilidade",
-  retailtech:"Retailtech & Varejo",
+  retailtech:"Retailtech, Martech & Adtech",
   proptech:"Proptech & Construtech",
   govtech:"Govtech & Setor Público",
-  cleantech:"Cleantech & Energia",
+  cleantech:"Cleantech, Greentech & Energia",
   ia_deeptech:"IA, DeepTech & Ind. 4.0",
-  legaltech_hr:"Legaltech & HRtech",
+  legaltech_hr:"Lawtech, Legaltech & HRtech",
+  mediatech_sport:"Mediatech, Sportstech & Fashiontech",
   impacto_esg:"Impacto & ESG"
 };
 var NOMES_CNPJ={nao:"Sem CNPJ (Pessoa Física / Equipe)",mei:"MEI",me_epp:"Micro/Pequena Empresa (ME/EPP)",media_grande:"Média/Grande Empresa ou ICT"};

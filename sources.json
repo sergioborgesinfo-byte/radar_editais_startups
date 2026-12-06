@@ -598,7 +598,7 @@
     }
   ],
   "busca_aberta": {
-    "por_execucao": 14,
+    "por_execucao": 18,
     "resultados": 10,
     "consultas": [
       "aceleradora startups inscrições abertas Brasil {ano}",
@@ -670,7 +670,17 @@
       "edital indústria 4.0 hardtech manufatura robótica startups inscrições Brasil {ano}",
       "edital traveltech turismo hospitalidade startups inscrições Brasil {ano}",
       "edital sandbox regulatório inovação aberta startups Brasil {ano}",
-      "edital deeptech inteligência artificial cibersegurança startups inscrições Brasil {ano}"
+      "edital deeptech inteligência artificial cibersegurança startups inscrições Brasil {ano}",
+      "edital mediatech economia criativa audiovisual games startups inscrições Brasil {ano}",
+      "edital sportstech esporte fitness bem-estar startups inovação Brasil {ano}",
+      "edital fashiontech moda têxtil beleza cosméticos startups inovação Brasil {ano}",
+      "edital femtech saúde da mulher tecnologia startups inovação Brasil {ano}",
+      "edital biotech biotecnologia ciências da vida startups subvenção Brasil {ano}",
+      "edital greentech cleantech economia verde descarbonização startups Brasil {ano}",
+      "edital insurtech seguros sandbox SUSEP startups inovação Brasil {ano}",
+      "edital foodtech alimentos bebidas proteínas alternativas startups Brasil {ano}",
+      "edital martech adtech marketing publicidade dados startups Brasil {ano}",
+      "desafio aceleração construtech engenharia construção civil startups Brasil {ano}"
     ],
     "links_por_resultado": 3
   },
@@ -828,7 +838,10 @@
       "govtech setor público edital chamada aceleração desafio Brasil {ano}",
       "cleantech energytech climatetech edital chamada aceleração desafio Brasil {ano}",
       "legaltech lawtech hrtech edital chamada aceleração desafio Brasil {ano}",
-      "sandbox regulatório BCB CVM SUSEP ANEEL ANATEL startups {ano}"
+      "sandbox regulatório BCB CVM SUSEP ANEEL ANATEL startups {ano}",
+      "mediatech sportstech fashiontech femtech edital aceleração desafio startups Brasil {ano}",
+      "biotech greentech foodtech insurtech martech adtech edital startups Brasil {ano}",
+      "construtech proptech lawtech legaltech hrtech edital aceleração startups Brasil {ano}"
     ],
     "urls": [
       {
