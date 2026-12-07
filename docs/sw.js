@@ -1,4 +1,4 @@
-const CACHE = "radar-acompanhamento-v25";
+const CACHE = "radar-acompanhamento-v26";
 const SHELL = ["./", "index.html", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -10,7 +10,8 @@ self.addEventListener("activate", event => {
 });
 self.addEventListener("fetch", event => {
   const req = event.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  const reqUrl = new URL(req.url);
+  if (req.method !== "GET" || reqUrl.origin !== self.location.origin || reqUrl.pathname.startsWith("/api/")) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const controller = new AbortController();

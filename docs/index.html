@@ -106,6 +106,88 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
 .lead-err[hidden]{display:none}
 .lead-actions{display:flex;gap:8px;align-items:center}
 .lead-btn{flex:1;padding:11px 16px;font-size:.95rem;font-weight:700;background:var(--acc);color:var(--card);border:1px solid var(--acc);border-radius:8px;cursor:pointer}
+.brand-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;margin-bottom:14px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc)}
+.brand-name{font-size:.84rem;font-weight:800;letter-spacing:.02em;color:var(--acc);text-transform:uppercase}
+.brand-sub{display:block;font-size:.74rem;font-weight:400;color:var(--mute);text-transform:none;letter-spacing:0}
+.brand-wa{display:inline-flex;align-items:center;gap:6px;background:#16803d;color:#fff;text-decoration:none;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:99px}
+.brand-wa:hover{opacity:.92}
+.btn-diag{background:var(--acc-t);color:var(--acc);border:1px solid var(--acc);font-weight:700;font-size:.82rem;padding:6px 11px;border-radius:8px;cursor:pointer}
+.btn-diag:hover{background:var(--acc);color:var(--card)}
+.wiz-edital-ctx{background:var(--acc-t);border-left:3px solid var(--acc);padding:8px 10px;border-radius:6px;font-size:.82rem;margin-bottom:12px;color:var(--ink)}
+.wiz-edital-ctx[hidden]{display:none}
+.wiz-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 14px}
+.wiz-step{text-align:center;font-size:.75rem;font-weight:700;padding:7px 6px;border-radius:8px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.wiz-step.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+.wiz-step.done{background:var(--acc-t);color:var(--acc);border-color:var(--acc)}
+.wiz-pane[hidden]{display:none}
+.lead-field textarea{font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;resize:vertical;min-height:84px;line-height:1.4}
+.wiz-radios{display:grid;gap:7px;margin-top:4px}
+.wiz-radio{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);cursor:pointer;font-size:.85rem;line-height:1.3}
+.wiz-radio input{margin-top:2px;accent-color:var(--acc);flex:none}
+.wiz-radio strong{display:block;color:var(--ink);font-size:.86rem}
+.wiz-radio span{display:block;color:var(--mute);font-size:.76rem}
+.rep-overlay{position:fixed;inset:0;background:rgba(15,26,32,.82);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:1100;display:flex;align-items:flex-start;justify-content:center;padding:18px 12px;overflow-y:auto}
+.rep-overlay[hidden]{display:none}
+.rep-sheet{background:#fff;color:#14232b;border-radius:12px;max-width:780px;width:100%;padding:26px 24px;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:6px solid #0b6e8a}
+.rep-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;border-bottom:1px solid #d5dee3;padding-bottom:12px;margin-bottom:14px}
+.rep-brand{font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#0b6e8a}
+.rep-kicker{font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5b6b74;margin:2px 0 4px}
+.rep-title{margin:0;font-size:1.55rem;font-weight:800;line-height:1.15;color:#14232b}
+.rep-sub{font-size:.9rem;color:#5b6b74;margin-top:2px}
+.rep-edital-box{background:#f1f5f7;border-left:4px solid #0b6e8a;padding:10px 12px;border-radius:6px;margin-bottom:14px;font-size:.86rem}
+.rep-badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.76rem;font-weight:700;margin-top:4px}
+.rep-badge.hi{background:#d1fae5;color:#065f46}
+.rep-badge.md{background:#fdf0dc;color:#9a4405}
+.rep-badge.lo{background:#f9e3e3;color:#a12b2b}
+.rep-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rep-kpi{border:1px solid #d5dee3;border-radius:8px;overflow:hidden;text-align:center}
+.rep-kpi-h{background:#1c4b5f;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:6px 6px;text-transform:uppercase}
+.rep-kpi-v{padding:12px 6px;background:#f8fbfc}
+.rep-kpi-v strong{display:block;font-size:1.6rem;font-weight:800;line-height:1.05;color:#14232b}
+.rep-kpi-v span{font-size:.75rem;color:#5b6b74}
+.rep-kpi.gain .rep-kpi-h{background:#166534}
+.rep-kpi.gain .rep-kpi-v strong{color:#166534}
+.rep-sec{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#0b6e8a;margin:16px 0 8px}
+.rep-table-wrap{width:100%;overflow-x:auto}
+.rep-table{width:100%;border-collapse:collapse;font-size:.84rem;margin-bottom:6px}
+.rep-table th{background:#1c4b5f;color:#fff;text-align:left;padding:7px 8px;font-size:.74rem;text-transform:uppercase}
+.rep-table th.num,.rep-table td.num{text-align:center}
+.rep-table td{padding:7px 8px;border-bottom:1px solid #e2eaee}
+.rep-table tr.tot td{font-weight:800;background:#e1f1f6;border-top:2px solid #0b6e8a}
+.rep-table td.baixo{color:#a12b2b;font-weight:700}
+.rep-table td.bom{color:#166534;font-weight:700}
+.rep-note{font-size:.76rem;color:#5b6b74;font-style:italic;margin:4px 0 12px}
+.rep-p{font-size:.88rem;line-height:1.52;margin:0 0 10px;color:#1f3038}
+.rep-list{margin:0 0 12px;padding-left:18px;font-size:.86rem;line-height:1.45;color:#1f3038}
+.rep-list li{margin-bottom:5px}
+.rep-veredito{padding:11px 13px;border-radius:8px;border-left:4px solid #0b6e8a;background:#f1f5f7;margin-bottom:12px}
+.rep-veredito.lo{border-left-color:#a12b2b;background:#fef2f2}
+.rep-veredito.hi{border-left-color:#166534;background:#ecfdf5}
+.rep-veredito strong{display:block;font-size:.86rem;margin-bottom:4px}
+.rep-alts{display:grid;gap:8px;margin:8px 0 14px}
+.rep-alt{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 11px;border:1px solid #d5dee3;border-radius:8px;background:#f8fbfc;font-size:.83rem}
+.rep-alt-info{min-width:0;flex:1}
+.rep-alt-info strong{display:block;color:#14232b}
+.rep-alt-info span{color:#5b6b74;font-size:.77rem}
+.rep-foot-sign{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid #d5dee3;padding-top:10px;margin-top:14px;font-size:.76rem;color:#5b6b74}
+.rep-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed #cbd5db}
+.rep-btn-wa{background:#16803d;color:#fff;border:1px solid #16803d;padding:10px 15px;border-radius:8px;font-weight:700;font-size:.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.rep-btn-pdf{background:#0b6e8a;color:#fff;border:1px solid #0b6e8a;padding:10px 15px;border-radius:8px;font-weight:700;font-size:.88rem;cursor:pointer}
+.rep-loading{text-align:center;padding:38px 16px;color:#14232b}
+.rep-loading strong{display:block;font-size:1.1rem;color:#0b6e8a;margin-bottom:6px}
+@media (max-width:540px){
+  .rep-sheet{padding:18px 14px}
+  .rep-kpis{grid-template-columns:1fr}
+  .wiz-steps{font-size:.7rem}
+}
+@media print{
+  body{background:#fff !important}
+  main,.credit-footer,.lead-overlay,.rep-actions{display:none !important}
+  .rep-overlay{position:static !important;background:none !important;padding:0 !important;overflow:visible !important;display:block !important}
+  .rep-sheet{box-shadow:none !important;border-radius:0 !important;max-width:100% !important;padding:8mm !important;margin:0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rep-kpis{grid-template-columns:repeat(3,1fr) !important}
+  .rep-btn-alt-diag{display:none !important}
+}
 .credit-footer{text-align:center;padding:1rem 1rem .8rem;margin-top:1.5rem;color:var(--mute);font-size:.75rem;border-top:1px solid var(--line)}
 .credit-footer strong{color:var(--ink);font-weight:600}
 .credit-footer .sub{font-size:.65rem;margin:0.2rem auto 0;opacity:.75}
@@ -114,156 +196,220 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
 <body>
 <div id="lead-overlay" class="lead-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lead-title">
   <div class="lead-card">
-    <h2 id="lead-title">🎯 Diagnóstico de Encaixe em Editais</h2>
-    <p class="sub">Informe o perfil da sua startup, do proponente e a qualificação técnica da equipe para cruzarmos com as exigências de todas as chamadas abertas.</p>
+    <div style="font-size:.73rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:4px">Silvana Fanni | Consultoria em Fomento &amp; Inovação</div>
+    <h2 id="lead-title">🎯 Diagnóstico de Aderência e Fomento</h2>
+    <p class="sub">Em 3 passos rápidos, cruzamos seu projeto com os critérios reais dos editais e geramos seu relatório preliminar com simulação de nota.</p>
+    <div id="wiz-edital-ctx" class="wiz-edital-ctx" hidden></div>
+    <div class="wiz-steps">
+      <div class="wiz-step active" id="ws-1">1. Empresa</div>
+      <div class="wiz-step" id="ws-2">2. Projeto &amp; TRL</div>
+      <div class="wiz-step" id="ws-3">3. Equipe &amp; Prazo</div>
+    </div>
     <div id="lead-err" class="lead-err" hidden></div>
     <form id="lead-form" novalidate>
-      <div class="lead-sec">1. Dados do Proponente e Localização</div>
-      <div class="lead-grid">
-        <div class="lead-field lead-full">
-          <label for="l-nome">Nome completo *</label>
-          <input id="l-nome" type="text" required placeholder="Seu nome completo" autocomplete="name">
-        </div>
-        <div class="lead-field">
-          <label for="l-email">E-mail *</label>
-          <input id="l-email" type="email" required placeholder="seu@email.com" autocomplete="email">
-        </div>
-        <div class="lead-field">
-          <label for="l-zap">Telefone / WhatsApp *</label>
-          <input id="l-zap" type="tel" required placeholder="(00) 90000-0000" autocomplete="tel">
-        </div>
-        <div class="lead-field">
-          <label for="l-uf">Estado (UF) de sede ou residência *</label>
-          <select id="l-uf" required>
-            <option value="">Selecione seu estado...</option>
-            <option value="AC">Acre (AC)</option><option value="AL">Alagoas (AL)</option><option value="AM">Amazonas (AM)</option>
-            <option value="AP">Amapá (AP)</option><option value="BA">Bahia (BA)</option><option value="CE">Ceará (CE)</option>
-            <option value="DF">Distrito Federal (DF)</option><option value="ES">Espírito Santo (ES)</option><option value="GO">Goiás (GO)</option>
-            <option value="MA">Maranhão (MA)</option><option value="MG">Minas Gerais (MG)</option><option value="MS">Mato Grosso do Sul (MS)</option>
-            <option value="MT">Mato Grosso (MT)</option><option value="PA">Pará (PA)</option><option value="PB">Paraíba (PB)</option>
-            <option value="PE">Pernambuco (PE)</option><option value="PI">Piauí (PI)</option><option value="PR">Paraná (PR)</option>
-            <option value="RJ">Rio de Janeiro (RJ)</option><option value="RN">Rio Grande do Norte (RN)</option><option value="RO">Rondônia (RO)</option>
-            <option value="RR">Roraima (RR)</option><option value="RS">Rio Grande do Sul (RS)</option><option value="SC">Santa Catarina (SC)</option>
-            <option value="SE">Sergipe (SE)</option><option value="SP">São Paulo (SP)</option><option value="TO">Tocantins (TO)</option>
-          </select>
-        </div>
-        <div class="lead-field">
-          <label for="l-cidade">Cidade *</label>
-          <input id="l-cidade" type="text" required placeholder="Sua cidade" autocomplete="address-level2">
-        </div>
-      </div>
-
-      <div class="lead-sec">2. Perfil da Startup / Empresa</div>
-      <div class="lead-grid">
-        <div class="lead-field">
-          <label for="l-empresa">Nome da Empresa / Startup (opcional)</label>
-          <input id="l-empresa" type="text" placeholder="Ex.: AgroIA Soluções" autocomplete="organization">
-        </div>
-        <div class="lead-field">
-          <label for="p-cnpj">Porte e Situação Jurídica (CNPJ)</label>
-          <select id="p-cnpj">
-            <option value="nao">Ainda sem CNPJ (Pessoa Física / Equipe / Projeto)</option>
-            <option value="mei">MEI (Microempreendedor Individual)</option>
-            <option value="me_epp" selected>Micro ou Pequena Empresa (ME / EPP — Simples/Ltda)</option>
-            <option value="media_grande">Média ou Grande Empresa / Cooperativa / ICT</option>
-          </select>
-        </div>
-        <div class="lead-field">
-          <label for="p-tempo-cnpj">Tempo de constituição do CNPJ</label>
-          <select id="p-tempo-cnpj">
-            <option value="sem_cnpj">Sem CNPJ constituído</option>
-            <option value="ate_2" selected>Até 2 anos de CNPJ (Recém-criada)</option>
-            <option value="2_a_5">De 2 a 5 anos de CNPJ</option>
-            <option value="5_a_10">De 5 a 10 anos de CNPJ</option>
-            <option value="mais_10">Mais de 10 anos de CNPJ</option>
-          </select>
-        </div>
-        <div class="lead-field">
-          <label for="p-est">Estágio atual da Solução (TRL)</label>
-          <select id="p-est">
-            <option value="Ideação e MVP">Ideação, Pesquisa ou MVP / Protótipo</option>
-            <option value="Tração">Operação e Tração (primeiros clientes / receita)</option>
-            <option value="Escala">Escala e Expansão de Mercado</option>
-          </select>
-        </div>
-        <div class="lead-field">
-          <label for="p-setor">Setor / Vertical principal</label>
-          <select id="p-setor">
-            <option value="geral">SaaS / B2B / B2C / Tecnologia Geral</option>
-            <option value="fintech">Fintech / Insurtech / Serviços Financeiros</option>
-            <option value="edtech">Edtech / Educação & Capacitação</option>
-            <option value="healthtech">Healthtech / Biotech / Femtech & Saúde</option>
-            <option value="agritech_bio">Agtech / Agritech / Foodtech & Bioeconomia</option>
-            <option value="logtech">Logtech / Logística / Supply Chain & Mobilidade</option>
-            <option value="retailtech">Retailtech / Martech / Adtech & Varejo</option>
-            <option value="proptech">Proptech / Construtech / Imobiliário & Cidades</option>
-            <option value="govtech">Govtech / Inovação Aberta & Setor Público</option>
-            <option value="cleantech">Cleantech / Greentech / Energytech & Clima</option>
-            <option value="ia_deeptech">IA / DeepTech / Indústria 4.0 & Hardware</option>
-            <option value="legaltech_hr">Lawtech / Legaltech / HRtech & Gestão</option>
-            <option value="mediatech_sport">Mediatech / Sportstech / Fashiontech & Criativa</option>
-            <option value="impacto_esg">Impacto Socioambiental / Sustentabilidade (ESG)</option>
-          </select>
-        </div>
-        <div class="lead-field">
-          <label for="p-busca">Modalidade prioritária buscada</label>
-          <select id="p-busca">
-            <option value="">Qualquer modalidade (Subvenção, Aceleração, Prêmio...)</option>
-            <option value="Subvenção">Subvenção Econômica (recursos não reembolsáveis)</option>
-            <option value="Aceleração">Aceleração, Mentoria e Investimento</option>
-            <option value="Incubação">Incubação e Residência em Parque Tecnológico</option>
-            <option value="Inovação aberta">Inovação Aberta (Desafios / Contratos)</option>
-            <option value="Prêmio">Prêmios e Competições de Pitch</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="lead-sec">3. Qualificação da Equipe e Requisitos Técnicos</div>
-      <div class="lead-grid">
-        <div class="lead-field">
-          <label for="p-titulacao">Maior titulação acadêmica na equipe</label>
-          <select id="p-titulacao">
-            <option value="graduado">Ensino Superior / Graduação ou Técnico</option>
-            <option value="pos">Especialização / MBA</option>
-            <option value="mestre_doutor">Mestre(s) ou Doutor(es) / Pós-Doc na equipe</option>
-            <option value="estudante">Estudantes Universitários (Graduação em curso)</option>
-          </select>
-        </div>
-        <div class="lead-field">
-          <label for="p-dedicacao">Tamanho e dedicação da equipe</label>
-          <select id="p-dedicacao">
-            <option value="2_mais" selected>2 ou mais membros com dedicação ao projeto</option>
-            <option value="solo">Empreendedor individual (1 pessoa)</option>
-            <option value="parcial">Equipe com dedicação apenas parcial</option>
-          </select>
-        </div>
-        <div class="lead-field lead-full">
-          <label>Diferenciais Técnicos e Vínculos que pesam na pontuação dos editais</label>
-          <div class="match-checks">
-            <label class="match-check"><input type="checkbox" id="p-tech"> Formação em TI, Engenharia ou Ciências Exatas/Biológicas</label>
-            <label class="match-check"><input type="checkbox" id="p-ict"> Vínculo/parceria com Universidade, ICT, NIT ou Incubadora</label>
-            <label class="match-check"><input type="checkbox" id="p-contrapartida"> Capacidade de aportar contrapartida financeira (10% a 20%)</label>
-            <label class="match-check"><input type="checkbox" id="p-pi"> Possui Patente, Software registrado ou Propriedade Intelectual</label>
-            <label class="match-check"><input type="checkbox" id="p-mulheres"> Liderança ou fundadora mulher</label>
+      <div class="wiz-pane" id="wp-1">
+        <div class="lead-sec">1. Proponente, Empresa e Porte (ROB)</div>
+        <div class="lead-grid">
+          <div class="lead-field lead-full">
+            <label for="l-nome">Nome completo *</label>
+            <input id="l-nome" type="text" required placeholder="Seu nome completo" autocomplete="name">
+          </div>
+          <div class="lead-field">
+            <label for="l-email">E-mail *</label>
+            <input id="l-email" type="email" required placeholder="seu@email.com" autocomplete="email">
+          </div>
+          <div class="lead-field">
+            <label for="l-zap">Telefone / WhatsApp *</label>
+            <input id="l-zap" type="tel" required placeholder="(00) 90000-0000" autocomplete="tel">
+          </div>
+          <div class="lead-field">
+            <label for="l-uf">Estado (UF) da sede *</label>
+            <select id="l-uf" required>
+              <option value="">Selecione seu estado...</option>
+              <option value="AC">Acre (AC)</option><option value="AL">Alagoas (AL)</option><option value="AM">Amazonas (AM)</option>
+              <option value="AP">Amapá (AP)</option><option value="BA">Bahia (BA)</option><option value="CE">Ceará (CE)</option>
+              <option value="DF">Distrito Federal (DF)</option><option value="ES">Espírito Santo (ES)</option><option value="GO">Goiás (GO)</option>
+              <option value="MA">Maranhão (MA)</option><option value="MG">Minas Gerais (MG)</option><option value="MS">Mato Grosso do Sul (MS)</option>
+              <option value="MT">Mato Grosso (MT)</option><option value="PA">Pará (PA)</option><option value="PB">Paraíba (PB)</option>
+              <option value="PE">Pernambuco (PE)</option><option value="PI">Piauí (PI)</option><option value="PR">Paraná (PR)</option>
+              <option value="RJ">Rio de Janeiro (RJ)</option><option value="RN">Rio Grande do Norte (RN)</option><option value="RO">Rondônia (RO)</option>
+              <option value="RR">Roraima (RR)</option><option value="RS">Rio Grande do Sul (RS)</option><option value="SC">Santa Catarina (SC)</option>
+              <option value="SE">Sergipe (SE)</option><option value="SP">São Paulo (SP)</option><option value="TO">Tocantins (TO)</option>
+            </select>
+          </div>
+          <div class="lead-field">
+            <label for="l-cidade">Cidade *</label>
+            <input id="l-cidade" type="text" required placeholder="Sua cidade" autocomplete="address-level2">
+          </div>
+          <div class="lead-field">
+            <label for="l-empresa">Nome da Empresa / Startup</label>
+            <input id="l-empresa" type="text" placeholder="Ex.: AgroIA Soluções" autocomplete="organization">
+          </div>
+          <div class="lead-field">
+            <label for="p-cnpj">Porte / Faturamento anual (ROB)</label>
+            <select id="p-cnpj">
+              <option value="nao">Sem CNPJ (Pessoa Física / Equipe / Projeto)</option>
+              <option value="mei">MEI (até R$ 81 mil/ano)</option>
+              <option value="me_epp" selected>ME / EPP (até R$ 4,8 milhões/ano)</option>
+              <option value="pequena">Pequena Empresa (R$ 4,8 mi a R$ 16 mi)</option>
+              <option value="media_grande">Média / Grande Empresa ou ICT (+R$ 16 mi)</option>
+            </select>
+          </div>
+          <div class="lead-field">
+            <label for="p-regime">Regime Tributário</label>
+            <select id="p-regime">
+              <option value="simples">Simples Nacional / Inova Simples</option>
+              <option value="lucro_presumido">Lucro Presumido</option>
+              <option value="lucro_real">Lucro Real (elegível à Lei do Bem)</option>
+              <option value="sem_cnpj">Sem CNPJ / Pessoa Física</option>
+            </select>
+          </div>
+          <div class="lead-field">
+            <label for="p-tempo-cnpj">Tempo de constituição do CNPJ</label>
+            <select id="p-tempo-cnpj">
+              <option value="sem_cnpj">Sem CNPJ constituído</option>
+              <option value="ate_2" selected>Até 2 anos de CNPJ</option>
+              <option value="2_a_5">De 2 a 5 anos de CNPJ</option>
+              <option value="5_a_10">De 5 a 10 anos de CNPJ</option>
+              <option value="mais_10">Mais de 10 anos de CNPJ</option>
+            </select>
           </div>
         </div>
+        <div class="lead-actions" style="flex-wrap:wrap;margin-top:14px">
+          <button type="button" id="wiz-next-1" class="lead-btn">Continuar para o Projeto →</button>
+          <button id="lead-cancel" type="button" style="padding:11px 14px">Voltar aos editais</button>
+        </div>
       </div>
 
-      <label class="lead-lgpd">
-        <input id="l-lgpd" type="checkbox" required checked>
-        <span>Ao preencher e continuar, concordo que meus dados serão colhidos para gestão de relacionamento (CRM) e recomendações de oportunidades, sendo tratados com segurança e privacidade de acordo com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>.</span>
-      </label>
-      <div class="lead-actions" style="flex-wrap:wrap">
-        <button id="lead-submit" type="submit" class="lead-btn">Gerar Diagnóstico e Ver Editais Recomendados</button>
-        <button id="lead-clear" type="button" style="padding:11px 14px">Limpar campos</button>
-        <button id="lead-cancel" type="button" style="padding:11px 14px">Voltar aos editais</button>
+      <div class="wiz-pane" id="wp-2" hidden>
+        <div class="lead-sec">2. Projeto, Setor e Régua de Maturidade (TRL)</div>
+        <div class="lead-grid">
+          <div class="lead-field">
+            <label for="p-projeto">Nome do Projeto / Solução</label>
+            <input id="p-projeto" type="text" placeholder="Ex.: Plataforma de Inspeção com IA">
+          </div>
+          <div class="lead-field">
+            <label for="p-setor">Setor / Vertical principal</label>
+            <select id="p-setor">
+              <option value="geral">SaaS / B2B / B2C / Tecnologia Geral</option>
+              <option value="fintech">Fintech / Insurtech / Serviços Financeiros</option>
+              <option value="edtech">Edtech / Educação &amp; Capacitação</option>
+              <option value="healthtech">Healthtech / Biotech / Femtech &amp; Saúde</option>
+              <option value="agritech_bio">Agtech / Agritech / Foodtech &amp; Bioeconomia</option>
+              <option value="logtech">Logtech / Logística / Supply Chain &amp; Mobilidade</option>
+              <option value="retailtech">Retailtech / Martech / Adtech &amp; Varejo</option>
+              <option value="proptech">Proptech / Construtech / Imobiliário &amp; Cidades</option>
+              <option value="govtech">Govtech / Inovação Aberta &amp; Setor Público</option>
+              <option value="cleantech">Cleantech / Greentech / Energytech &amp; Clima</option>
+              <option value="ia_deeptech">IA / DeepTech / Indústria 4.0 &amp; Hardware</option>
+              <option value="legaltech_hr">Lawtech / Legaltech / HRtech &amp; Gestão</option>
+              <option value="mediatech_sport">Mediatech / Sportstech / Fashiontech &amp; Criativa</option>
+              <option value="impacto_esg">Impacto Socioambiental / Sustentabilidade (ESG)</option>
+            </select>
+          </div>
+          <div class="lead-field lead-full">
+            <label for="p-descricao">Resumo do projeto (problema, solução tecnológica e diferencial) *</label>
+            <textarea id="p-descricao" placeholder="Descreva em 3 a 5 linhas o que sua solução faz, qual tecnologia utiliza e qual problema resolve. Quanto mais concreto, mais realista será a simulação de nota nos editais."></textarea>
+          </div>
+          <div class="lead-field lead-full">
+            <label>Estágio real na régua TRL (Technology Readiness Level)</label>
+            <div class="wiz-radios">
+              <label class="wiz-radio"><input type="radio" name="p-trl" value="trl_1_2"><div><strong>Ideia, pesquisa ou conceito (TRL 1 a 2)</strong><span>Conceito documentado ou telas/maquetes, ainda sem prova de conceito funcional testada.</span></div></label>
+              <label class="wiz-radio"><input type="radio" name="p-trl" value="trl_3_4" checked><div><strong>Prova de conceito / Validação em lab (TRL 3 a 4)</strong><span>Componentes funcionais testados com resultados medidos que sustentam viabilidade técnica.</span></div></label>
+              <label class="wiz-radio"><input type="radio" name="p-trl" value="trl_5_6"><div><strong>Protótipo em validação em ambiente relevante (TRL 5 a 6)</strong><span>Protótipo funcional testado em piloto ou ambiente próximo ao real.</span></div></label>
+              <label class="wiz-radio"><input type="radio" name="p-trl" value="trl_7_9"><div><strong>Pronto para escalar ou já no mercado (TRL 7 a 9)</strong><span>Sistema operacional qualificado, com clientes iniciais ou em escala comercial.</span></div></label>
+              <label class="wiz-radio"><input type="radio" name="p-trl" value="sem_projeto"><div><strong>Ainda não tenho um projeto definido</strong><span>Quero entender as portas de entrada e estruturar uma frente de inovação.</span></div></label>
+            </div>
+          </div>
+        </div>
+        <select id="p-est" hidden><option value="Ideação e MVP">Ideação e MVP</option><option value="Tração">Tração</option><option value="Escala">Escala</option></select>
+        <div class="lead-actions" style="flex-wrap:wrap;margin-top:14px">
+          <button type="button" id="wiz-back-2" style="padding:11px 14px">← Voltar</button>
+          <button type="button" id="wiz-next-2" class="lead-btn">Continuar para Equipe e Prazo →</button>
+        </div>
+      </div>
+
+      <div class="wiz-pane" id="wp-3" hidden>
+        <div class="lead-sec">3. Recurso Buscado, Equipe e Janela de Submissão</div>
+        <div class="lead-grid">
+          <div class="lead-field">
+            <label for="p-busca">Tipo de recurso prioritário</label>
+            <select id="p-busca">
+              <option value="">Não sei ainda — quero o diagnóstico completo</option>
+              <option value="Subvenção">Subvenção Econômica (não reembolsável)</option>
+              <option value="Crédito">Crédito subsidiado para Inovação (BNDES/Finep)</option>
+              <option value="Inovação aberta">Inovação Aberta / CPSI / Parceria ICT</option>
+              <option value="Aceleração">Aceleração, Mentoria e Investimento</option>
+              <option value="Incubação">Incubação / Parque Tecnológico</option>
+              <option value="Prêmio">Prêmios e Competições</option>
+            </select>
+          </div>
+          <div class="lead-field">
+            <label for="p-urgencia">Quando pretende submeter?</label>
+            <select id="p-urgencia">
+              <option value="60_dias">Nos próximos 60 dias (Urgente)</option>
+              <option value="6_meses" selected>Nos próximos 6 meses</option>
+              <option value="2027">No planejamento de 2027</option>
+              <option value="explorando">Ainda estou explorando</option>
+            </select>
+          </div>
+          <div class="lead-field">
+            <label for="p-titulacao">Maior titulação acadêmica na equipe</label>
+            <select id="p-titulacao">
+              <option value="graduado">Ensino Superior / Graduação ou Técnico</option>
+              <option value="pos">Especialização / MBA</option>
+              <option value="mestre_doutor">Mestre(s) ou Doutor(es) / Pós-Doc na equipe</option>
+              <option value="estudante">Estudantes Universitários (Graduação em curso)</option>
+            </select>
+          </div>
+          <div class="lead-field">
+            <label for="p-dedicacao">Tamanho e dedicação da equipe</label>
+            <select id="p-dedicacao">
+              <option value="2_mais" selected>2 ou mais membros dedicados ao projeto</option>
+              <option value="solo">Empreendedor individual (1 pessoa)</option>
+              <option value="parcial">Equipe com dedicação parcial</option>
+            </select>
+          </div>
+          <div class="lead-field lead-full">
+            <label>Diferenciais Técnicos e Requisitos de Fomento</label>
+            <div class="match-checks">
+              <label class="match-check"><input type="checkbox" id="p-tech"> Formação em TI, Engenharia ou Ciências Exatas/Biológicas</label>
+              <label class="match-check"><input type="checkbox" id="p-ict"> Parceria/vínculo com ICT, Universidade ou NIT</label>
+              <label class="match-check"><input type="checkbox" id="p-contrapartida"> Capacidade de contrapartida financeira (5% a 20%)</label>
+              <label class="match-check"><input type="checkbox" id="p-pi"> Patente, Software registrado ou Propriedade Intelectual</label>
+              <label class="match-check"><input type="checkbox" id="p-mulheres"> Liderança ou fundadora mulher</label>
+            </div>
+          </div>
+        </div>
+
+        <label class="lead-lgpd">
+          <input id="l-lgpd" type="checkbox" required checked>
+          <span>Concordo que meus dados serão utilizados por <strong>Silvana Fanni | Consultoria em Fomento &amp; Inovação</strong> para geração do diagnóstico técnico, recomendações de editais e atendimento (CRM), conforme a <strong>LGPD (Lei nº 13.709/2018)</strong>.</span>
+        </label>
+        <div class="lead-actions" style="flex-wrap:wrap">
+          <button type="button" id="wiz-back-3" style="padding:11px 14px">← Voltar</button>
+          <button id="lead-submit" type="submit" class="lead-btn">Gerar Diagnóstico e Relatório PDF</button>
+          <button id="lead-clear" type="button" style="padding:11px 12px">Limpar</button>
+        </div>
       </div>
     </form>
   </div>
 </div>
+
+<div id="report-overlay" class="rep-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="rep-title-h">
+  <div class="rep-sheet" id="rep-sheet"></div>
+</div>
+
 <main>
+  <div class="brand-bar">
+    <div>
+      <span class="brand-name">Silvana Fanni | Consultoria em Fomento &amp; Inovação</span>
+      <span class="brand-sub">Radar de Editais, Diagnóstico de Aderência e Estruturação de Propostas</span>
+    </div>
+    <a class="brand-wa" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20vim%20pelo%20Radar%20de%20Editais%20e%20gostaria%20de%20conversar%20sobre%20capta%C3%A7%C3%A3o%20de%20fomento." target="_blank" rel="noopener noreferrer">💬 (32) 99908-7323</a>
+  </div>
   <h1>Radar de editais para startups</h1>
-  <p class="sub">Fomento, subvenção, incubação e aceleração num só lugar, com prazo à vista.</p>
+  <p class="sub">Fomento, subvenção, crédito, inovação aberta e diagnóstico técnico de aderência num só lugar.</p>
   <div class="bar" hidden><button id="busca-toggle" type="button" aria-expanded="false" aria-controls="busca-panel" hidden>Acompanhar descobertas</button></div>
   <section id="busca-panel" class="busca-panel" hidden aria-label="Acompanhamento das descobertas">
     <h2>O que o Radar está encontrando</h2>
@@ -283,13 +429,14 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
   <div id="src" class="demo"></div>
   <div class="match-cta" id="match-banner">
     <div class="match-cta-info">
-      <strong id="match-banner-title">🎯 Descubra quais editais têm maior chance de aprovação para você</strong>
-      <span id="match-banner-sub">Faça um diagnóstico gratuito da sua startup e da qualificação da sua equipe (titulação, CNPJ, setor e estágio) para filtrar os editais ideais.</span>
+      <strong id="match-banner-title">🎯 Diagnóstico Técnico de Fomento &amp; Simulação de Nota em PDF</strong>
+      <span id="match-banner-sub">Responda em 3 passos (porte, TRL, resumo do projeto e equipe) para ranquear os 140+ editais e gerar seu Relatório Preliminar de Aderência e Potencial gratuito.</span>
     </div>
     <div class="acts" style="flex-wrap:wrap">
-      <button id="match-toggle" type="button" class="btn-primary">Fazer diagnóstico gratuito</button>
-      <button id="match-nova-startup" type="button" hidden>Avaliar outra Startup</button>
-      <button id="match-reset-all" type="button" hidden>Limpar diagnóstico</button>
+      <button id="match-toggle" type="button" class="btn-primary">Gerar Diagnóstico Gratuito</button>
+      <button id="match-ver-relatorio" type="button" hidden>📄 Ver relatório PDF</button>
+      <button id="match-nova-startup" type="button" hidden>Avaliar outro Projeto</button>
+      <button id="match-reset-all" type="button" hidden>Limpar</button>
     </div>
   </div>
   <div class="tools">
@@ -401,7 +548,10 @@ var NOMES_SETOR={
   mediatech_sport:"Mediatech, Sportstech & Fashiontech",
   impacto_esg:"Impacto & ESG"
 };
-var NOMES_CNPJ={nao:"Sem CNPJ (Pessoa Física / Equipe)",mei:"MEI",me_epp:"Micro/Pequena Empresa (ME/EPP)",media_grande:"Média/Grande Empresa ou ICT"};
+var NOMES_CNPJ={nao:"Sem CNPJ (Pessoa Física / Equipe)",mei:"MEI (até R$ 81 mil/ano)",me_epp:"ME / EPP (até R$ 4,8 milhões/ano)",pequena:"Pequena Empresa (R$ 4,8M a R$ 16M)",media_grande:"Média / Grande Empresa ou ICT"};
+var NOMES_TRL={trl_1_2:"TRL 1–2 (Ideia / Conceito)",trl_3_4:"TRL 3–4 (Prova de conceito / Lab)",trl_5_6:"TRL 5–6 (Protótipo em validação)",trl_7_9:"TRL 7–9 (Escala / Mercado)",sem_projeto:"Projeto em estruturação"};
+var NOMES_URGENCIA={"60_dias":"Próximos 60 dias (Urgente)","6_meses":"Próximos 6 meses","2027":"Planejamento 2027","explorando":"Explorando oportunidades"};
+var NOMES_REGIME={simples:"Simples Nacional / Inova Simples",lucro_presumido:"Lucro Presumido",lucro_real:"Lucro Real (Lei do Bem)",sem_cnpj:"Sem CNPJ"};
 var NOMES_TITULACAO={graduado:"Graduação / Técnico",pos:"Especialização / MBA",mestre_doutor:"Mestre(s) ou Doutor(es)",estudante:"Estudante Universitário"};
 function avaliarMatch(e,p){
   if(!p||!p.ativo)return null;
@@ -540,18 +690,20 @@ function setData(list,label,isDemo){
 }
 function atualizarBannerPerfil(){
   if(lead&&lead.nome&&perfil&&perfil.ativo){
-    var emp=lead.empresa?(" · "+lead.empresa):"";
+    var emp=(perfil.nome_projeto||lead.empresa)?(" · "+(perfil.nome_projeto||lead.empresa)):"";
     var local=lead.cidade&&lead.uf?(lead.cidade+"/"+lead.uf):(perfil.uf||"Nacional");
-    var cnpj=NOMES_CNPJ[perfil.cnpj]||(perfil.cnpj==="nao"?"Sem CNPJ":"Com CNPJ");
-    $("match-banner-title").textContent="🎯 Diagnóstico ativo: "+lead.nome+emp+" ("+local+") · "+cnpj;
-    $("match-banner-sub").textContent="Mostrando os editais mais compatíveis com o perfil da sua startup e qualificação da equipe.";
+    var trlLbl=NOMES_TRL[perfil.trl]||perfil.est;
+    $("match-banner-title").textContent="🎯 Diagnóstico ativo: "+lead.nome+emp+" ("+local+") · "+trlLbl;
+    $("match-banner-sub").textContent="Clique em \"📋 Diagnóstico IA\" em qualquer edital abaixo para gerar o relatório PDF com nota atual vs. potencial.";
     $("match-toggle").textContent="Editar diagnóstico";
+    $("match-ver-relatorio").hidden=!ultimoRelatorio;
     $("match-nova-startup").hidden=false;
     $("match-reset-all").hidden=false;
   }else{
-    $("match-banner-title").textContent="🎯 Descubra quais editais têm maior chance de aprovação para você";
-    $("match-banner-sub").textContent="Faça um diagnóstico gratuito da sua startup e da qualificação da sua equipe (titulação, CNPJ, setor e estágio) para filtrar os editais ideais.";
-    $("match-toggle").textContent="Fazer diagnóstico gratuito";
+    $("match-banner-title").textContent="🎯 Diagnóstico Técnico de Fomento & Simulação de Nota em PDF";
+    $("match-banner-sub").textContent="Responda em 3 passos (porte, TRL, resumo do projeto e equipe) para ranquear os editais e gerar seu Relatório Preliminar de Aderência e Potencial gratuito.";
+    $("match-toggle").textContent="Gerar Diagnóstico Gratuito";
+    $("match-ver-relatorio").hidden=true;
     $("match-nova-startup").hidden=true;
     $("match-reset-all").hidden=true;
   }
@@ -613,19 +765,29 @@ function render(){
     e.pend?'<b style="font-size:1rem">Data a revisar</b><span>'+e.dt.toLocaleDateString("pt-BR")+(e.d<0?' · data passada':'')+'</span>':
     e.d===0?'<b style="font-size:1rem">Prazo hoje</b><span>Confira o horário no edital</span>':enc?'<b>Encerrado</b><span>'+e.dt.toLocaleDateString("pt-BR")+'</span>':'<b>'+e.d+'</b><span>'+(e.d===1?'dia restante':'dias restantes')+'</span>';
     var lnk=/^https?:\/\//.test(e.link)?'<a class="lnk" href="'+esc(e.link)+'" target="_blank" rel="noopener noreferrer">Ver edital</a>':'';
-    return '<article class="item'+(enc?' enc':urg?' urg':'')+'"><div class="top"><div><h2>'+esc(e.t)+'</h2><div class="org">'+esc(e.o)+'</div></div><div class="days">'+dias+'</div></div><p class="desc">'+esc(e.desc)+'</p>'+mBox+'<div class="tags">'+tags+'</div><div class="foot"><span class="val">'+brl(e.v)+'</span><span class="acts">'+lnk+'<button data-i="'+i+'" aria-pressed="'+(!!saved[k])+'">'+(saved[k]?'Acompanhando':'Acompanhar')+'</button></span></div></article>'
+    var btnDiag='<button type="button" class="btn-diag" data-diag="'+i+'">📋 Diagnóstico IA</button>';
+    return '<article class="item'+(enc?' enc':urg?' urg':'')+'"><div class="top"><div><h2>'+esc(e.t)+'</h2><div class="org">'+esc(e.o)+'</div></div><div class="days">'+dias+'</div></div><p class="desc">'+esc(e.desc)+'</p>'+mBox+'<div class="tags">'+tags+'</div><div class="foot"><span class="val">'+brl(e.v)+'</span><span class="acts">'+btnDiag+lnk+'<button data-i="'+i+'" aria-pressed="'+(!!saved[k])+'">'+(saved[k]?'Acompanhando':'Acompanhar')+'</button></span></div></article>'
   }).join("")+btnVerTodos;
   if($("btn-ver-todos-match"))$("btn-ver-todos-match").onclick=function(){$("min-match").value="0";render()};
 }
 $("list").addEventListener("click",function(ev){
-  var b=ev.target.closest("button");if(!b||b.id==="btn-ver-todos-match")return;
+  var bd=ev.target.closest("button[data-diag]");
+  if(bd){
+    var ed=E[+bd.getAttribute("data-diag")];
+    if(ed)iniciarDiagnosticoEdital(ed);
+    return;
+  }
+  var b=ev.target.closest("button[data-i]");if(!b)return;
   var e=E[+b.getAttribute("data-i")],k=e.t+"|"+e.o;saved[k]=!saved[k];persist();render()
 });
 ["q","min-match","setor","tipo","est","ord"].forEach(function(id){$(id).addEventListener("input",render)});
-// ---------- Formulário Único: Captura de Lead (CRM & LGPD) + Perfil de Match ----------
+// ---------- Formulário Único em 3 Passos + Motor de Relatório Preliminar (Consultoria Silvana Fanni) ----------
 var CRM_EMAIL_DESTINO="silvanafanni@gmail.com";
-var CRM_WEBHOOK_URL="https://crmsilvana.vercel.app/api/webhook/leads?secret=86b24a30b3ef9269a373385a148f93ecf9d025864ac3ef00"; // Integração com CRM Silvana Fanni
-var lead=null;
+var CRM_WEBHOOK_URL="https://crmsilvana.vercel.app/api/webhook/leads?secret=86b24a30b3ef9269a373385a148f93ecf9d025864ac3ef00";
+var CONSULTORIA_NOME="Silvana Fanni | Consultoria em Fomento & Inovação";
+var CONSULTORIA_WA="5532999087323";
+var CONSULTORIA_WA_FMT="(32) 99908-7323";
+var lead=null,editalAlvoDiag=null,ultimoRelatorio=null,passoWiz=1;
 try{lead=JSON.parse(localStorage.getItem("radar-lead-crm-v2")||"null")}catch(e){}
 function formatarZap(v){
   var d=String(v||"").replace(/\D/g,"").slice(0,11);
@@ -634,6 +796,51 @@ function formatarZap(v){
   return d;
 }
 $("l-zap").addEventListener("input",function(){this.value=formatarZap(this.value)});
+function trlParaEstagio(trl){
+  if(trl==="trl_7_9")return "Escala";
+  if(trl==="trl_5_6")return "Tração";
+  return "Ideação e MVP";
+}
+function getTrlSelecionado(){
+  var r=document.querySelector('input[name="p-trl"]:checked');
+  return r?r.value:"trl_3_4";
+}
+function setTrlSelecionado(v){
+  var r=document.querySelector('input[name="p-trl"][value="'+(v||"trl_3_4")+'"]');
+  if(r)r.checked=true;
+}
+function irPasso(n){
+  passoWiz=n;
+  [1,2,3].forEach(function(i){
+    $("wp-"+i).hidden=(i!==n);
+    var s=$("ws-"+i);
+    s.className="wiz-step"+(i===n?" active":i<n?" done":"");
+  });
+  $("lead-err").hidden=true;
+}
+function validarPasso1(){
+  var nome=$("l-nome").value.trim(),email=$("l-email").value.trim(),zap=$("l-zap").value.trim(),uf=$("l-uf").value,cidade=$("l-cidade").value.trim();
+  var err=$("lead-err");
+  if(!nome||nome.length<2){err.textContent="Por favor, informe seu nome completo.";err.hidden=false;$("l-nome").focus();return false}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Por favor, informe um e-mail válido.";err.hidden=false;$("l-email").focus();return false}
+  if(zap.replace(/\D/g,"").length<10){err.textContent="Por favor, informe seu telefone/WhatsApp com DDD.";err.hidden=false;$("l-zap").focus();return false}
+  if(!uf){err.textContent="Por favor, selecione o seu Estado (UF).";err.hidden=false;$("l-uf").focus();return false}
+  if(!cidade||cidade.length<2){err.textContent="Por favor, informe a sua cidade.";err.hidden=false;$("l-cidade").focus();return false}
+  err.hidden=true;return true;
+}
+function validarPasso2(){
+  var desc=$("p-descricao").value.trim(),trl=getTrlSelecionado();
+  var err=$("lead-err");
+  if(trl!=="sem_projeto"&&desc.length<20){
+    err.textContent="Descreva seu projeto em pelo menos uma frase (problema e solução) para simularmos a pontuação nos editais.";
+    err.hidden=false;$("p-descricao").focus();return false;
+  }
+  err.hidden=true;return true;
+}
+$("wiz-next-1").onclick=function(){if(validarPasso1())irPasso(2)};
+$("wiz-back-2").onclick=function(){irPasso(1)};
+$("wiz-next-2").onclick=function(){if(validarPasso2())irPasso(3)};
+$("wiz-back-3").onclick=function(){irPasso(2)};
 function popularFormUnificado(){
   if(lead){
     $("l-nome").value=lead.nome||"";
@@ -648,10 +855,15 @@ function popularFormUnificado(){
     if(!lead||!lead.uf)$("l-uf").value=perfil.uf||"";
     if(!lead||!lead.empresa)$("l-empresa").value=perfil.nome||"";
     $("p-cnpj").value=perfil.cnpj==="sim"?"me_epp":(perfil.cnpj||"me_epp");
+    $("p-regime").value=perfil.regime||"simples";
     $("p-tempo-cnpj").value=perfil.tempo_cnpj||"ate_2";
-    $("p-est").value=perfil.est||"Ideação e MVP";
+    $("p-projeto").value=perfil.nome_projeto||"";
+    $("p-descricao").value=perfil.descricao||"";
+    setTrlSelecionado(perfil.trl||"trl_3_4");
+    $("p-est").value=perfil.est||trlParaEstagio(perfil.trl||"trl_3_4");
     $("p-setor").value=perfil.setor||"geral";
     $("p-busca").value=perfil.busca||"";
+    $("p-urgencia").value=perfil.urgencia||"6_meses";
     $("p-titulacao").value=perfil.titulacao||(perfil.estudante?"estudante":"graduado");
     $("p-dedicacao").value=perfil.dedicacao||"2_mais";
     $("p-tech").checked=!!perfil.tech;
@@ -660,9 +872,15 @@ function popularFormUnificado(){
     $("p-pi").checked=!!perfil.pi;
     $("p-mulheres").checked=!!perfil.mulheres;
   }
+  var ctx=$("wiz-edital-ctx");
+  if(editalAlvoDiag){
+    ctx.innerHTML="<strong>📋 Simulando parecer técnico para:</strong> "+esc(editalAlvoDiag.t)+" ("+esc(editalAlvoDiag.o)+")";
+    ctx.hidden=false;
+  }else{
+    ctx.hidden=true;
+  }
 }
 function verificarEntrada(){
-  // O visitante entra livremente na lista de editais; o formulário abre apenas ao clicar na oferta de diagnóstico
   $("lead-overlay").hidden=true;
   atualizarBannerPerfil();
 }
@@ -675,11 +893,16 @@ function limparCamposForm(manterContato){
     $("l-cidade").value="";
   }
   $("l-empresa").value="";
+  $("p-projeto").value="";
+  $("p-descricao").value="";
   $("p-cnpj").value="me_epp";
+  $("p-regime").value="simples";
   $("p-tempo-cnpj").value="ate_2";
+  setTrlSelecionado("trl_3_4");
   $("p-est").value="Ideação e MVP";
   $("p-setor").value="geral";
   $("p-busca").value="";
+  $("p-urgencia").value="6_meses";
   $("p-titulacao").value="graduado";
   $("p-dedicacao").value="2_mais";
   $("p-tech").checked=false;
@@ -690,19 +913,229 @@ function limparCamposForm(manterContato){
   $("l-lgpd").checked=true;
   $("lead-err").hidden=true;
 }
-$("match-toggle").onclick=function(){
+function calcularTemperaturaLead(p){
+  var temCnpj=p.cnpj&&p.cnpj!=="nao";
+  if(p.urgencia==="60_dias"||(p.urgencia==="6_meses"&&temCnpj&&p.trl!=="trl_1_2"&&p.trl!=="sem_projeto"))return "QUENTE";
+  if(p.urgencia==="explorando"||p.trl==="sem_projeto")return "FRIO";
+  return "MORNO";
+}
+function buscarAlternativas(editalAtual,p){
+  var candidatos=E.filter(function(e){
+    return e.automatico&&e.limite>Date.now()&&e.validade>Date.now()&&(e.continuo||(e.d!==null&&e.d>=0))&&!e.pend&&!Number(e.rev)&&!e.fora&&!e.dup&&(!editalAtual||e.t!==editalAtual.t);
+  });
+  return candidatos.map(function(e){
+    var m=avaliarMatch(e,p);
+    return {edital:e,score:m?m.score:50,incomp:m?m.incomp:false,resumo:m?m.resumo:""};
+  }).filter(function(x){return !x.incomp}).sort(function(a,b){return b.score-a.score}).slice(0,3);
+}
+function enviarLeadCRM(payloadLead,diag,edital){
+  var temp=calcularTemperaturaLead(perfil||{});
+  var corpo=Object.assign({},payloadLead,{
+    temperatura_lead:temp,
+    edital_analisado:edital?(edital.t+" ("+edital.o+")"):"Diagnóstico geral",
+    nota_atual:diag?diag.pontuacao_atual:null,
+    nota_potencial:diag?diag.pontuacao_potencial:null,
+    ganho_estimado:diag?diag.ganho_estimado:null,
+    veredito:diag?diag.veredito:null
+  });
+  if(CRM_EMAIL_DESTINO){
+    try{
+      var fd=new FormData();
+      fd.append("_subject","["+temp+"] Diagnóstico Fomento: "+corpo.nome+" - "+(corpo.empresa||corpo.nome_projeto||"Projeto")+" ("+corpo.cidade+"/"+corpo.uf+")");
+      fd.append("_template","table");
+      fd.append("_captcha","false");
+      fd.append("Temperatura_Lead",temp);
+      fd.append("Nome",corpo.nome);
+      fd.append("Email",corpo.email);
+      fd.append("WhatsApp",corpo.zap);
+      fd.append("Cidade_UF",corpo.cidade+"/"+corpo.uf);
+      fd.append("Empresa_Startup",corpo.empresa||"Não informada");
+      fd.append("Projeto",corpo.nome_projeto||"Não informado");
+      fd.append("Descricao_Projeto",corpo.descricao_projeto||"Não informada");
+      fd.append("Porte_ROB",corpo.cnpj);
+      fd.append("Regime_Tributario",corpo.regime_tributario||"");
+      fd.append("TRL",corpo.trl_label||"");
+      fd.append("Urgencia_Submissao",corpo.urgencia_label||"");
+      fd.append("Setor_Vertical",NOMES_SETOR[corpo.setor]||corpo.setor);
+      fd.append("Modalidade_Buscada",corpo.modalidade_buscada);
+      fd.append("Titulacao_Equipe",corpo.titulacao);
+      fd.append("Diferenciais_Tecnicos",(corpo.diferenciais||[]).join(", ")||"Nenhum");
+      if(edital&&diag){
+        fd.append("Edital_Analisado",edital.t+" ("+edital.o+")");
+        fd.append("Simulacao_Nota","Atual: "+diag.pontuacao_atual+"/100 | Potencial: "+diag.pontuacao_potencial+"/100 (+"+diag.ganho_estimado+" pts)");
+        fd.append("Veredito_Preliminar",diag.veredito);
+      }
+      fd.append("Consentimento_LGPD","Sim (LGPD)");
+      fd.append("Data_Hora",new Date().toLocaleString("pt-BR"));
+      fetch("https://formsubmit.co/ajax/"+CRM_EMAIL_DESTINO,{method:"POST",headers:{"Accept":"application/json"},body:fd}).catch(function(){});
+    }catch(e){}
+  }
+  if(CRM_WEBHOOK_URL){
+    try{fetch(CRM_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo)}).catch(function(){})}catch(e){}
+  }
+}
+function diagnosticoLocalBackup(p,e){
+  var m=avaliarMatch(e,p)||{score:65,incomp:false,resumo:""};
+  var base=Math.max(28,Math.min(72,Math.round(m.score*0.72)));
+  var pot=Math.min(91,base+(m.incomp?18:24));
+  var crits=[
+    {nome:"1. Mérito Tecnológico e Inovação",maximo:20,atual:+(base*0.2).toFixed(1),com_melhorias:+(pot*0.2).toFixed(1)},
+    {nome:"2. Relevância e Aderência ao Edital",maximo:20,atual:+(base*0.2).toFixed(1),com_melhorias:+(pot*0.2).toFixed(1)},
+    {nome:"3. Equipe e Capacidade Técnica",maximo:20,atual:+(base*0.2).toFixed(1),com_melhorias:+(pot*0.2).toFixed(1)},
+    {nome:"4. Cronograma e Orçamento",maximo:10,atual:+(base*0.1).toFixed(1),com_melhorias:+(pot*0.1).toFixed(1)},
+    {nome:"5. Resultados Esperados e Impactos",maximo:20,atual:+(base*0.2).toFixed(1),com_melhorias:+(pot*0.2).toFixed(1)},
+    {nome:"6. Histórico e Elegibilidade da Proponente",maximo:10,atual:+(base*0.1).toFixed(1),com_melhorias:+(pot*0.1).toFixed(1)}
+  ].map(function(c){c.variacao=+(c.com_melhorias-c.atual).toFixed(1);return c});
+  var totA=+(crits.reduce(function(s,c){return s+c.atual},0)).toFixed(1);
+  var totP=+(crits.reduce(function(s,c){return s+c.com_melhorias},0)).toFixed(1);
+  return {
+    fonte_analise:"local_fallback",
+    status_aderencia:m.incomp?"Baixa aderência":totP>=76?"Alta aderência":"Aderência parcial",
+    veredito:m.incomp?"NÃO RECOMENDADO NESTA CONFIGURAÇÃO":totP>=76?"RECOMENDADO SUBMETER COM ESTRUTURAÇÃO":"SUBMISSÃO CONDICIONADA",
+    pontuacao_atual:totA,pontuacao_potencial:totP,ganho_estimado:+(totP-totA).toFixed(1),
+    criterios:crits,
+    sintese_executiva:"Avaliação preliminar baseada no cruzamento entre o perfil informado ("+(NOMES_TRL[p.trl]||p.est)+") e os requisitos do edital "+e.t+". "+m.resumo,
+    bloqueadores:["Validar formalmente o TRL mínimo e a documentação fiscal (certidões/CADIN).","Estruturar matriz de riscos tecnológicos, cronograma com parceiros/ICTs e rubricas permitidas pela agência."],
+    recomendacao_continuidade:m.incomp?"Avalie os editais alternativos mais aderentes abaixo ou consulte a especialista para verificar possibilidade de parceria/ICT.":"Há potencial concreto de aprovação com estruturação técnica especializada e revisão estilo parecerista antes da submissão.",
+    trilha_fomento:(p.regime==="lucro_real"?"Empresa em Lucro Real: avalie também a Lei do Bem (Lei 11.196/2005) paralelamente às chamadas de fomento. ":"")+"Combine subvenção estadual/EMBRAPII para provas de conceito (TRL 1–3), FINEP para validação (TRL 3–6) e crédito subsidiado para escala (TRL 6–9)."
+  };
+}
+function renderizarRelatorio(edital,diag,alts){
+  var clsAder=/alta/i.test(diag.status_aderencia)?"hi":/baixa/i.test(diag.status_aderencia)?"lo":"md";
+  var clsVer=/NÃO RECOMENDADO/i.test(diag.veredito)?"lo":/RECOMENDADO SUBMETER/i.test(diag.veredito)?"hi":"";
+  var projNome=(perfil&&perfil.nome_projeto)||(lead&&lead.empresa)||"Projeto Inovador";
+  var empNome=(lead&&lead.empresa)||(lead&&lead.nome)||"Proponente";
+  var linhas=(diag.criterios||[]).map(function(c){
+    var corte=c.maximo*0.7;
+    var clsAt=c.atual<corte?"baixo":"bom";
+    var clsPot=c.com_melhorias<corte?"baixo":"bom";
+    return '<tr><td>'+esc(c.nome)+'</td><td class="num">'+c.maximo+'</td><td class="num '+clsAt+'">'+Number(c.atual).toFixed(1)+'</td><td class="num '+clsPot+'">'+Number(c.com_melhorias).toFixed(1)+'</td><td class="num bom">+'+Number(c.variacao).toFixed(1)+'</td></tr>';
+  }).join("");
+  var bloqs=(diag.bloqueadores||[]).map(function(b){return '<li>'+esc(b)+'</li>'}).join("");
+  var altsHtml=alts.length?('<div class="rep-sec">Alternativas abertas agora com alta aderência no Radar</div><div class="rep-alts">'+alts.map(function(a){
+    var idx=E.indexOf(a.edital);
+    return '<div class="rep-alt"><div class="rep-alt-info"><strong>'+esc(a.edital.t)+'</strong><span>'+esc(a.edital.o)+' · '+a.score+'% compatível · '+esc(a.edital.tipo)+'</span></div><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="lnk" href="'+esc(a.edital.link)+'" target="_blank" rel="noopener noreferrer">Edital</a><button type="button" class="btn-diag rep-btn-alt-diag" data-alt-diag="'+idx+'">Simular este</button></div></div>';
+  }).join("")+'</div>'):"";
+  var msgWa="Olá Silvana! Fiz o Diagnóstico Preliminar no Radar de Editais.%0A"+
+    "*Projeto:* "+encodeURIComponent(projNome)+" ("+encodeURIComponent(empNome)+")%0A"+
+    "*Edital analisado:* "+encodeURIComponent(edital.t)+" ("+encodeURIComponent(edital.o)+")%0A"+
+    "*Nota simulada:* "+diag.pontuacao_atual+"/100 → Potencial "+diag.pontuacao_potencial+"/100 (+"+diag.ganho_estimado+" pts)%0A"+
+    "*Veredito:* "+encodeURIComponent(diag.veredito)+"%0A"+
+    "Gostaria de conversar sobre a estruturação da proposta.";
+  var hojeFmt=new Date().toLocaleDateString("pt-BR");
+  $("rep-sheet").innerHTML=
+    '<div class="rep-head"><div><div class="rep-kicker">DIAGNÓSTICO PRELIMINAR DE ADERÊNCIA E POTENCIAL</div><h2 class="rep-title" id="rep-title-h">'+esc(projNome)+'</h2><div class="rep-sub">'+esc(empNome)+(lead&&lead.uf?' · '+esc(lead.cidade+'/'+lead.uf):'')+' · '+esc(NOMES_TRL[perfil&&perfil.trl]||"")+'</div></div><div class="rep-brand">'+esc(CONSULTORIA_NOME)+'</div></div>'+
+    '<div class="rep-edital-box"><strong>CHAMADA / EDITAL ANALISADO:</strong> '+esc(edital.t)+' — '+esc(edital.o)+(edital.prazo?' · Prazo: '+edital.prazo.split('-').reverse().join('/'):' · Fluxo contínuo')+'<div><span class="rep-badge '+clsAder+'">Avaliação preliminar: '+esc(diag.status_aderencia)+'</span></div></div>'+
+    '<div class="rep-kpis">'+
+      '<div class="rep-kpi"><div class="rep-kpi-h">Pontuação Atual</div><div class="rep-kpi-v"><strong>'+Number(diag.pontuacao_atual).toFixed(1)+'</strong><span>/ 100</span></div></div>'+
+      '<div class="rep-kpi"><div class="rep-kpi-h">Potencial com Melhorias</div><div class="rep-kpi-v"><strong>'+Number(diag.pontuacao_potencial).toFixed(1)+'</strong><span>/ 100</span></div></div>'+
+      '<div class="rep-kpi gain"><div class="rep-kpi-h">Ganho Estimado</div><div class="rep-kpi-v"><strong>+'+Number(diag.ganho_estimado).toFixed(1)+'</strong><span>pontos</span></div></div>'+
+    '</div>'+
+    '<div class="rep-sec">Pontuação simulada por critério</div>'+
+    '<div class="rep-table-wrap"><table class="rep-table"><thead><tr><th>Critério</th><th class="num">Máximo</th><th class="num">Atual</th><th class="num">Com Melhorias</th><th class="num">Variação</th></tr></thead><tbody>'+linhas+
+    '<tr class="tot"><td>TOTAL</td><td class="num">100</td><td class="num">'+Number(diag.pontuacao_atual).toFixed(1)+'</td><td class="num">'+Number(diag.pontuacao_potencial).toFixed(1)+'</td><td class="num">+'+Number(diag.ganho_estimado).toFixed(1)+'</td></tr></tbody></table></div>'+
+    '<div class="rep-note">Referência técnica: mínimo de 70% da pontuação máxima em cada critério. Simulação preliminar; não representa garantia de aprovação.</div>'+
+    '<div class="rep-sec">Síntese executiva da avaliação</div><p class="rep-p">'+esc(diag.sintese_executiva)+'</p>'+
+    '<div class="rep-sec">Gates, bloqueadores e alavancas de pontuação</div><ul class="rep-list">'+bloqs+'</ul>'+
+    '<div class="rep-sec">Recomendação de continuidade</div><div class="rep-veredito '+clsVer+'"><strong>'+esc(diag.veredito)+'</strong><p class="rep-p" style="margin:0">'+esc(diag.recomendacao_continuidade)+'</p></div>'+
+    '<div class="rep-sec">Trilha estratégica de fomento para o seu estágio</div><p class="rep-p">'+esc(diag.trilha_fomento)+'</p>'+
+    altsHtml+
+    '<div class="rep-foot-sign"><span>'+esc(CONSULTORIA_NOME)+' · WhatsApp '+CONSULTORIA_WA_FMT+'</span><span>Emitido em '+hojeFmt+'</span></div>'+
+    '<div class="rep-actions">'+
+      '<button type="button" class="rep-btn-pdf" id="rep-print">🖨️ Baixar Relatório em PDF</button>'+
+      '<a class="rep-btn-wa" href="https://wa.me/'+CONSULTORIA_WA+'?text='+msgWa+'" target="_blank" rel="noopener noreferrer">💬 Estruturar com Silvana Fanni</a>'+
+      '<button type="button" id="rep-edit-proj">Editar dados do projeto</button>'+
+      '<button type="button" id="rep-close">Fechar</button>'+
+    '</div>';
+  $("rep-print").onclick=function(){window.print()};
+  $("rep-close").onclick=function(){$("report-overlay").hidden=true};
+  $("rep-edit-proj").onclick=function(){
+    $("report-overlay").hidden=true;
+    editalAlvoDiag=edital;
+    popularFormUnificado();
+    irPasso(2);
+    $("lead-overlay").hidden=false;
+  };
+  $("rep-sheet").querySelectorAll("button[data-alt-diag]").forEach(function(btn){
+    btn.onclick=function(){
+      var outro=E[+btn.getAttribute("data-alt-diag")];
+      if(outro)gerarRelatorioParaEdital(outro);
+    };
+  });
+}
+function gerarRelatorioParaEdital(edital){
+  if(!edital||!perfil||!perfil.ativo)return;
+  $("report-overlay").hidden=false;
+  $("rep-sheet").innerHTML='<div class="rep-loading"><strong>🔎 Consultando critérios do edital e simulando parecer técnico...</strong><div style="font-size:.86rem;color:#5b6b74">Cruzando <em>'+esc(perfil.nome_projeto||lead&&lead.empresa||"seu projeto")+'</em> com <em>'+esc(edital.t)+'</em>.</div></div>';
+  var alts=buscarAlternativas(edital,perfil);
+  var payload={
+    projeto:Object.assign({},perfil,{
+      empresa:lead&&lead.empresa||"",
+      cidade:lead&&lead.cidade||"",
+      nome_proponente:lead&&lead.nome||""
+    }),
+    edital:{
+      t:edital.t,o:edital.o,tipo:edital.tipo,est:edital.est,v:edital.v,
+      prazo:edital.dt?edital.dt.toISOString().slice(0,10):null,
+      desc:edital.desc,requisitos:edital.requisitos,link:edital.link,
+      ufs:inferirMeta(edital).ufs,setores:inferirMeta(edital).setores,
+      exige_cnpj:inferirMeta(edital).exige_cnpj
+    }
+  };
+  fetch("/api/diagnostico",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+    .then(function(res){
+      var diag=(res&&res.diagnostico)?res.diagnostico:diagnosticoLocalBackup(perfil,edital);
+      ultimoRelatorio={edital:edital,diag:diag};
+      atualizarBannerPerfil();
+      renderizarRelatorio(edital,diag,alts);
+      if(lead)enviarLeadCRM(lead,diag,edital);
+    })
+    .catch(function(){
+      var diag=diagnosticoLocalBackup(perfil,edital);
+      ultimoRelatorio={edital:edital,diag:diag};
+      atualizarBannerPerfil();
+      renderizarRelatorio(edital,diag,alts);
+      if(lead)enviarLeadCRM(lead,diag,edital);
+    });
+}
+$("match-ver-relatorio").onclick=function(){
+  if(ultimoRelatorio){
+    $("report-overlay").hidden=false;
+  }
+};
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"){
+    if(!$("report-overlay").hidden)$("report-overlay").hidden=true;
+    else if(!$("lead-overlay").hidden){editalAlvoDiag=null;$("lead-overlay").hidden=true}
+  }
+});
+function iniciarDiagnosticoEdital(edital){
+  editalAlvoDiag=edital;
+  if(lead&&lead.nome&&perfil&&perfil.ativo&&(perfil.descricao||perfil.trl==="sem_projeto")){
+    gerarRelatorioParaEdital(edital);
+    return;
+  }
   popularFormUnificado();
-  $("lead-err").hidden=true;
+  irPasso(lead&&lead.nome?2:1);
+  $("lead-overlay").hidden=false;
+}
+$("match-toggle").onclick=function(){
+  editalAlvoDiag=null;
+  popularFormUnificado();
+  irPasso(1);
   $("lead-overlay").hidden=false;
 };
 $("match-nova-startup").onclick=function(){
+  editalAlvoDiag=null;
   popularFormUnificado();
   limparCamposForm(true);
+  irPasso(1);
   $("lead-overlay").hidden=false;
   $("l-empresa").focus();
 };
 $("match-reset-all").onclick=function(){
-  lead=null;perfil=null;
+  lead=null;perfil=null;editalAlvoDiag=null;ultimoRelatorio=null;
   try{
     localStorage.removeItem("radar-lead-crm");
     localStorage.removeItem("radar-lead-crm-v2");
@@ -716,24 +1149,33 @@ $("match-reset-all").onclick=function(){
 };
 $("lead-clear").onclick=function(){
   limparCamposForm(false);
+  irPasso(1);
   $("l-nome").focus();
 };
 $("lead-cancel").onclick=function(){
+  editalAlvoDiag=null;
   $("lead-overlay").hidden=true;
 };
 $("lead-form").onsubmit=function(ev){
   ev.preventDefault();
+  if(!validarPasso1()){irPasso(1);return}
+  if(!validarPasso2()){irPasso(2);return}
   var nome=$("l-nome").value.trim(),
       email=$("l-email").value.trim(),
       zap=$("l-zap").value.trim(),
       uf=$("l-uf").value,
       cidade=$("l-cidade").value.trim(),
       empresa=$("l-empresa").value.trim(),
+      nome_projeto=$("p-projeto").value.trim(),
+      descricao=$("p-descricao").value.trim(),
       cnpj=$("p-cnpj").value,
+      regime=$("p-regime").value,
       tempo_cnpj=$("p-tempo-cnpj").value,
-      est=$("p-est").value,
+      trl=getTrlSelecionado(),
+      est=trlParaEstagio(trl),
       setor=$("p-setor").value,
       busca=$("p-busca").value,
+      urgencia=$("p-urgencia").value,
       titulacao=$("p-titulacao").value,
       dedicacao=$("p-dedicacao").value,
       tech=$("p-tech").checked,
@@ -743,11 +1185,6 @@ $("lead-form").onsubmit=function(ev){
       mulheres=$("p-mulheres").checked,
       lgpd=$("l-lgpd").checked;
   var err=$("lead-err");
-  if(!nome||nome.length<2){err.textContent="Por favor, informe seu nome completo.";err.hidden=false;$("l-nome").focus();return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Por favor, informe um e-mail válido.";err.hidden=false;$("l-email").focus();return}
-  if(zap.replace(/\D/g,"").length<10){err.textContent="Por favor, informe seu telefone/WhatsApp com DDD.";err.hidden=false;$("l-zap").focus();return}
-  if(!uf){err.textContent="Por favor, selecione o seu Estado (UF).";err.hidden=false;$("l-uf").focus();return}
-  if(!cidade||cidade.length<2){err.textContent="Por favor, informe a sua cidade.";err.hidden=false;$("l-cidade").focus();return}
   if(!lgpd){err.textContent="Para gerar o diagnóstico, é necessário concordar com o termo de tratamento de dados (LGPD).";err.hidden=false;return}
   err.hidden=true;
   var difer=[];
@@ -761,12 +1198,17 @@ $("lead-form").onsubmit=function(ev){
   if(mulheres)difer.push("Liderança Feminina");
   lead={
     nome:nome,email:email,zap:zap,uf:uf,cidade:cidade,empresa:empresa,
-    cnpj:NOMES_CNPJ[cnpj]||cnpj,tempo_cnpj:tempo_cnpj,estagio:est,setor:setor,
-    modalidade_buscada:busca||"Qualquer",titulacao:NOMES_TITULACAO[titulacao]||titulacao,
+    nome_projeto:nome_projeto,descricao_projeto:descricao,
+    cnpj:NOMES_CNPJ[cnpj]||cnpj,regime_tributario:NOMES_REGIME[regime]||regime,
+    tempo_cnpj:tempo_cnpj,trl:trl,trl_label:NOMES_TRL[trl]||trl,estagio:est,setor:setor,
+    modalidade_buscada:busca||"Diagnóstico completo",urgencia:urgencia,
+    urgencia_label:NOMES_URGENCIA[urgencia]||urgencia,
+    titulacao:NOMES_TITULACAO[titulacao]||titulacao,
     dedicacao:dedicacao,diferenciais:difer,consentimento_lgpd:true,cadastrado_em:new Date().toISOString()
   };
   perfil={
-    ativo:true,nome:empresa,uf:uf,cnpj:cnpj,tempo_cnpj:tempo_cnpj,est:est,setor:setor,busca:busca,
+    ativo:true,nome:empresa,nome_projeto:nome_projeto,descricao:descricao,uf:uf,cnpj:cnpj,
+    regime:regime,tempo_cnpj:tempo_cnpj,trl:trl,est:est,setor:setor,busca:busca,urgencia:urgencia,
     titulacao:titulacao,dedicacao:dedicacao,tech:tech,ict:ict,contrapartida:contrapartida,pi:pi,mulheres:mulheres
   };
   try{
@@ -775,41 +1217,21 @@ $("lead-form").onsubmit=function(ev){
   }catch(e){}
   $("ord").value="match";
   $("min-match").value="70";
-  if(CRM_EMAIL_DESTINO){
-    try{
-      var fd=new FormData();
-      fd.append("_subject","Novo Diagnóstico Radar de Editais: "+nome+" - "+(empresa||"Startup")+" ("+cidade+"/"+uf+")");
-      fd.append("_template","table");
-      fd.append("_captcha","false");
-      fd.append("Nome",nome);
-      fd.append("Email",email);
-      fd.append("WhatsApp",zap);
-      fd.append("Cidade",cidade);
-      fd.append("Estado_UF",uf);
-      fd.append("Empresa_Startup",empresa||"Não informada");
-      fd.append("Porte_CNPJ",NOMES_CNPJ[cnpj]||cnpj);
-      fd.append("Tempo_CNPJ",tempo_cnpj);
-      fd.append("Estagio_Startup",est);
-      fd.append("Setor_Vertical",NOMES_SETOR[setor]||setor);
-      fd.append("Modalidade_Buscada",busca||"Qualquer modalidade");
-      fd.append("Titulacao_Equipe",NOMES_TITULACAO[titulacao]||titulacao);
-      fd.append("Dedicacao_Equipe",dedicacao==="2_mais"?"2+ membros dedicados":dedicacao);
-      fd.append("Diferenciais_Tecnicos",difer.join(", ")||"Nenhum assinalado");
-      fd.append("Consentimento_LGPD","Sim (Concordou com uso para CRM conforme LGPD)");
-      fd.append("Data_Hora",new Date().toLocaleString("pt-BR"));
-      fetch("https://formsubmit.co/ajax/"+CRM_EMAIL_DESTINO,{
-        method:"POST",
-        headers:{"Accept":"application/json"},
-        body:fd
-      }).catch(function(){});
-    }catch(e){}
-  }
-  if(CRM_WEBHOOK_URL){
-    try{fetch(CRM_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lead)}).catch(function(){})}catch(e){}
-  }
   $("lead-overlay").hidden=true;
   atualizarBannerPerfil();
   render();
+  // Se veio de um card específico, gera o relatório daquele edital; senão, gera para o edital #1 mais aderente do Radar!
+  var alvo=editalAlvoDiag;
+  editalAlvoDiag=null;
+  if(!alvo){
+    var melhores=buscarAlternativas(null,perfil);
+    if(melhores.length)alvo=melhores[0].edital;
+  }
+  if(alvo){
+    gerarRelatorioParaEdital(alvo);
+  }else{
+    enviarLeadCRM(lead,null,null);
+  }
 };
 if(perfil&&perfil.ativo){$("ord").value="match"}else{$("ord").value="prazo"}
 verificarEntrada();
@@ -830,8 +1252,8 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)rend
 </script>
 <script src="acompanhamento.js"></script>
 <footer class="credit-footer" id="credit-footer">
-  <div>Desenvolvido por <strong>Sérgio Luiz Xavier Borges</strong></div>
-  <div class="sub">Radar de Editais para Startups &copy; 2026</div>
+  <div><strong>Silvana Fanni | Consultoria em Fomento &amp; Inovação</strong> · WhatsApp <a href="https://wa.me/5532999087323" target="_blank" rel="noopener noreferrer" style="color:var(--acc);text-decoration:none;font-weight:700">(32) 99908-7323</a></div>
+  <div class="sub">Desenvolvido por Sérgio Luiz Xavier Borges · Radar de Editais &copy; 2026</div>
 </footer>
 </body>
 </html>
