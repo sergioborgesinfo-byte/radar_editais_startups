@@ -474,7 +474,7 @@ function norm(x){
   if(x.prazo&&/^\d{4}-\d{2}-\d{2}$/.test(x.prazo)){var p=x.prazo.split("-");dt=new Date(+p[0],+p[1]-1,+p[2])}else if(typeof x.d==="number"&&Number.isFinite(x.d)){
     dt=D(x.d)
   }else{dt=null}
-  return {t:x.t||"Sem título",o:x.o||"",tipo:x.tipo||"Outro",est:x.est||"Qualquer",v:+x.v||0,desc:x.desc||"",requisitos:x.requisitos||"",ufs:x.ufs||null,exige_cnpj:x.exige_cnpj,aceita_pf:x.aceita_pf,setores:x.setores||null,perfis:x.perfis||null,link:x.link||"",n:x.n,r:x.r,rev:x.revisar,fora:foraDoFoco(x),dt:dt,pend:!dt||!!Number(x.revisar),d:dt?Math.round((dt-hoje)/864e5):null}
+  return {t:x.t||"Sem título",o:x.o||"",tipo:x.tipo||"Outro",est:x.est||"Qualquer",v:+x.v||0,desc:x.desc||"",requisitos:x.requisitos||"",ufs:x.ufs||null,exige_cnpj:x.exige_cnpj,aceita_pf:x.aceita_pf,setores:x.setores||null,perfis:x.perfis||null,link:x.link||"",pdf:x.pdf||"",n:x.n,r:x.r,rev:x.revisar,fora:foraDoFoco(x),dt:dt,pend:!dt||!!Number(x.revisar),d:dt?Math.round((dt-hoje)/864e5):null}
 }
 var MAPA_UFS_JS=[
   ["AC",/\bacre\b|fapac/],["AL",/\balagoas\b|fapeal/],["AM",/\bamazonas\b|fapeam|\bmanaus\b/],
@@ -764,9 +764,12 @@ function render(){
     '<b style="font-size:1rem">Sem prazo</b><span>Data não identificada</span>':
     e.pend?'<b style="font-size:1rem">Data a revisar</b><span>'+e.dt.toLocaleDateString("pt-BR")+(e.d<0?' · data passada':'')+'</span>':
     e.d===0?'<b style="font-size:1rem">Prazo hoje</b><span>Confira o horário no edital</span>':enc?'<b>Encerrado</b><span>'+e.dt.toLocaleDateString("pt-BR")+'</span>':'<b>'+e.d+'</b><span>'+(e.d===1?'dia restante':'dias restantes')+'</span>';
-    var lnk=/^https?:\/\//.test(e.link)?'<a class="lnk" href="'+esc(e.link)+'" target="_blank" rel="noopener noreferrer">Ver edital</a>':'';
+    var temPdf=/^https?:\/\//.test(e.pdf)||/\.pdf(?:\?|$)/i.test(e.link);
+    var urlPdf=/^https?:\/\//.test(e.pdf)?e.pdf:(/\.pdf(?:\?|$)/i.test(e.link)?e.link:"");
+    var lnkPdf=temPdf?'<a class="lnk" href="'+esc(urlPdf)+'" target="_blank" rel="noopener noreferrer" style="border-color:var(--acc);font-weight:600">📄 Abrir PDF do edital</a>':'';
+    var lnkSite=(/^https?:\/\//.test(e.link)&&e.link!==urlPdf)?'<a class="lnk" href="'+esc(e.link)+'" target="_blank" rel="noopener noreferrer">'+(temPdf?'Página oficial':'🔗 Acessar chamada')+'</a>':'';
     var btnDiag='<button type="button" class="btn-diag" data-diag="'+i+'">📋 Diagnóstico IA</button>';
-    return '<article class="item'+(enc?' enc':urg?' urg':'')+'"><div class="top"><div><h2>'+esc(e.t)+'</h2><div class="org">'+esc(e.o)+'</div></div><div class="days">'+dias+'</div></div><p class="desc">'+esc(e.desc)+'</p>'+mBox+'<div class="tags">'+tags+'</div><div class="foot"><span class="val">'+brl(e.v)+'</span><span class="acts">'+btnDiag+lnk+'<button data-i="'+i+'" aria-pressed="'+(!!saved[k])+'">'+(saved[k]?'Acompanhando':'Acompanhar')+'</button></span></div></article>'
+    return '<article class="item'+(enc?' enc':urg?' urg':'')+'"><div class="top"><div><h2>'+esc(e.t)+'</h2><div class="org">'+esc(e.o)+'</div></div><div class="days">'+dias+'</div></div><p class="desc">'+esc(e.desc)+'</p>'+mBox+'<div class="tags">'+tags+'</div><div class="foot"><span class="val">'+brl(e.v)+'</span><span class="acts">'+btnDiag+lnkPdf+lnkSite+'</span></div></article>'
   }).join("")+btnVerTodos;
   if($("btn-ver-todos-match"))$("btn-ver-todos-match").onclick=function(){$("min-match").value="0";render()};
 }
@@ -775,10 +778,7 @@ $("list").addEventListener("click",function(ev){
   if(bd){
     var ed=E[+bd.getAttribute("data-diag")];
     if(ed)iniciarDiagnosticoEdital(ed);
-    return;
   }
-  var b=ev.target.closest("button[data-i]");if(!b)return;
-  var e=E[+b.getAttribute("data-i")],k=e.t+"|"+e.o;saved[k]=!saved[k];persist();render()
 });
 ["q","min-match","setor","tipo","est","ord"].forEach(function(id){$(id).addEventListener("input",render)});
 // ---------- Formulário Único em 3 Passos + Motor de Relatório Preliminar (Consultoria Silvana Fanni) ----------

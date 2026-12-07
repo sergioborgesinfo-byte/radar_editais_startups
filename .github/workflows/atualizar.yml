@@ -45,11 +45,16 @@ jobs:
         if: always()
         run: python resgatar_pendencias.py
 
-      - name: 4. Exportar JSON formatado para o site
+      - name: 4. Rastrear links diretos de PDFs oficiais
+        if: always()
+        continue-on-error: true
+        run: python rastrear_pdfs.py
+
+      - name: 5. Exportar JSON formatado para o site
         if: always()
         run: python exportar_manual.py
 
-      - name: 5. Salvar tudo de volta no GitHub
+      - name: 6. Salvar tudo de volta no GitHub
         if: always()
         run: |
           git config user.name "github-actions[bot]"

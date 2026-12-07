@@ -219,13 +219,23 @@ def exportar():
 
     try:
         cursor.execute("""
-            SELECT e.*, v.sem_data_final AS v_sem_data_final, v.trecho_abertura AS v_trecho_abertura
+            SELECT e.*, v.sem_data_final AS v_sem_data_final, v.trecho_abertura AS v_trecho_abertura,
+                   p.url_pdf AS url_pdf
             FROM editais e
             LEFT JOIN verificacoes_automaticas v ON v.edital_id = e.id
+            LEFT JOIN editais_pdfs p ON p.edital_id = e.id
             ORDER BY e.valor DESC, length(e.url) ASC
         """)
     except sqlite3.OperationalError:
-        cursor.execute("SELECT * FROM editais ORDER BY valor DESC")
+        try:
+            cursor.execute("""
+                SELECT e.*, v.sem_data_final AS v_sem_data_final, v.trecho_abertura AS v_trecho_abertura
+                FROM editais e
+                LEFT JOIN verificacoes_automaticas v ON v.edital_id = e.id
+                ORDER BY e.valor DESC, length(e.url) ASC
+            """)
+        except sqlite3.OperationalError:
+            cursor.execute("SELECT * FROM editais ORDER BY valor DESC")
 
     rows = cursor.fetchall()
 
@@ -277,6 +287,10 @@ def exportar():
             continue
 
         meta = extrair_metadados_match(e)
+        url_edital = e["url"] or ""
+        url_pdf = (e.get("url_pdf") or "").strip()
+        if not url_pdf and re.search(r"\.pdf(?:\?|$)", url_edital, re.I):
+            url_pdf = url_edital
         item = {
             "t": e["titulo"] or "",
             "o": e["orgao"] or "",
@@ -286,7 +300,8 @@ def exportar():
             "prazo": prazo,
             "d": dias,
             "desc": e["descricao"] or "",
-            "link": e["url"] or "",
+            "link": url_edital,
+            "pdf": url_pdf,
             "n": 1,
             "r": 0,
             "revisar": revisar,
