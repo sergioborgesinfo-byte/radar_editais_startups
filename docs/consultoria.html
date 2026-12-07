@@ -21,10 +21,11 @@ main{max-width:960px;width:100%;margin:0 auto;padding:18px 16px 56px}
 h1{font-size:clamp(1.5rem,5vw,2.15rem);font-weight:800;margin:6px 0 4px;line-height:1.12;letter-spacing:-.02em}
 .sub{color:var(--mute);margin:0 0 16px;font-size:.92rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
-.cfg-grid{display:grid;gap:10px;grid-template-columns:1fr}
-@media (min-width:640px){.cfg-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
-.fld label{display:block;font-size:.78rem;font-weight:700;margin-bottom:4px;color:var(--ink)}
+.cfg-grid{display:grid;gap:10px;grid-template-columns:1fr;align-items:end}
+@media (min-width:640px){.cfg-grid{grid-template-columns:1.35fr 1.15fr 1.1fr 1.1fr}}
+.fld label{display:block;font-size:.78rem;font-weight:700;margin-bottom:4px;color:var(--ink);white-space:nowrap}
 .fld input,.fld select,.fld textarea{font:inherit;font-size:.88rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;max-width:100%}
+.cfg-grid .fld input,.cfg-grid .fld select{height:38px}
 .fld textarea{min-height:110px;resize:vertical;line-height:1.48}
 .fld-checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .chk-pill{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
@@ -97,7 +98,7 @@ table.tbl td.num,table.tbl th.num{text-align:right}
   <div class="brand-bar">
     <div>
       <span class="brand-name">Silvana Fanni | Consultoria em Fomento &amp; Inovação</span>
-      <span class="brand-sub">Workspace de Estruturação de Propostas, Orçamento &amp; Revisão Modo Parecerista</span>
+      <span class="brand-sub">Ferramenta de escrita de propostas, orçamento e revisão com IA</span>
     </div>
     <div class="brand-acts">
       <a class="btn-back" href="/">← Voltar ao Radar de Editais</a>
@@ -105,34 +106,34 @@ table.tbl td.num,table.tbl th.num{text-align:right}
     </div>
   </div>
 
-  <h1>Estruturador de Propostas &amp; Modo Parecerista</h1>
-  <p class="sub">Fomento não é sorte de edital — é método. Estruture os 10 campos narrativos, valide rubricas e contrapartida por agência e rode a auditoria de parecerista antes de submeter.</p>
+  <h1>Estruturador de Propostas &amp; Revisão IA</h1>
+  <p class="sub">Escreva sua proposta de fomento passo a passo com orientações simples, confira se os custos do orçamento são permitidos pelo edital e simule a nota de um avaliador antes de enviar.</p>
 
   <section class="card">
     <div class="cfg-grid">
       <div class="fld">
-        <label for="m-edital">Edital / Chamada-alvo</label>
-        <input id="m-edital" type="text" placeholder="Ex.: FINEP Mais Inovação Brasil — Tecnologias Digitais">
+        <label for="m-edital">Qual edital você vai disputar?</label>
+        <input id="m-edital" type="text" placeholder="Ex.: FINEP Mais Inovação, Compete Minas, PIPE...">
       </div>
       <div class="fld">
-        <label for="m-agencia">Agência / Modelo de Regras</label>
+        <label for="m-agencia">Órgão / Tipo de regra</label>
         <select id="m-agencia">
-          <option value="finep">FINEP — Subvenção (Mais Inovação)</option>
-          <option value="fapemig_empresarial">FAPEMIG — Compete Minas (Empresarial)</option>
-          <option value="fapemig_triplice">FAPEMIG — Compete Minas (Tríplice Hélice / ICT)</option>
-          <option value="fapesp_pipe">FAPESP — PIPE (Fase 1 / Fase 2)</option>
-          <option value="embrapii">EMBRAPII — Cooperação com Unidade</option>
+          <option value="finep">FINEP — Subvenção (dinheiro não reembolsável)</option>
+          <option value="fapemig_empresarial">FAPEMIG — Compete Minas (sem universidade)</option>
+          <option value="fapemig_triplice">FAPEMIG — Compete Minas (com universidade/ICT)</option>
+          <option value="fapesp_pipe">FAPESP — PIPE (São Paulo)</option>
+          <option value="embrapii">EMBRAPII — Projeto em parceria</option>
           <option value="bndes_credito">BNDES / Inovacred / BDMG (Crédito)</option>
-          <option value="cpsi">CPSI / Inovação Aberta / Outros</option>
+          <option value="cpsi">Inovação Aberta / CPSI / Outros editais</option>
         </select>
       </div>
       <div class="fld">
         <label for="m-projeto">Nome do Projeto / Empresa</label>
-        <input id="m-projeto" type="text" placeholder="Ex.: VisãoIA — Indústria 4.0">
+        <input id="m-projeto" type="text" placeholder="Ex.: AgroIA — Monitoramento de Safra">
       </div>
-      <div class="fld" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+      <div class="fld" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:end">
         <div>
-          <label for="m-trl-ini">TRL Inicial</label>
+          <label for="m-trl-ini" title="Nível de maturidade tecnológica atual (1 = ideia, 9 = no mercado)">TRL Atual</label>
           <select id="m-trl-ini">
             <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option>
             <option value="4">4</option><option value="5">5</option><option value="6">6</option>
@@ -140,7 +141,7 @@ table.tbl td.num,table.tbl th.num{text-align:right}
           </select>
         </div>
         <div>
-          <label for="m-trl-fim">TRL Alvo</label>
+          <label for="m-trl-fim" title="Nível de maturidade que o projeto pretende atingir ao final">TRL Final</label>
           <select id="m-trl-fim">
             <option value="2">2</option><option value="3">3</option><option value="4">4</option>
             <option value="5">5</option><option value="6" selected>6</option><option value="7">7</option>
@@ -148,32 +149,32 @@ table.tbl td.num,table.tbl th.num{text-align:right}
           </select>
         </div>
         <div>
-          <label for="m-meses">Meses</label>
+          <label for="m-meses">Duração (meses)</label>
           <input id="m-meses" type="number" min="3" max="60" value="18">
         </div>
       </div>
     </div>
     <div class="fld-checks">
-      <label class="chk-pill"><input type="checkbox" id="m-ict"> Projeto possui parceria formal com ICT / Universidade / Unidade EMBRAPII</label>
-      <label class="chk-pill"><input type="checkbox" id="m-lucro-real"> Empresa no Lucro Real (acompanhar Lei do Bem)</label>
+      <label class="chk-pill"><input type="checkbox" id="m-ict"> Tenho parceria com Universidade ou Instituto de Pesquisa (ICT / EMBRAPII)</label>
+      <label class="chk-pill"><input type="checkbox" id="m-lucro-real"> Minha empresa está no Lucro Real (pode usar a Lei do Bem)</label>
     </div>
     <div id="gate-banner" style="margin-top:10px"></div>
   </section>
 
   <nav class="tabs no-print" role="tablist">
-    <button type="button" class="tab-btn active" data-tab="t-proposta">1. ✍️ Anatomia (10 Campos)</button>
-    <button type="button" class="tab-btn" data-tab="t-orcamento">2. 💰 Orçamento &amp; Rubricas</button>
-    <button type="button" class="tab-btn" data-tab="t-parecerista">3. 🧑‍⚖️ Modo Parecerista IA</button>
-    <button type="button" class="tab-btn" data-tab="t-checklist">4. ✅ Checklist &amp; Plano 90d</button>
+    <button type="button" class="tab-btn active" data-tab="t-proposta">1. ✍️ Escrever Proposta</button>
+    <button type="button" class="tab-btn" data-tab="t-orcamento">2. 💰 Orçamento</button>
+    <button type="button" class="tab-btn" data-tab="t-parecerista">3. 🧑‍⚖️ Revisar com IA</button>
+    <button type="button" class="tab-btn" data-tab="t-checklist">4. ✅ Checklist Final</button>
   </nav>
 
   <!-- ABA 1: ANATOMIA DA PROPOSTA -->
   <section id="t-proposta" class="pane">
     <div class="toolbar no-print">
-      <button type="button" class="btn pri" id="btn-ir-revisao">🧑‍⚖️ Rodar Revisão de Parecerista</button>
-      <button type="button" class="btn" id="btn-export-json">💾 Baixar rascunho (.json)</button>
-      <label class="btn" style="display:inline-block">📂 Carregar rascunho<input type="file" id="inp-import-json" accept="application/json" hidden></label>
-      <button type="button" class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+      <button type="button" class="btn pri" id="btn-ir-revisao">🧑‍⚖️ Avaliar minha proposta com IA</button>
+      <button type="button" class="btn" id="btn-export-json">💾 Salvar cópia (.json)</button>
+      <label class="btn" style="display:inline-block">📂 Abrir rascunho salvo<input type="file" id="inp-import-json" accept="application/json" hidden></label>
+      <button type="button" class="btn" onclick="window.print()">🖨️ Baixar em PDF</button>
       <span id="save-status" style="font-size:.76rem;color:var(--mute)">Salvo automaticamente neste navegador</span>
     </div>
     <div id="campos-container"></div>
@@ -182,28 +183,29 @@ table.tbl td.num,table.tbl th.num{text-align:right}
   <!-- ABA 2: ORÇAMENTO E CONTRAPARTIDA -->
   <section id="t-orcamento" class="pane" hidden>
     <div class="card">
+      <p class="sub" style="margin-bottom:12px">Lance abaixo os gastos previstos para o projeto. O sistema confere automaticamente se alguma despesa é proibida pelo edital escolhido e calcula a contrapartida da empresa.</p>
       <div class="kpis">
-        <div class="kpi"><span>Total Fomento</span><strong id="k-fomento">R$ 0</strong></div>
-        <div class="kpi"><span>Contrapartida Fin.</span><strong id="k-cfin">R$ 0</strong></div>
-        <div class="kpi"><span>Contrapartida Econ.</span><strong id="k-ceco">R$ 0</strong></div>
-        <div class="kpi"><span>Total / % Contrapartida</span><strong id="k-total">R$ 0 (0%)</strong></div>
+        <div class="kpi"><span>Valor pedido ao Edital</span><strong id="k-fomento">R$ 0</strong></div>
+        <div class="kpi"><span>Contrapartida em Dinheiro</span><strong id="k-cfin">R$ 0</strong></div>
+        <div class="kpi"><span>Contrapartida em Estrutura/Horas</span><strong id="k-ceco">R$ 0</strong></div>
+        <div class="kpi"><span>Total do Projeto (% Contrap.)</span><strong id="k-total">R$ 0 (0%)</strong></div>
       </div>
       <div id="orc-alertas" class="live-alerts" style="margin-bottom:12px"></div>
       <div class="orc-form no-print">
         <select id="o-rubrica">
-          <option value="equipe">Equipe técnica dedicada (CLT/P&amp;D)</option>
-          <option value="servicos_ict">Serviços de ICT / Consultoria Científica</option>
-          <option value="equipamentos">Equipamentos e Material Permanente (P&amp;D)</option>
-          <option value="consumo">Material de Consumo</option>
-          <option value="software">Software, Cloud e Licenças</option>
-          <option value="diarias">Diárias e Passagens Técnicas</option>
-          <option value="pi">Patenteamento e Propriedade Intelectual</option>
-          <option value="bolsas">⚠️ Bolsas (vedado na FINEP; ok FAPs)</option>
-          <option value="pro_labore">🚫 Pró-labore / PLR (vedado FINEP)</option>
-          <option value="obras_civis">🚫 Obras Civis / Construção</option>
-          <option value="veiculos_mobiliario">🚫 Veículos / Mobiliário</option>
-          <option value="overhead">🚫 Despesas Administrativas / Overhead</option>
-          <option value="marketing_geral">🚫 Marketing não vinculado ao projeto</option>
+          <option value="equipe">Equipe técnica dedicada ao projeto (CLT)</option>
+          <option value="servicos_ict">Serviços de Universidade / ICT / Consultoria Técnica</option>
+          <option value="equipamentos">Equipamentos e máquinas usados no projeto</option>
+          <option value="consumo">Material de consumo (insumos, peças, testes)</option>
+          <option value="software">Softwares, servidores em nuvem e licenças</option>
+          <option value="diarias">Viagens, diárias e passagens técnicas</option>
+          <option value="pi">Registro de patente e propriedade intelectual</option>
+          <option value="bolsas">⚠️ Bolsas (proibido na FINEP; permitido em FAPs)</option>
+          <option value="pro_labore">🚫 Pró-labore de sócios / bônus (proibido na FINEP)</option>
+          <option value="obras_civis">🚫 Obras civis / reformas / construção</option>
+          <option value="veiculos_mobiliario">🚫 Compra de veículos ou móveis</option>
+          <option value="overhead">🚫 Despesas administrativas gerais (aluguel, luz, internet)</option>
+          <option value="marketing_geral">🚫 Marketing e propaganda fora do escopo do projeto</option>
         </select>
         <input id="o-desc" type="text" placeholder="Descrição do item (ex.: Servidor GPU p/ treino IA)">
         <input id="o-etapa" type="text" placeholder="Etapa (ex.: Etapa 2)">
@@ -228,12 +230,12 @@ table.tbl td.num,table.tbl th.num{text-align:right}
   <section id="t-parecerista" class="pane" hidden>
     <div class="card">
       <div class="toolbar no-print">
-        <button type="button" class="btn pri" id="btn-rodar-parecer">🧑‍⚖️ Simular Revisão de Parecerista Agora</button>
-        <button type="button" class="btn" onclick="window.print()">🖨️ Imprimir Parecer em PDF</button>
-        <a class="btn grn" id="btn-wa-revisao" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20rodei%20o%20Modo%20Parecerista%20na%20minha%20proposta%20e%20gostaria%20de%20contratar%20a%20revis%C3%A3o%20humana%20especializada." target="_blank" rel="noopener noreferrer">💬 Revisão Humana com Silvana Fanni</a>
+        <button type="button" class="btn pri" id="btn-rodar-parecer">🧑‍⚖️ Avaliar minha proposta agora</button>
+        <button type="button" class="btn" onclick="window.print()">🖨️ Salvar parecer em PDF</button>
+        <a class="btn grn" id="btn-wa-revisao" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20usei%20a%20revis%C3%A3o%20com%20IA%20na%20minha%20proposta%20e%20gostaria%20de%20contratar%20a%20revis%C3%A3o%20especializada." target="_blank" rel="noopener noreferrer">💬 Revisão com Silvana Fanni</a>
       </div>
       <div id="rev-output">
-        <p class="sub" style="margin:0">Preencha os campos da <strong>Aba 1 (Anatomia)</strong> e os custos da <strong>Aba 2 (Orçamento)</strong> e clique em <strong>Simular Revisão de Parecerista Agora</strong> para auditar os 12 erros que desclassificam, calcular sua nota simulada e receber sugestões de reescrita técnica.</p>
+        <p class="sub" style="margin:0">Preencha os textos na <strong>Aba 1 (Escrever Proposta)</strong> e os custos na <strong>Aba 2 (Orçamento)</strong>. Depois clique em <strong>Avaliar minha proposta agora</strong> para a IA conferir os 12 erros que mais eliminam projetos, simular sua nota de 0 a 100 e sugerir melhorias no texto.</p>
       </div>
     </div>
   </section>
@@ -250,34 +252,34 @@ table.tbl td.num,table.tbl th.num{text-align:right}
     </div>
 
     <div class="card">
-      <h2 style="margin:0 0 6px;font-size:1.1rem">🗓️ Plano de Prontidão em 90 Dias (para captar com rotina, não na última semana)</h2>
-      <p class="sub" style="margin-bottom:8px">Se o seu projeto ainda não atingiu o TRL mínimo ou falta documentação/ICT para a chamada atual, siga este roteiro:</p>
+      <h2 style="margin:0 0 6px;font-size:1.1rem">🗓️ Roteiro de Preparação em 90 Dias (para não correr na última semana)</h2>
+      <p class="sub" style="margin-bottom:8px">Se o seu projeto ainda está cedo demais ou faltam documentos/parceiros para o edital atual, siga este passo a passo para ficar pronto para a próxima chamada:</p>
       <div class="plan-grid">
         <div class="plan-col">
-          <h4>Dias 1 a 30 · Fundação</h4>
+          <h4>Dias 1 a 30 · Organizar a Casa</h4>
           <ul>
-            <li>Diagnóstico formal: porte (ROB), UF, CNAE e TRL real com evidências</li>
-            <li>Certidões negativas, CADIN limpo, DRE e Balanço atualizados</li>
-            <li>Cadastro ativo nos sistemas das agências (FINEP, Everest, SAGe)</li>
-            <li>Currículos Lattes da equipe técnica atualizados</li>
+            <li>Definir faturamento anual, atividade (CNAE) e estágio atual do produto com provas</li>
+            <li>Deixar certidões negativas, CADIN, DRE e Balanço em dia</li>
+            <li>Criar cadastro nas plataformas dos órgãos (FINEP, Everest/FAPEMIG, SAGe/FAPESP)</li>
+            <li>Atualizar os currículos Lattes da equipe técnica</li>
           </ul>
         </div>
         <div class="plan-col">
-          <h4>Dias 31 a 60 · Construção</h4>
+          <h4>Dias 31 a 60 · Montar o Projeto</h4>
           <ul>
-            <li>Priorização de 2 a 3 programas aderentes no Radar</li>
-            <li>Alinhamento com ICT parceira (Papel A técnico-científico + entregas)</li>
-            <li>Esqueleto dos 10 campos narrativos + dados de mercado com fonte</li>
-            <li>Orçamento preliminar por etapa e validação de contrapartida</li>
+            <li>Escolher 2 ou 3 editais mais aderentes aqui no Radar</li>
+            <li>Alinhar parceria com universidade ou instituto (se o edital exigir)</li>
+            <li>Escrever o rascunho dos 10 blocos da proposta com dados de mercado e fontes</li>
+            <li>Montar o orçamento por etapa e conferir a contrapartida da empresa</li>
           </ul>
         </div>
         <div class="plan-col">
-          <h4>Dias 61 a 90 · Prontidão</h4>
+          <h4>Dias 61 a 90 · Revisar e Enviar</h4>
           <ul>
-            <li>Proposta-base completa e auditada no Modo Parecerista</li>
-            <li>Matriz de riscos tecnológicos e rota de evolução de TRL fechadas</li>
-            <li>Carta de interesse assinada pela ICT parceira</li>
-            <li>Submissão com pelo menos 48h de margem antes do fechamento</li>
+            <li>Passar o texto completo na Aba 3 (Revisar com IA) e corrigir pontos fracos</li>
+            <li>Fechar a tabela de riscos técnicos e a evolução do produto (TRL)</li>
+            <li>Pegar carta de apoio assinada pela universidade/parceiro (quando houver)</li>
+            <li>Enviar a proposta com pelo menos 48 horas de antecedência do prazo final</li>
           </ul>
         </div>
       </div>
@@ -294,18 +296,93 @@ table.tbl td.num,table.tbl th.num{text-align:right}
 var $=function(id){return document.getElementById(id)};
 var STORAGE_KEY="radar-consultoria-proposta-v1";
 var CAMPOS_SPEC=[
-  {id:"resumo",titulo:"1. Resumo Executivo",min:800,max:2200,guia:"Empresa (credibilidade) › problema com dados › solução com tecnologias nomeadas › benefícios quantificados › alinhamento ao edital. Sempre texto corrido, nunca tópicos."},
-  {id:"historico",titulo:"2. Histórico da Executora",min:2000,max:5000,guia:"Fundação e missão › marcos com datas › infraestrutura › P&D anterior › por que a empresa está qualificada para executar este projeto."},
-  {id:"objetivos",titulo:"3. Objetivos (Geral e Específicos)",min:1000,max:2500,guia:"Geral em 1 frase (verbo no infinitivo + o quê + como + para quê). Específicos numerados (5 a 8) em ordem lógica: desenvolver, integrar, validar, escalar."},
-  {id:"problema",titulo:"4. Problema e Mercado",min:2000,max:2500,guia:"Pelo menos 2 dados quantitativos com fonte, público-alvo específico, tamanho de mercado e lacuna tecnológica identificada."},
-  {id:"solucao",titulo:"5. Descrição Técnica da Solução (Campo Decisivo)",min:2500,max:9000,guia:"Visão geral › características inovadoras com cada tecnologia nomeada › funcionalidades › comparação direta com concorrentes nacionais/estrangeiros › PI e validação planejada."},
-  {id:"metodologia",titulo:"6. Metodologia, Etapas e Cronograma (incluindo ICT)",min:2000,max:5000,guia:"Framework nomeado e justificado › 4 a 6 etapas com entregáveis verificáveis › testes e métricas. Se houver ICT: liste explicitamente ICT responsável, atividade, entrega e marco/trimestre."},
-  {id:"riscos",titulo:"7. Riscos Tecnológicos e Mitigações",min:2000,max:4500,guia:"5 a 7 riscos codificados (R1..R7) com Probabilidade, Impacto e 2 a 3 mitigações concretas cada. Proposta sem risco tecnológico é desclassificada em P&D (Decreto 9.283/2018).",templateRisco:true},
-  {id:"trl",titulo:"8. Maturidade Tecnológica (Rota TRL)",min:1500,max:4000,guia:"TRL atual justificado com evidência concreta › TRL alvo › rota de avanço por etapa › entregável verificável de cada degrau."},
-  {id:"financeiro",titulo:"9. Viabilidade Financeira e Modelo de Receita",min:1000,max:3800,guia:"Situação atual › modelo de receita › estrutura de custos › projeção conservadora de 3 a 5 anos › ponto de equilíbrio."},
-  {id:"impactos",titulo:"10. Impactos (Tecnológico, Econômico, Ambiental e Social)",min:1200,max:6000,guia:"Cubra as 4 dimensões sempre com indicadores mensuráveis (redução de custo/tempo, empregos qualificados, emissões/resíduos, replicabilidade)."},
-  {id:"externalidades",titulo:"[FINEP 7.5] Efeitos sobre Terceiros / Externalidades",min:600,max:2000,guia:"Externalidades regionais, ambientais, sociais e econômicas; transbordamento tecnológico para a cadeia produtiva.",soFinep:true},
-  {id:"internacionalizacao",titulo:"[FINEP 7.6] Internacionalização",min:600,max:2000,guia:"Mercados externos, potencial de exportação e presença internacional. Mesmo projetos domésticos precisam de resposta honesta e planejada.",soFinep:true}
+  {
+    id:"resumo",
+    titulo:"1. Resumo do Projeto (cartão de visitas)",
+    min:800,max:2200,
+    guia:"Apresente em texto corrido (sem listas de tópicos): quem é sua empresa, qual problema você resolve (com números), qual tecnologia vai criar e qual resultado espera alcançar. Dica: fale da empresa na 3ª pessoa ('A empresa propõe...').",
+    ph:"Ex.: A Empresa X atua desde 2023 no setor de saúde digital. Diante do atraso médio de 14 dias nos diagnósticos laboratoriais (fonte), o projeto propõe desenvolver um sistema baseado em visão computacional para triagem automatizada, com meta de reduzir o tempo de análise em 40%..."
+  },
+  {
+    id:"historico",
+    titulo:"2. Quem é a sua Empresa (História e Estrutura)",
+    min:2000,max:5000,
+    guia:"Conte quando a empresa foi criada, o que ela já desenvolveu ou vendeu até hoje, quais clientes ou resultados conquistou, qual estrutura física/técnica possui e por que está preparada para executar este projeto.",
+    ph:"Ex.: Fundada em 2022 em Belo Horizonte, a empresa conta com 6 profissionais (2 mestres em computação), laboratório próprio de testes e 18 clientes ativos no setor industrial..."
+  },
+  {
+    id:"objetivos",
+    titulo:"3. O que o Projeto Quer Alcançar (Objetivos)",
+    min:1000,max:2500,
+    guia:"Comece com 1 frase resumindo o objetivo principal (O quê + Como + Para quê). Depois, liste de 5 a 8 metas práticas numeradas na ordem em que serão feitas (projetar, construir, testar, validar).",
+    ph:"Objetivo Geral: Desenvolver e validar um equipamento de inspeção automatizada com sensores ópticos para reduzir falhas em linhas de produção.\n\nObjetivos Específicos:\n1. Definir a arquitetura técnica e os requisitos de campo;\n2. Desenvolver o protótipo funcional em laboratório;\n3. Testar o protótipo em planta piloto com 2 indústrias parceiras..."
+  },
+  {
+    id:"problema",
+    titulo:"4. Problema e Tamanho do Mercado",
+    min:2000,max:2500,
+    guia:"Explique qual dor real seus clientes enfrentam hoje e comprove com pelo menos 2 dados numéricos de fontes confiáveis (IBGE, Sebrae, Embrapa, associações). Diga quem é o cliente-alvo e por que as soluções atuais não resolvem bem esse problema.",
+    ph:"Ex.: Segundo levantamento da CNI (2025), 62% das pequenas indústrias ainda fazem inspeção visual manual, gerando perdas estimadas em R$ 1,2 bilhão/ano. As alternativas importadas custam acima de US$ 150 mil e não se adaptam a linhas de pequeno porte..."
+  },
+  {
+    id:"solucao",
+    titulo:"5. Como Funciona a Solução e Qual a Inovação (Campo Mais Importante)",
+    min:2500,max:9000,
+    guia:"Descreva claramente o que será construído, citando exatamente quais tecnologias, equipamentos ou métodos serão usados (evite termos vagos como 'usaremos IA'). Compare com os principais concorrentes e explique como vai provar que funciona.",
+    ph:"Ex.: A solução combina câmeras industriais de alta velocidade com redes neurais convolucionais (YOLOv8) embarcadas em módulo de borda (edge computing). Diferente dos concorrentes A e B, o sistema opera offline com latência abaixo de 50 ms e custo 60% menor..."
+  },
+  {
+    id:"metodologia",
+    titulo:"6. Passo a Passo da Execução e Papel de Parceiros (Cronograma)",
+    min:2000,max:5000,
+    guia:"Divida o projeto em 4 a 6 etapas claras (ex.: Etapa 1 – Pesquisa; Etapa 2 – Protótipo; Etapa 3 – Piloto em campo...), dizendo o que será entregue ao final de cada uma. Se houver universidade ou instituto (ICT) parceiro, descreva exatamente qual etapa e entrega ficam sob responsabilidade dele.",
+    ph:"Etapa 1 (Meses 1 a 3) – Arquitetura e coleta de dados: entrega do documento de especificação e base de 5.000 amostras.\nEtapa 2 (Meses 4 a 9) – Desenvolvimento do protótipo (com laboratório parceiro da Universidade X): entrega do protótipo validado em bancada..."
+  },
+  {
+    id:"riscos",
+    titulo:"7. Dificuldades Técnicas Previstas e Plano B (Riscos Tecnológicos)",
+    min:2000,max:4500,
+    guia:"Em editais de fomento, o avaliador precisa ver que existe desafio técnico real (se fosse fácil e garantido, não seria pesquisa/inovação). Liste de 4 a 6 riscos concretos e explique como a equipe vai contornar cada um deles.",
+    ph:"Clique no botão '+ Inserir modelo de Risco' acima para começar com um exemplo pronto e adaptar ao seu projeto.",
+    templateRisco:true
+  },
+  {
+    id:"trl",
+    titulo:"8. Estágio Atual do Projeto e Onde Ele Vai Chegar (Maturidade TRL)",
+    min:1500,max:4000,
+    guia:"Explique em qual estágio (de 1 a 9) a tecnologia está hoje — citando provas reais do que já foi testado — e até qual estágio ela vai avançar ao final do projeto, dizendo qual entrega comprova cada avanço.",
+    ph:"Ex.: O projeto inicia no nível TRL 3, comprovado por testes de bancada realizados em 2025 com 82% de precisão em ambiente controlado. Ao final dos 18 meses, pretende-se atingir o TRL 6 com protótipo validado em operação assistida em 2 clientes piloto..."
+  },
+  {
+    id:"financeiro",
+    titulo:"9. Como o Projeto Vai Gerar Receita (Viabilidade Financeira)",
+    min:1000,max:3800,
+    guia:"Explique como a solução será vendida (assinatura mensal, licença, venda de equipamento...), quem paga por ela, quais são os custos principais e uma previsão realista de receita nos próximos 3 a 5 anos.",
+    ph:"Ex.: O produto será comercializado no modelo SaaS B2B com assinatura mensal de R$ 2.500 por unidade fabril. A projeção conservadora prevê 12 clientes no Ano 1 após lançamento (R$ 360 mil/ano) e ponto de equilíbrio no mês 14..."
+  },
+  {
+    id:"impactos",
+    titulo:"10. Benefícios e Resultados Esperados (Impactos)",
+    min:1200,max:6000,
+    guia:"Descreva os ganhos práticos do projeto em 4 frentes, usando números estimados sempre que possível: 1) Tecnológico (inovação/patente), 2) Econômico (receita, empregos, economia), 3) Ambiental (menos desperdício/energia) e 4) Social.",
+    ph:"Impacto Tecnológico: registro de software no INPI e domínio de tecnologia nacional.\nImpacto Econômico: geração de 8 empregos qualificados e economia média de R$ 180 mil/ano por cliente.\nImpacto Ambiental: redução de 25% no descarte de matéria-prima..."
+  },
+  {
+    id:"externalidades",
+    titulo:"[FINEP] Benefícios para Além da Empresa (Efeitos sobre Terceiros)",
+    min:600,max:2000,
+    guia:"A FINEP dá pontos extras quando o projeto gera ganhos também para a região, fornecedores, universidades ou para o setor como um todo (ex.: capacitação de pessoas, fortalecimento da indústria nacional).",
+    ph:"Ex.: O projeto capacitará 4 pesquisadores locais, reduzirá a dependência de equipamentos importados na cadeia automotiva e criará demanda para fornecedores regionais de eletrônica...",
+    soFinep:true
+  },
+  {
+    id:"internacionalizacao",
+    titulo:"[FINEP] Planos para o Mercado Internacional",
+    min:600,max:2000,
+    guia:"Conte se o produto tem potencial para ser vendido fora do Brasil no futuro. Mesmo que o foco inicial seja o mercado nacional, apresente um plano honesto de médio prazo (ex.: América Latina, certificações internacionais).",
+    ph:"Ex.: Nos primeiros 24 meses o foco será consolidar a operação no Brasil. A partir do 3º ano, a arquitetura multilíngue permitirá entrada em mercados da América Latina (México e Colômbia)...",
+    soFinep:true
+  }
 ];
 var RUBRICAS_LBL={
   equipe:"Equipe técnica (P&D)",servicos_ict:"Serviços de ICT / Consultoria",equipamentos:"Equipamentos P&D",
@@ -424,7 +501,7 @@ function renderCampos(){
   var html=CAMPOS_SPEC.filter(function(s){return !s.soFinep||estado.agencia==="finep"}).map(function(s){
     var val=estado.campos[s.id]||"";
     var btnRisco=s.templateRisco?'<button type="button" class="btn sm no-print" id="btn-tpl-risco" style="margin-bottom:8px">+ Inserir modelo de Risco (R1..R3)</button>':"";
-    return '<div class="field-box"><div class="field-head"><strong>'+esc(s.titulo)+'</strong><span class="char-cnt" id="cnt-'+s.id+'">'+val.length+' / '+s.min+'–'+s.max+' caracteres</span></div><p class="field-guide">'+esc(s.guia)+'</p>'+btnRisco+'<div class="fld"><textarea id="c-'+s.id+'" data-cid="'+s.id+'" placeholder="Escreva em 3ª pessoa, com dados e tecnologias nomeadas...">'+esc(val)+'</textarea></div><div class="live-alerts" id="al-'+s.id+'"></div></div>';
+    return '<div class="field-box"><div class="field-head"><strong>'+esc(s.titulo)+'</strong><span class="char-cnt" id="cnt-'+s.id+'">'+val.length+' / '+s.min+'–'+s.max+' caracteres</span></div><p class="field-guide">'+esc(s.guia)+'</p>'+btnRisco+'<div class="fld"><textarea id="c-'+s.id+'" data-cid="'+s.id+'" placeholder="'+esc(s.ph||'Descreva este ponto de forma clara e objetiva...')+'">'+esc(val)+'</textarea></div><div class="live-alerts" id="al-'+s.id+'"></div></div>';
   }).join("");
   $("campos-container").innerHTML=html;
   CAMPOS_SPEC.forEach(function(s){

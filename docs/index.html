@@ -208,7 +208,7 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
     <div id="lead-err" class="lead-err" hidden></div>
     <form id="lead-form" novalidate>
       <div class="wiz-pane" id="wp-1">
-        <div class="lead-sec">1. Proponente, Empresa e Porte (ROB)</div>
+        <div class="lead-sec">1. Seus Dados, Empresa e Faturamento</div>
         <div class="lead-grid">
           <div class="lead-field lead-full">
             <label for="l-nome">Nome completo *</label>
@@ -246,7 +246,7 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
             <input id="l-empresa" type="text" placeholder="Ex.: AgroIA Soluções" autocomplete="organization">
           </div>
           <div class="lead-field">
-            <label for="p-cnpj">Porte / Faturamento anual (ROB)</label>
+            <label for="p-cnpj">Porte / Faturamento anual da empresa</label>
             <select id="p-cnpj">
               <option value="nao">Sem CNPJ (Pessoa Física / Equipe / Projeto)</option>
               <option value="mei">MEI (até R$ 81 mil/ano)</option>
@@ -1039,9 +1039,9 @@ function renderizarRelatorio(edital,diag,alts){
     '<tr class="tot"><td>TOTAL</td><td class="num">100</td><td class="num">'+Number(diag.pontuacao_atual).toFixed(1)+'</td><td class="num">'+Number(diag.pontuacao_potencial).toFixed(1)+'</td><td class="num">+'+Number(diag.ganho_estimado).toFixed(1)+'</td></tr></tbody></table></div>'+
     '<div class="rep-note">Referência técnica: mínimo de 70% da pontuação máxima em cada critério. Simulação preliminar; não representa garantia de aprovação.</div>'+
     '<div class="rep-sec">Síntese executiva da avaliação</div><p class="rep-p">'+esc(diag.sintese_executiva)+'</p>'+
-    '<div class="rep-sec">Gates, bloqueadores e alavancas de pontuação</div><ul class="rep-list">'+bloqs+'</ul>'+
+    '<div class="rep-sec">Requisitos obrigatórios e pontos de atenção</div><ul class="rep-list">'+bloqs+'</ul>'+
     '<div class="rep-sec">Recomendação de continuidade</div><div class="rep-veredito '+clsVer+'"><strong>'+esc(diag.veredito)+'</strong><p class="rep-p" style="margin:0">'+esc(diag.recomendacao_continuidade)+'</p></div>'+
-    '<div class="rep-sec">Trilha estratégica de fomento para o seu estágio</div><p class="rep-p">'+esc(diag.trilha_fomento)+'</p>'+
+    '<div class="rep-sec">Melhor caminho de captação para o seu estágio</div><p class="rep-p">'+esc(diag.trilha_fomento)+'</p>'+
     altsHtml+
     '<div class="rep-foot-sign"><span>'+esc(CONSULTORIA_NOME)+' · WhatsApp '+CONSULTORIA_WA_FMT+'</span><span>Emitido em '+hojeFmt+'</span></div>'+
     '<div class="rep-actions">'+

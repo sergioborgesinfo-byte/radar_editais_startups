@@ -1,4 +1,4 @@
-const CACHE = "radar-acompanhamento-v29";
+const CACHE = "radar-acompanhamento-v30";
 const SHELL = ["./", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", event => {
