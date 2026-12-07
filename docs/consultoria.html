@@ -22,10 +22,12 @@ h1{font-size:clamp(1.5rem,5vw,2.15rem);font-weight:800;margin:6px 0 4px;line-hei
 .sub{color:var(--mute);margin:0 0 16px;font-size:.92rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
 .cfg-grid{display:grid;gap:10px;grid-template-columns:1fr;align-items:end}
-@media (min-width:640px){.cfg-grid{grid-template-columns:1.35fr 1.15fr 1.1fr 1.1fr}}
-.fld label{display:block;font-size:.78rem;font-weight:700;margin-bottom:4px;color:var(--ink);white-space:nowrap}
+@media (min-width:640px){.cfg-grid{grid-template-columns:1.25fr 1.15fr 1fr}}
+.cfg-grid-2{display:grid;gap:10px;grid-template-columns:1fr;margin-top:10px;align-items:end}
+@media (min-width:640px){.cfg-grid-2{grid-template-columns:1.35fr 1.35fr 0.65fr}}
+.fld label{display:block;font-size:.78rem;font-weight:700;margin-bottom:4px;color:var(--ink)}
 .fld input,.fld select,.fld textarea{font:inherit;font-size:.88rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;max-width:100%}
-.cfg-grid .fld input,.cfg-grid .fld select{height:38px}
+.cfg-grid .fld input,.cfg-grid .fld select,.cfg-grid-2 .fld input,.cfg-grid-2 .fld select{height:38px}
 .fld textarea{min-height:110px;resize:vertical;line-height:1.48}
 .fld-checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .chk-pill{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
@@ -131,27 +133,38 @@ table.tbl td.num,table.tbl th.num{text-align:right}
         <label for="m-projeto">Nome do Projeto / Empresa</label>
         <input id="m-projeto" type="text" placeholder="Ex.: AgroIA — Monitoramento de Safra">
       </div>
-      <div class="fld" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:end">
-        <div>
-          <label for="m-trl-ini" title="Nível de maturidade tecnológica atual (1 = ideia, 9 = no mercado)">TRL Atual</label>
-          <select id="m-trl-ini">
-            <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option>
-            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
-          </select>
-        </div>
-        <div>
-          <label for="m-trl-fim" title="Nível de maturidade que o projeto pretende atingir ao final">TRL Final</label>
-          <select id="m-trl-fim">
-            <option value="2">2</option><option value="3">3</option><option value="4">4</option>
-            <option value="5">5</option><option value="6" selected>6</option><option value="7">7</option>
-            <option value="8">8</option><option value="9">9</option>
-          </select>
-        </div>
-        <div>
-          <label for="m-meses">Duração (meses)</label>
-          <input id="m-meses" type="number" min="3" max="60" value="18">
-        </div>
+    </div>
+    <div class="cfg-grid-2">
+      <div class="fld">
+        <label for="m-trl-ini">Em que estágio está o projeto hoje?</label>
+        <select id="m-trl-ini">
+          <option value="1">Ideia inicial / Pesquisa no papel (TRL 1)</option>
+          <option value="2">Conceito desenhado / Estudo técnico (TRL 2)</option>
+          <option value="3" selected>Prova de conceito / Primeiro teste (TRL 3)</option>
+          <option value="4">Protótipo funcionando em laboratório (TRL 4)</option>
+          <option value="5">Protótipo testado em ambiente simulado (TRL 5)</option>
+          <option value="6">Piloto testado em situação real (TRL 6)</option>
+          <option value="7">Piloto validado com clientes reais (TRL 7)</option>
+          <option value="8">Produto pronto e certificado para venda (TRL 8)</option>
+          <option value="9">Já vendido no mercado em escala (TRL 9)</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="m-trl-fim">Onde você quer chegar ao final do projeto?</label>
+        <select id="m-trl-fim">
+          <option value="2">Conceito desenhado / Estudo técnico (TRL 2)</option>
+          <option value="3">Prova de conceito / Primeiro teste (TRL 3)</option>
+          <option value="4">Protótipo funcionando em laboratório (TRL 4)</option>
+          <option value="5">Protótipo testado em ambiente simulado (TRL 5)</option>
+          <option value="6" selected>Piloto testado em situação real (TRL 6)</option>
+          <option value="7">Piloto validado com clientes reais (TRL 7)</option>
+          <option value="8">Produto pronto e certificado para venda (TRL 8)</option>
+          <option value="9">Já vendido no mercado em escala (TRL 9)</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="m-meses">Duração (meses)</label>
+        <input id="m-meses" type="number" min="3" max="60" value="18">
       </div>
     </div>
     <div class="fld-checks">
@@ -456,16 +469,18 @@ function atualizarGatesTopo(){
   var msgs=[];
   var ag=estado.agencia,ti=+estado.trl_ini,tf=+estado.trl_fim;
   if(ag==="finep"&&ti<3){
-    msgs.push('<div class="al bad">🔴 GATE FINEP: TRL inicial '+ti+' é inelegível na subvenção FINEP (exige TRL mínimo 3 com prova de conceito experimental).</div>');
+    msgs.push('<div class="al bad">🔴 Atenção FINEP: projetos ainda na fase de ideia ou conceito (TRL '+ti+') não podem concorrer na subvenção da FINEP — é preciso já ter pelo menos uma prova de conceito testada (TRL 3).</div>');
   }
-  if(tf-ti>4){
-    msgs.push('<div class="al warn">🟡 Atenção TRL: salto de TRL '+ti+' para '+tf+' ('+(tf-ti)+' níveis) exige justificativa muito sólida etapa a etapa.</div>');
+  if(tf<=ti){
+    msgs.push('<div class="al warn">🟡 O estágio final escolhido é igual ou menor que o estágio atual. Selecione um nível mais avançado em "Onde você quer chegar ao final do projeto?".</div>');
+  }else if(tf-ti>4){
+    msgs.push('<div class="al warn">🟡 Atenção no avanço do projeto: ir do nível '+ti+' direto para o '+tf+' é um salto bem grande ('+(tf-ti)+' fases). Explique com detalhes cada etapa intermediária no cronograma.</div>');
   }
   if(ag==="fapemig_triplice"&&!estado.tem_ict){
-    msgs.push('<div class="al warn">🟡 Linha Tríplice Hélice FAPEMIG exige ICT mineira parceira com atividades no cronograma e orçamento.</div>');
+    msgs.push('<div class="al warn">🟡 Na linha com universidade/ICT da FAPEMIG, é obrigatório incluir uma universidade ou instituto de pesquisa parceiro nas etapas e no orçamento.</div>');
   }
   if(estado.lucro_real){
-    msgs.push('<div class="al ok">🟢 Lucro Real ativo: lembre-se de manter documentação contemporânea de P&amp;D para o incentivo fiscal da Lei do Bem (FORMP&amp;D).</div>');
+    msgs.push('<div class="al ok">🟢 Empresa no Lucro Real: guarde os registros técnicos e gastos do projeto para aproveitar o benefício fiscal da Lei do Bem no fim do ano.</div>');
   }
   $("gate-banner").innerHTML=msgs.join("");
 }
