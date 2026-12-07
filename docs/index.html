@@ -406,7 +406,10 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
       <span class="brand-name">Silvana Fanni | Consultoria em Fomento &amp; Inovação</span>
       <span class="brand-sub">Radar de Editais, Diagnóstico de Aderência e Estruturação de Propostas</span>
     </div>
-    <a class="brand-wa" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20vim%20pelo%20Radar%20de%20Editais%20e%20gostaria%20de%20conversar%20sobre%20capta%C3%A7%C3%A3o%20de%20fomento." target="_blank" rel="noopener noreferrer">💬 (32) 99908-7323</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <a class="lnk" href="consultoria.html" style="border-color:var(--acc);font-weight:700;border-radius:99px;padding:5px 12px">✍️ Estruturar Proposta</a>
+      <a class="brand-wa" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20vim%20pelo%20Radar%20de%20Editais%20e%20gostaria%20de%20conversar%20sobre%20capta%C3%A7%C3%A3o%20de%20fomento." target="_blank" rel="noopener noreferrer">💬 (32) 99908-7323</a>
+    </div>
   </div>
   <h1>Radar de editais para startups</h1>
   <p class="sub">Fomento, subvenção, crédito, inovação aberta e diagnóstico técnico de aderência num só lugar.</p>
@@ -1043,11 +1046,35 @@ function renderizarRelatorio(edital,diag,alts){
     '<div class="rep-foot-sign"><span>'+esc(CONSULTORIA_NOME)+' · WhatsApp '+CONSULTORIA_WA_FMT+'</span><span>Emitido em '+hojeFmt+'</span></div>'+
     '<div class="rep-actions">'+
       '<button type="button" class="rep-btn-pdf" id="rep-print">🖨️ Baixar Relatório em PDF</button>'+
-      '<a class="rep-btn-wa" href="https://wa.me/'+CONSULTORIA_WA+'?text='+msgWa+'" target="_blank" rel="noopener noreferrer">💬 Estruturar com Silvana Fanni</a>'+
+      '<button type="button" class="btn-diag" id="rep-estruturar" style="padding:10px 14px;font-size:.86rem">✍️ Estruturar Proposta deste Edital</button>'+
+      '<a class="rep-btn-wa" href="https://wa.me/'+CONSULTORIA_WA+'?text='+msgWa+'" target="_blank" rel="noopener noreferrer">💬 Falar com Silvana Fanni</a>'+
       '<button type="button" id="rep-edit-proj">Editar dados do projeto</button>'+
       '<button type="button" id="rep-close">Fechar</button>'+
     '</div>';
   $("rep-print").onclick=function(){window.print()};
+  $("rep-estruturar").onclick=function(){
+    var txtEd=textoTriagem(edital.t+" "+edital.o+" "+edital.tipo);
+    var ag="cpsi";
+    if(/finep/.test(txtEd))ag=/credito|inovacred/.test(txtEd)?"bndes_credito":"finep";
+    else if(/fapemig/.test(txtEd))ag=(perfil&&perfil.ict)?"fapemig_triplice":"fapemig_empresarial";
+    else if(/fapesp|pipe/.test(txtEd))ag="fapesp_pipe";
+    else if(/embrapii/.test(txtEd))ag="embrapii";
+    else if(/bndes|bdmg|bnb|credito/.test(txtEd))ag="bndes_credito";
+    var trlIni=perfil&&perfil.trl==="trl_1_2"?2:perfil&&perfil.trl==="trl_5_6"?5:perfil&&perfil.trl==="trl_7_9"?7:3;
+    try{
+      localStorage.setItem("radar-consultoria-ctx",JSON.stringify({
+        edital:edital.t+" ("+edital.o+")",
+        projeto:projNome+(empNome&&empNome!==projNome?" — "+empNome:""),
+        agencia:ag,
+        trl_ini:trlIni,
+        trl_fim:Math.min(9,trlIni+3),
+        tem_ict:!!(perfil&&perfil.ict),
+        lucro_real:!!(perfil&&perfil.regime==="lucro_real"),
+        descricao:(perfil&&perfil.descricao)||""
+      }));
+    }catch(e){}
+    location.href="consultoria.html";
+  };
   $("rep-close").onclick=function(){$("report-overlay").hidden=true};
   $("rep-edit-proj").onclick=function(){
     $("report-overlay").hidden=true;

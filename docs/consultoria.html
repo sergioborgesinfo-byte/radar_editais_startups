@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estruturador de Propostas &amp; Parecerista IA — Silvana Fanni</title>
+<meta name="theme-color" content="#0b6e8a">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f7;--card:#fff;--ink:#14232b;--mute:#5b6b74;--line:#d5dee3;--acc:#0b6e8a;--acc-t:#e1f1f6;--warn:#b45309;--warn-t:#fdf0dc;--bad:#a12b2b;--bad-t:#f9e3e3;--ok:#166534;--ok-t:#dcfce7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--card:#17262e;--ink:#e6eef2;--mute:#9fb0b9;--line:#2a3d47;--acc:#5cc0dd;--acc-t:#153847;--warn:#f0b35a;--warn-t:#3a2c14;--bad:#ef8d8d;--bad-t:#3c1e1e;--ok:#63c790;--ok-t:#123824}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;overflow-x:clip;max-width:100%}
+main{max-width:960px;width:100%;margin:0 auto;padding:18px 16px 56px}
+.brand-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;margin-bottom:14px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc)}
+.brand-name{font-size:.84rem;font-weight:800;letter-spacing:.02em;color:var(--acc);text-transform:uppercase}
+.brand-sub{display:block;font-size:.74rem;color:var(--mute)}
+.brand-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-back{font-size:.82rem;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:5px 12px;text-decoration:none;font-weight:600}
+.brand-wa{display:inline-flex;align-items:center;gap:6px;background:#16803d;color:#fff;text-decoration:none;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:99px}
+h1{font-size:clamp(1.5rem,5vw,2.15rem);font-weight:800;margin:6px 0 4px;line-height:1.12;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.cfg-grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:640px){.cfg-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.fld label{display:block;font-size:.78rem;font-weight:700;margin-bottom:4px;color:var(--ink)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:.88rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;max-width:100%}
+.fld textarea{min-height:110px;resize:vertical;line-height:1.48}
+.fld-checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chk-pill{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
+.chk-pill input{margin:0;accent-color:var(--acc)}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+@media (min-width:640px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.tab-btn{font:inherit;font-size:.84rem;font-weight:700;padding:10px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;text-align:center}
+.tab-btn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pane[hidden]{display:none}
+.field-box{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:13px 14px;margin-bottom:12px;background:var(--card)}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.field-head strong{font-size:.95rem;color:var(--ink)}
+.char-cnt{font-size:.76rem;color:var(--mute);font-weight:600}
+.char-cnt.ok{color:var(--ok)}.char-cnt.warn{color:var(--warn)}.char-cnt.bad{color:var(--bad)}
+.field-guide{font-size:.79rem;color:var(--mute);margin:0 0 8px;line-height:1.4}
+.live-alerts{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.al{font-size:.78rem;padding:5px 9px;border-radius:6px;font-weight:600}
+.al.bad{background:var(--bad-t);color:var(--bad)}
+.al.warn{background:var(--warn-t);color:var(--warn)}
+.al.ok{background:var(--ok-t);color:var(--ok)}
+.btn{font:inherit;font-size:.84rem;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.grn{background:#16803d;border-color:#16803d;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.sm{padding:5px 10px;font-size:.78rem}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media (min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.kpi span{display:block;font-size:.74rem;color:var(--mute);text-transform:uppercase;font-weight:700}
+.kpi strong{display:block;font-size:1.25rem;font-weight:800;color:var(--ink);margin-top:2px}
+.tbl-wrap{width:100%;overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+table.tbl th{background:#1c4b5f;color:#fff;text-align:left;padding:8px;font-size:.74rem;text-transform:uppercase}
+table.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.tbl td.num,table.tbl th.num{text-align:right}
+.orc-form{display:grid;gap:8px;grid-template-columns:1fr;margin-bottom:12px}
+@media (min-width:680px){.orc-form{grid-template-columns:1.3fr 1.3fr .8fr 1fr .8fr auto}}
+.orc-form input,.orc-form select{font:inherit;font-size:.84rem;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.rev-box{border-radius:10px;padding:12px 14px;margin-bottom:12px;border-left:4px solid var(--acc);background:var(--bg)}
+.rev-box.bad{border-left-color:var(--bad);background:var(--bad-t)}
+.rev-box.warn{border-left-color:var(--warn);background:var(--warn-t)}
+.rev-box.ok{border-left-color:var(--ok);background:var(--ok-t)}
+.rev-box h3{margin:0 0 6px;font-size:.9rem}
+.rev-box ul{margin:0;padding-left:18px;font-size:.85rem}
+.rev-box li{margin-bottom:4px}
+.chk-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:680px){.chk-grid{grid-template-columns:1fr 1fr}}
+.chk-sec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.chk-sec h3{margin:0 0 8px;font-size:.88rem;color:var(--acc);text-transform:uppercase;letter-spacing:.03em}
+.chk-item{display:flex;align-items:flex-start;gap:8px;font-size:.84rem;padding:5px 0;cursor:pointer}
+.chk-item input{margin-top:3px;accent-color:var(--acc);flex:none}
+.chk-item.done span{text-decoration:line-through;color:var(--mute)}
+.prog-bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.prog-fill{height:100%;background:var(--acc);transition:width .25s}
+.plan-grid{display:grid;gap:10px;grid-template-columns:1fr;margin-top:14px}
+@media (min-width:680px){.plan-grid{grid-template-columns:repeat(3,1fr)}}
+.plan-col{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:12px;background:var(--card)}
+.plan-col h4{margin:0 0 6px;font-size:.92rem;color:var(--acc)}
+.plan-col ul{margin:0;padding-left:18px;font-size:.83rem;line-height:1.45}
+.credit-footer{text-align:center;padding:1rem;margin-top:1.5rem;color:var(--mute);font-size:.76rem;border-top:1px solid var(--line)}
+@media print{
+  .brand-acts,.tabs,.toolbar,.orc-form,.btn-del-orc,.no-print{display:none !important}
+  body{background:#fff !important;color:#14232b !important}
+  .card,.field-box,.chk-sec{border-color:#cbd5db !important;box-shadow:none !important;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand-bar">
+    <div>
+      <span class="brand-name">Silvana Fanni | Consultoria em Fomento &amp; Inovação</span>
+      <span class="brand-sub">Workspace de Estruturação de Propostas, Orçamento &amp; Revisão Modo Parecerista</span>
+    </div>
+    <div class="brand-acts">
+      <a class="btn-back" href="/">← Voltar ao Radar de Editais</a>
+      <a class="brand-wa" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20estou%20estruturando%20uma%20proposta%20no%20Workspace%20de%20Fomento%20e%20gostaria%20de%20agendar%20uma%20revis%C3%A3o%20especializada." target="_blank" rel="noopener noreferrer">💬 (32) 99908-7323</a>
+    </div>
+  </div>
+
+  <h1>Estruturador de Propostas &amp; Modo Parecerista</h1>
+  <p class="sub">Fomento não é sorte de edital — é método. Estruture os 10 campos narrativos, valide rubricas e contrapartida por agência e rode a auditoria de parecerista antes de submeter.</p>
+
+  <section class="card">
+    <div class="cfg-grid">
+      <div class="fld">
+        <label for="m-edital">Edital / Chamada-alvo</label>
+        <input id="m-edital" type="text" placeholder="Ex.: FINEP Mais Inovação Brasil — Tecnologias Digitais">
+      </div>
+      <div class="fld">
+        <label for="m-agencia">Agência / Modelo de Regras</label>
+        <select id="m-agencia">
+          <option value="finep">FINEP — Subvenção (Mais Inovação)</option>
+          <option value="fapemig_empresarial">FAPEMIG — Compete Minas (Empresarial)</option>
+          <option value="fapemig_triplice">FAPEMIG — Compete Minas (Tríplice Hélice / ICT)</option>
+          <option value="fapesp_pipe">FAPESP — PIPE (Fase 1 / Fase 2)</option>
+          <option value="embrapii">EMBRAPII — Cooperação com Unidade</option>
+          <option value="bndes_credito">BNDES / Inovacred / BDMG (Crédito)</option>
+          <option value="cpsi">CPSI / Inovação Aberta / Outros</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="m-projeto">Nome do Projeto / Empresa</label>
+        <input id="m-projeto" type="text" placeholder="Ex.: VisãoIA — Indústria 4.0">
+      </div>
+      <div class="fld" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+        <div>
+          <label for="m-trl-ini">TRL Inicial</label>
+          <select id="m-trl-ini">
+            <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-trl-fim">TRL Alvo</label>
+          <select id="m-trl-fim">
+            <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+            <option value="5">5</option><option value="6" selected>6</option><option value="7">7</option>
+            <option value="8">8</option><option value="9">9</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-meses">Meses</label>
+          <input id="m-meses" type="number" min="3" max="60" value="18">
+        </div>
+      </div>
+    </div>
+    <div class="fld-checks">
+      <label class="chk-pill"><input type="checkbox" id="m-ict"> Projeto possui parceria formal com ICT / Universidade / Unidade EMBRAPII</label>
+      <label class="chk-pill"><input type="checkbox" id="m-lucro-real"> Empresa no Lucro Real (acompanhar Lei do Bem)</label>
+    </div>
+    <div id="gate-banner" style="margin-top:10px"></div>
+  </section>
+
+  <nav class="tabs no-print" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="t-proposta">1. ✍️ Anatomia (10 Campos)</button>
+    <button type="button" class="tab-btn" data-tab="t-orcamento">2. 💰 Orçamento &amp; Rubricas</button>
+    <button type="button" class="tab-btn" data-tab="t-parecerista">3. 🧑‍⚖️ Modo Parecerista IA</button>
+    <button type="button" class="tab-btn" data-tab="t-checklist">4. ✅ Checklist &amp; Plano 90d</button>
+  </nav>
+
+  <!-- ABA 1: ANATOMIA DA PROPOSTA -->
+  <section id="t-proposta" class="pane">
+    <div class="toolbar no-print">
+      <button type="button" class="btn pri" id="btn-ir-revisao">🧑‍⚖️ Rodar Revisão de Parecerista</button>
+      <button type="button" class="btn" id="btn-export-json">💾 Baixar rascunho (.json)</button>
+      <label class="btn" style="display:inline-block">📂 Carregar rascunho<input type="file" id="inp-import-json" accept="application/json" hidden></label>
+      <button type="button" class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+      <span id="save-status" style="font-size:.76rem;color:var(--mute)">Salvo automaticamente neste navegador</span>
+    </div>
+    <div id="campos-container"></div>
+  </section>
+
+  <!-- ABA 2: ORÇAMENTO E CONTRAPARTIDA -->
+  <section id="t-orcamento" class="pane" hidden>
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi"><span>Total Fomento</span><strong id="k-fomento">R$ 0</strong></div>
+        <div class="kpi"><span>Contrapartida Fin.</span><strong id="k-cfin">R$ 0</strong></div>
+        <div class="kpi"><span>Contrapartida Econ.</span><strong id="k-ceco">R$ 0</strong></div>
+        <div class="kpi"><span>Total / % Contrapartida</span><strong id="k-total">R$ 0 (0%)</strong></div>
+      </div>
+      <div id="orc-alertas" class="live-alerts" style="margin-bottom:12px"></div>
+      <div class="orc-form no-print">
+        <select id="o-rubrica">
+          <option value="equipe">Equipe técnica dedicada (CLT/P&amp;D)</option>
+          <option value="servicos_ict">Serviços de ICT / Consultoria Científica</option>
+          <option value="equipamentos">Equipamentos e Material Permanente (P&amp;D)</option>
+          <option value="consumo">Material de Consumo</option>
+          <option value="software">Software, Cloud e Licenças</option>
+          <option value="diarias">Diárias e Passagens Técnicas</option>
+          <option value="pi">Patenteamento e Propriedade Intelectual</option>
+          <option value="bolsas">⚠️ Bolsas (vedado na FINEP; ok FAPs)</option>
+          <option value="pro_labore">🚫 Pró-labore / PLR (vedado FINEP)</option>
+          <option value="obras_civis">🚫 Obras Civis / Construção</option>
+          <option value="veiculos_mobiliario">🚫 Veículos / Mobiliário</option>
+          <option value="overhead">🚫 Despesas Administrativas / Overhead</option>
+          <option value="marketing_geral">🚫 Marketing não vinculado ao projeto</option>
+        </select>
+        <input id="o-desc" type="text" placeholder="Descrição do item (ex.: Servidor GPU p/ treino IA)">
+        <input id="o-etapa" type="text" placeholder="Etapa (ex.: Etapa 2)">
+        <select id="o-fonte">
+          <option value="fomento">Recurso de Fomento</option>
+          <option value="contrapartida_fin">Contrapartida Financeira</option>
+          <option value="contrapartida_eco">Contrapartida Econômica</option>
+        </select>
+        <input id="o-valor" type="number" min="0" step="100" placeholder="Valor (R$)">
+        <button type="button" class="btn pri" id="btn-add-orc">+ Adicionar</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Rubrica</th><th>Descrição</th><th>Etapa</th><th>Fonte</th><th class="num">Valor (R$)</th><th class="no-print"></th></tr></thead>
+          <tbody id="orc-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 3: MODO PARECERISTA IA -->
+  <section id="t-parecerista" class="pane" hidden>
+    <div class="card">
+      <div class="toolbar no-print">
+        <button type="button" class="btn pri" id="btn-rodar-parecer">🧑‍⚖️ Simular Revisão de Parecerista Agora</button>
+        <button type="button" class="btn" onclick="window.print()">🖨️ Imprimir Parecer em PDF</button>
+        <a class="btn grn" id="btn-wa-revisao" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20rodei%20o%20Modo%20Parecerista%20na%20minha%20proposta%20e%20gostaria%20de%20contratar%20a%20revis%C3%A3o%20humana%20especializada." target="_blank" rel="noopener noreferrer">💬 Revisão Humana com Silvana Fanni</a>
+      </div>
+      <div id="rev-output">
+        <p class="sub" style="margin:0">Preencha os campos da <strong>Aba 1 (Anatomia)</strong> e os custos da <strong>Aba 2 (Orçamento)</strong> e clique em <strong>Simular Revisão de Parecerista Agora</strong> para auditar os 12 erros que desclassificam, calcular sua nota simulada e receber sugestões de reescrita técnica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 4: CHECKLIST PRÉ-SUBMISSÃO E PLANO 90 DIAS -->
+  <section id="t-checklist" class="pane" hidden>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <strong id="chk-score">Checklist Pré-Submissão: 0 / 30 concluídos</strong>
+        <button type="button" class="btn sm no-print" onclick="window.print()">🖨️ Imprimir Checklist</button>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="chk-fill" style="width:0%"></div></div>
+      <div class="chk-grid" id="chk-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 6px;font-size:1.1rem">🗓️ Plano de Prontidão em 90 Dias (para captar com rotina, não na última semana)</h2>
+      <p class="sub" style="margin-bottom:8px">Se o seu projeto ainda não atingiu o TRL mínimo ou falta documentação/ICT para a chamada atual, siga este roteiro:</p>
+      <div class="plan-grid">
+        <div class="plan-col">
+          <h4>Dias 1 a 30 · Fundação</h4>
+          <ul>
+            <li>Diagnóstico formal: porte (ROB), UF, CNAE e TRL real com evidências</li>
+            <li>Certidões negativas, CADIN limpo, DRE e Balanço atualizados</li>
+            <li>Cadastro ativo nos sistemas das agências (FINEP, Everest, SAGe)</li>
+            <li>Currículos Lattes da equipe técnica atualizados</li>
+          </ul>
+        </div>
+        <div class="plan-col">
+          <h4>Dias 31 a 60 · Construção</h4>
+          <ul>
+            <li>Priorização de 2 a 3 programas aderentes no Radar</li>
+            <li>Alinhamento com ICT parceira (Papel A técnico-científico + entregas)</li>
+            <li>Esqueleto dos 10 campos narrativos + dados de mercado com fonte</li>
+            <li>Orçamento preliminar por etapa e validação de contrapartida</li>
+          </ul>
+        </div>
+        <div class="plan-col">
+          <h4>Dias 61 a 90 · Prontidão</h4>
+          <ul>
+            <li>Proposta-base completa e auditada no Modo Parecerista</li>
+            <li>Matriz de riscos tecnológicos e rota de evolução de TRL fechadas</li>
+            <li>Carta de interesse assinada pela ICT parceira</li>
+            <li>Submissão com pelo menos 48h de margem antes do fechamento</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="credit-footer">
+    <div><strong>Silvana Fanni | Consultoria em Fomento &amp; Inovação</strong> · WhatsApp <a href="https://wa.me/5532999087323" target="_blank" rel="noopener noreferrer" style="color:var(--acc);text-decoration:none;font-weight:700">(32) 99908-7323</a></div>
+    <div style="font-size:.68rem;opacity:.75;margin-top:3px">Desenvolvido por Sérgio Luiz Xavier Borges · Radar de Editais &copy; 2026</div>
+  </footer>
+</main>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var STORAGE_KEY="radar-consultoria-proposta-v1";
+var CAMPOS_SPEC=[
+  {id:"resumo",titulo:"1. Resumo Executivo",min:800,max:2200,guia:"Empresa (credibilidade) › problema com dados › solução com tecnologias nomeadas › benefícios quantificados › alinhamento ao edital. Sempre texto corrido, nunca tópicos."},
+  {id:"historico",titulo:"2. Histórico da Executora",min:2000,max:5000,guia:"Fundação e missão › marcos com datas › infraestrutura › P&D anterior › por que a empresa está qualificada para executar este projeto."},
+  {id:"objetivos",titulo:"3. Objetivos (Geral e Específicos)",min:1000,max:2500,guia:"Geral em 1 frase (verbo no infinitivo + o quê + como + para quê). Específicos numerados (5 a 8) em ordem lógica: desenvolver, integrar, validar, escalar."},
+  {id:"problema",titulo:"4. Problema e Mercado",min:2000,max:2500,guia:"Pelo menos 2 dados quantitativos com fonte, público-alvo específico, tamanho de mercado e lacuna tecnológica identificada."},
+  {id:"solucao",titulo:"5. Descrição Técnica da Solução (Campo Decisivo)",min:2500,max:9000,guia:"Visão geral › características inovadoras com cada tecnologia nomeada › funcionalidades › comparação direta com concorrentes nacionais/estrangeiros › PI e validação planejada."},
+  {id:"metodologia",titulo:"6. Metodologia, Etapas e Cronograma (incluindo ICT)",min:2000,max:5000,guia:"Framework nomeado e justificado › 4 a 6 etapas com entregáveis verificáveis › testes e métricas. Se houver ICT: liste explicitamente ICT responsável, atividade, entrega e marco/trimestre."},
+  {id:"riscos",titulo:"7. Riscos Tecnológicos e Mitigações",min:2000,max:4500,guia:"5 a 7 riscos codificados (R1..R7) com Probabilidade, Impacto e 2 a 3 mitigações concretas cada. Proposta sem risco tecnológico é desclassificada em P&D (Decreto 9.283/2018).",templateRisco:true},
+  {id:"trl",titulo:"8. Maturidade Tecnológica (Rota TRL)",min:1500,max:4000,guia:"TRL atual justificado com evidência concreta › TRL alvo › rota de avanço por etapa › entregável verificável de cada degrau."},
+  {id:"financeiro",titulo:"9. Viabilidade Financeira e Modelo de Receita",min:1000,max:3800,guia:"Situação atual › modelo de receita › estrutura de custos › projeção conservadora de 3 a 5 anos › ponto de equilíbrio."},
+  {id:"impactos",titulo:"10. Impactos (Tecnológico, Econômico, Ambiental e Social)",min:1200,max:6000,guia:"Cubra as 4 dimensões sempre com indicadores mensuráveis (redução de custo/tempo, empregos qualificados, emissões/resíduos, replicabilidade)."},
+  {id:"externalidades",titulo:"[FINEP 7.5] Efeitos sobre Terceiros / Externalidades",min:600,max:2000,guia:"Externalidades regionais, ambientais, sociais e econômicas; transbordamento tecnológico para a cadeia produtiva.",soFinep:true},
+  {id:"internacionalizacao",titulo:"[FINEP 7.6] Internacionalização",min:600,max:2000,guia:"Mercados externos, potencial de exportação e presença internacional. Mesmo projetos domésticos precisam de resposta honesta e planejada.",soFinep:true}
+];
+var RUBRICAS_LBL={
+  equipe:"Equipe técnica (P&D)",servicos_ict:"Serviços de ICT / Consultoria",equipamentos:"Equipamentos P&D",
+  consumo:"Material de consumo",software:"Software e licenças",diarias:"Diárias e passagens",pi:"Patenteamento / PI",
+  bolsas:"Bolsas (atenção FINEP)",pro_labore:"Pró-labore / PLR",obras_civis:"Obras civis",
+  veiculos_mobiliario:"Veículos / Mobiliário",overhead:"Overhead / Adm.",marketing_geral:"Marketing geral"
+};
+var FONTES_LBL={fomento:"Fomento",contrapartida_fin:"Contrap. Financeira",contrapartida_eco:"Contrap. Econômica"};
+var CHECKLIST_GRUPOS=[
+  {g:"Elegibilidade",itens:["UF, porte (ROB) e CNAE compatíveis com o edital","TRL atual igual ou superior ao mínimo, com evidência","Certidões negativas válidas na data da submissão","DRE e Balanço dos exercícios exigidos prontos","Sem pendências com a agência e no CADIN"]},
+  {g:"Estrutura",itens:["Formulário da linha correta (ex.: Empresarial vs Tríplice Hélice)","Todos os campos obrigatórios preenchidos","Limites de caracteres respeitados em cada campo","Cada critério do barema respondido explicitamente","Pitch ou vídeo incluído, quando pedido no edital"]},
+  {g:"ICT",itens:["Atividades da ICT descritas no cronograma com entrega e marco","Papel técnico-científico (Papel A) coberto pela ICT","Rubrica correta (Consultoria na FINEP) e independência verificada","Pesquisadores (Mestres/Doutores) da ICT na equipe executora","Carta de interesse da ICT assinada e anexada"]},
+  {g:"Coerência",itens:["TRL inicial e final idênticos em todas as abas e anexos","Duração em meses idêntica no texto e no sistema","Total do orçamento idêntico ao citado nos campos narrativos","Cada item de custo vinculado a uma etapa do cronograma","Nenhuma rubrica vedada (bolsas/pró-labore na FINEP, obras, overhead)"]},
+  {g:"Texto",itens:["Resumo em texto corrido, sem tópicos","Escrita em 3ª pessoa e tom técnico-persuasivo","Tecnologias, normas e métodos nomeados especificamente","Dados quantitativos com fonte em Problema e Mercado","Riscos com probabilidade, impacto e mitigação","Impactos detalhados nas quatro dimensões"]},
+  {g:"Submissão",itens:["Revisão no Modo Parecerista concluída","Todos os bloqueadores corrigidos","Envio planejado com pelo menos 48 horas de margem","Comprovante de submissão arquivado"]}
+];
+
+var estado={
+  agencia:"finep",edital:"",projeto:"",trl_ini:"3",trl_fim:"6",meses:"18",tem_ict:false,lucro_real:false,
+  campos:{},orcamento:[],checks:{}
+};
+
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function brl(v){return "R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:0})}
+
+function carregarEstado(){
+  try{
+    var s=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+    if(s&&typeof s==="object")estado=Object.assign(estado,s);
+  }catch(e){}
+  // Pré-preenche se veio do Radar / Relatório PDF
+  try{
+    var ctx=JSON.parse(localStorage.getItem("radar-consultoria-ctx")||"null");
+    if(ctx){
+      if(ctx.edital)estado.edital=ctx.edital;
+      if(ctx.projeto)estado.projeto=ctx.projeto;
+      if(ctx.agencia)estado.agencia=ctx.agencia;
+      if(ctx.trl_ini)estado.trl_ini=String(ctx.trl_ini);
+      if(ctx.trl_fim)estado.trl_fim=String(ctx.trl_fim);
+      if(typeof ctx.tem_ict==="boolean")estado.tem_ict=ctx.tem_ict;
+      if(typeof ctx.lucro_real==="boolean")estado.lucro_real=ctx.lucro_real;
+      if(ctx.descricao&&!estado.campos.solucao)estado.campos.solucao=ctx.descricao;
+      localStorage.removeItem("radar-consultoria-ctx");
+    }
+  }catch(e){}
+  $("m-edital").value=estado.edital||"";
+  $("m-agencia").value=estado.agencia||"finep";
+  $("m-projeto").value=estado.projeto||"";
+  $("m-trl-ini").value=estado.trl_ini||"3";
+  $("m-trl-fim").value=estado.trl_fim||"6";
+  $("m-meses").value=estado.meses||"18";
+  $("m-ict").checked=!!estado.tem_ict;
+  $("m-lucro-real").checked=!!estado.lucro_real;
+}
+
+function salvarEstado(){
+  estado.edital=$("m-edital").value;
+  estado.agencia=$("m-agencia").value;
+  estado.projeto=$("m-projeto").value;
+  estado.trl_ini=$("m-trl-ini").value;
+  estado.trl_fim=$("m-trl-fim").value;
+  estado.meses=$("m-meses").value;
+  estado.tem_ict=$("m-ict").checked;
+  estado.lucro_real=$("m-lucro-real").checked;
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(estado))}catch(e){}
+  $("save-status").textContent="Salvo às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  atualizarGatesTopo();
+}
+
+function atualizarGatesTopo(){
+  var msgs=[];
+  var ag=estado.agencia,ti=+estado.trl_ini,tf=+estado.trl_fim;
+  if(ag==="finep"&&ti<3){
+    msgs.push('<div class="al bad">🔴 GATE FINEP: TRL inicial '+ti+' é inelegível na subvenção FINEP (exige TRL mínimo 3 com prova de conceito experimental).</div>');
+  }
+  if(tf-ti>4){
+    msgs.push('<div class="al warn">🟡 Atenção TRL: salto de TRL '+ti+' para '+tf+' ('+(tf-ti)+' níveis) exige justificativa muito sólida etapa a etapa.</div>');
+  }
+  if(ag==="fapemig_triplice"&&!estado.tem_ict){
+    msgs.push('<div class="al warn">🟡 Linha Tríplice Hélice FAPEMIG exige ICT mineira parceira com atividades no cronograma e orçamento.</div>');
+  }
+  if(estado.lucro_real){
+    msgs.push('<div class="al ok">🟢 Lucro Real ativo: lembre-se de manter documentação contemporânea de P&amp;D para o incentivo fiscal da Lei do Bem (FORMP&amp;D).</div>');
+  }
+  $("gate-banner").innerHTML=msgs.join("");
+}
+
+function validarCampoAoVivo(spec,txt){
+  var alerts=[];
+  if(!txt)return alerts;
+  if(spec.id==="resumo"&&/(^|\n)\s*[-•*]\s+/.test(txt)){
+    alerts.push({cls:"bad",msg:"🔴 Resumo não pode ter lista em tópicos — reescreva em texto corrido."});
+  }
+  if(/!/.test(txt)){
+    alerts.push({cls:"warn",msg:"🟡 Evite pontos de exclamação (!) — use tom técnico e formal."});
+  }
+  if(/\b(nossa empresa|nosso projeto|acreditamos|eu proponho|nos desenvolvemos)\b/i.test(txt)){
+    alerts.push({cls:"warn",msg:'🟡 Prefira 3ª pessoa ("A empresa propõe", "O projeto prevê") no lugar de 1ª pessoa.'});
+  }
+  if(/\b(revolucionar|revolucionario|incrivel|mercado enorme|unico no mundo)\b/i.test(txt)){
+    alerts.push({cls:"warn",msg:"🟡 Substitua adjetivos subjetivos por dados quantitativos e fontes verificáveis."});
+  }
+  if(estado.agencia==="finep"&&/\bbolsistas?\b|\bbolsas?\b/i.test(txt)){
+    alerts.push({cls:"bad",msg:'🔴 VEDADO NA FINEP: remova menções a "bolsas/bolsistas" (resíduo de modelos FAPEMIG/FAPESP).'});
+  }
+  if(spec.id==="problema"&&txt.length>80&&!/\d/.test(txt)){
+    alerts.push({cls:"warn",msg:"🟡 Inclua pelo menos 2 dados numéricos com fonte para comprovar a dor e o tamanho de mercado."});
+  }
+  if(spec.id==="metodologia"&&(estado.tem_ict||estado.agencia==="fapemig_triplice"||estado.agencia==="embrapii")&&txt.length>80&&!/\bict\b|universidade|laborat|embrapii|instituto/i.test(txt)){
+    alerts.push({cls:"bad",msg:"🔴 Erro clássico (ICT só no texto): nomeie as atividades, entregas e marcos da ICT nesta metodologia/cronograma."});
+  }
+  return alerts;
+}
+
+function renderCampos(){
+  var html=CAMPOS_SPEC.filter(function(s){return !s.soFinep||estado.agencia==="finep"}).map(function(s){
+    var val=estado.campos[s.id]||"";
+    var btnRisco=s.templateRisco?'<button type="button" class="btn sm no-print" id="btn-tpl-risco" style="margin-bottom:8px">+ Inserir modelo de Risco (R1..R3)</button>':"";
+    return '<div class="field-box"><div class="field-head"><strong>'+esc(s.titulo)+'</strong><span class="char-cnt" id="cnt-'+s.id+'">'+val.length+' / '+s.min+'–'+s.max+' caracteres</span></div><p class="field-guide">'+esc(s.guia)+'</p>'+btnRisco+'<div class="fld"><textarea id="c-'+s.id+'" data-cid="'+s.id+'" placeholder="Escreva em 3ª pessoa, com dados e tecnologias nomeadas...">'+esc(val)+'</textarea></div><div class="live-alerts" id="al-'+s.id+'"></div></div>';
+  }).join("");
+  $("campos-container").innerHTML=html;
+  CAMPOS_SPEC.forEach(function(s){
+    var ta=$("c-"+s.id);
+    if(!ta)return;
+    var atualizar=function(){
+      estado.campos[s.id]=ta.value;
+      var len=ta.value.length;
+      var el=$("cnt-"+s.id);
+      el.textContent=len+" / "+s.min+"–"+s.max+" caracteres";
+      el.className="char-cnt "+(len===0?"":len>s.max?"bad":len>=s.min?"ok":"warn");
+      var als=validarCampoAoVivo(s,ta.value);
+      $("al-"+s.id).innerHTML=als.map(function(a){return '<div class="al '+a.cls+'">'+esc(a.msg)+'</div>'}).join("");
+      salvarEstado();
+    };
+    ta.addEventListener("input",atualizar);
+    atualizar();
+  });
+  if($("btn-tpl-risco")){
+    $("btn-tpl-risco").onclick=function(){
+      var ta=$("c-riscos");
+      var tpl="R1: Desempenho técnico abaixo da meta em dados reais\nProbabilidade: Média · Impacto: Alto\nMitigação: (1) conjunto de validação coletado em ambiente operacional desde o 1º trimestre; (2) métricas de aceite definidas previamente; (3) arquitetura alternativa já validada em prova de conceito.\n\nR2: Complexidade de integração com sistemas legados\nProbabilidade: Média · Impacto: Médio\nMitigação: (1) especificação de APIs abertas na Etapa 1; (2) testes em ambiente de homologação controlado.\n\nR3: Segurança da informação e conformidade com LGPD\nProbabilidade: Baixa · Impacto: Alto\nMitigação: (1) anonimização de dados sensíveis e criptografia ponta a ponta; (2) auditoria de governança antes do piloto.";
+      ta.value=(ta.value.trim()?ta.value.trim()+"\n\n":"")+tpl;
+      ta.dispatchEvent(new Event("input"));
+    };
+  }
+}
+
+function renderOrcamento(){
+  var f=0,cf=0,ce=0;
+  var alertas=[];
+  var temIctOrc=false;
+  var rows=estado.orcamento.map(function(it,idx){
+    var v=Number(it.valor||0);
+    if(it.fonte==="fomento")f+=v;
+    else if(it.fonte==="contrapartida_fin")cf+=v;
+    else ce+=v;
+    if(it.rubrica==="servicos_ict"&&v>0)temIctOrc=true;
+    if(estado.agencia==="finep"&&(it.rubrica==="bolsas"||it.rubrica==="pro_labore")){
+      alertas.push({cls:"bad",msg:'🔴 VEDADO NA FINEP: item "'+it.descricao+'" ('+RUBRICAS_LBL[it.rubrica]+') pode desclassificar a proposta.'});
+    }
+    if(estado.agencia!=="bndes_credito"&&["obras_civis","veiculos_mobiliario","overhead","marketing_geral"].indexOf(it.rubrica)>=0){
+      alertas.push({cls:"bad",msg:'🔴 VEDADO EM SUBVENÇÃO: item "'+it.descricao+'" ('+RUBRICAS_LBL[it.rubrica]+') é normalmente vedado em fomento não reembolsável.'});
+    }
+    if(estado.agencia==="finep"&&it.rubrica==="equipamentos"&&v>=100000){
+      alertas.push({cls:"warn",msg:'🟡 FINEP: equipamento "'+it.descricao+'" ('+brl(v)+') acima de R$ 100 mil exige justificativa técnica dedicada.'});
+    }
+    if(!String(it.etapa||"").trim()){
+      alertas.push({cls:"warn",msg:'🟡 Item "'+it.descricao+'" sem etapa do cronograma vinculada.'});
+    }
+    return '<tr><td>'+esc(RUBRICAS_LBL[it.rubrica]||it.rubrica)+'</td><td>'+esc(it.descricao)+'</td><td>'+esc(it.etapa||"—")+'</td><td>'+esc(FONTES_LBL[it.fonte]||it.fonte)+'</td><td class="num"><strong>'+brl(v)+'</strong></td><td class="no-print"><button type="button" class="btn sm btn-del-orc" data-del="'+idx+'">✕</button></td></tr>';
+  }).join("");
+  var tot=f+cf+ce,pct=tot>0?(((cf+ce)/tot)*100):0;
+  $("k-fomento").textContent=brl(f);
+  $("k-cfin").textContent=brl(cf);
+  $("k-ceco").textContent=brl(ce);
+  $("k-total").textContent=brl(tot)+" ("+pct.toFixed(1)+"%)";
+  if((estado.tem_ict||estado.agencia==="fapemig_triplice"||estado.agencia==="embrapii")&&!temIctOrc){
+    alertas.push({cls:"bad",msg:"🔴 ICT marcada no projeto, mas ainda não há nenhum item de Serviços de ICT no orçamento."});
+  }
+  if(estado.agencia==="embrapii"&&tot>0&&cf<=0){
+    alertas.push({cls:"bad",msg:"🔴 EMBRAPII exige parcela de contrapartida financeira (dinheiro novo) da empresa."});
+  }
+  if(tot>0&&estado.agencia!=="bndes_credito"&&pct<5){
+    alertas.push({cls:"warn",msg:"🟡 Contrapartida em "+pct.toFixed(1)+"% — confira o percentual mínimo do edital (normalmente 5% a 10% para MPEs e até 50% para grandes empresas)."});
+  }
+  $("orc-alertas").innerHTML=alertas.map(function(a){return '<div class="al '+a.cls+'">'+esc(a.msg)+'</div>'}).join("");
+  $("orc-tbody").innerHTML=rows||'<tr><td colspan="6" style="text-align:center;color:var(--mute);padding:18px">Nenhum item lançado ainda. Adicione as despesas do projeto acima para validar rubricas e contrapartida.</td></tr>';
+  $("orc-tbody").querySelectorAll("button[data-del]").forEach(function(b){
+    b.onclick=function(){
+      estado.orcamento.splice(+b.getAttribute("data-del"),1);
+      salvarEstado();renderOrcamento();
+    };
+  });
+}
+
+$("btn-add-orc").onclick=function(){
+  var rub=$("o-rubrica").value,desc=$("o-desc").value.trim(),et=$("o-etapa").value.trim(),fn=$("o-fonte").value,val=Number($("o-valor").value||0);
+  if(!desc||val<=0){alert("Informe a descrição e um valor maior que zero.");return}
+  estado.orcamento.push({rubrica:rub,descricao:desc,etapa:et,fonte:fn,valor:val});
+  $("o-desc").value="";$("o-valor").value="";
+  salvarEstado();renderOrcamento();
+};
+
+function renderChecklist(){
+  var total=0,feitos=0;
+  $("chk-grid").innerHTML=CHECKLIST_GRUPOS.map(function(gr,gi){
+    var itens=gr.itens.map(function(txt,ii){
+      var k="g"+gi+"_i"+ii;total++;
+      var ck=!!estado.checks[k];if(ck)feitos++;
+      return '<label class="chk-item'+(ck?' done':'')+'"><input type="checkbox" data-ck="'+k+'"'+(ck?' checked':'')+'><span>'+esc(txt)+'</span></label>';
+    }).join("");
+    return '<div class="chk-sec"><h3>'+esc(gr.g)+'</h3>'+itens+'</div>';
+  }).join("");
+  $("chk-score").textContent="Checklist Pré-Submissão: "+feitos+" / "+total+" concluídos ("+Math.round((feitos/total)*100)+"%)";
+  $("chk-fill").style.width=Math.round((feitos/total)*100)+"%";
+  $("chk-grid").querySelectorAll("input[data-ck]").forEach(function(inp){
+    inp.onchange=function(){
+      estado.checks[inp.getAttribute("data-ck")]=inp.checked;
+      salvarEstado();renderChecklist();
+    };
+  });
+}
+
+function renderRevisao(rev){
+  var linhas=(rev.criterios||[]).map(function(c){
+    var baixo=c.nota<c.maximo*0.7;
+    return '<tr><td>'+esc(c.nome)+'</td><td class="num">'+c.maximo+'</td><td class="num" style="font-weight:800;color:'+(baixo?'var(--bad)':'var(--ok)')+'">'+Number(c.nota).toFixed(1)+'</td></tr>';
+  }).join("");
+  var bloqHtml=(rev.bloqueadores&&rev.bloqueadores.length)?'<div class="rev-box bad"><h3>🔴 Bloqueadores (podem desclassificar — corrija primeiro)</h3><ul>'+rev.bloqueadores.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>':'<div class="rev-box ok"><h3>🟢 Nenhum bloqueador formal detectado</h3><p style="margin:0;font-size:.85rem">Nenhum dos erros eliminatórios automáticos foi encontrado.</p></div>';
+  var riscHtml=(rev.riscos&&rev.riscos.length)?'<div class="rev-box warn"><h3>🟡 Riscos (perdem pontos no barema)</h3><ul>'+rev.riscos.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>':"";
+  var melHtml=(rev.melhorias&&rev.melhorias.length)?'<div class="rev-box"><h3>🟢 Melhorias para elevar a nota acima de 80/100</h3><ul>'+rev.melhorias.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>':"";
+  var reesc=rev.reescrita_exemplo?'<div class="rev-box ok"><h3>✍️ Sugestão de Reescrita Técnica (padrão parecerista)</h3><p style="margin:0;font-size:.86rem;line-height:1.5">'+esc(rev.reescrita_exemplo)+'</p></div>':"";
+  $("rev-output").innerHTML=
+    '<div class="kpis"><div class="kpi"><span>Nota Simulada</span><strong style="color:'+(rev.nota_total>=70?'var(--ok)':'var(--bad)')+'">'+Number(rev.nota_total).toFixed(1)+' / 100</strong></div><div class="kpi"><span>Bloqueadores</span><strong style="color:'+(rev.bloqueadores.length?'var(--bad)':'var(--ok)')+'">'+rev.bloqueadores.length+'</strong></div><div class="kpi"><span>Riscos de Nota</span><strong>'+(rev.riscos||[]).length+'</strong></div><div class="kpi"><span>Motor</span><strong style="font-size:.92rem">'+(rev.fonte_analise==="ia_parecerista"?"IA Parecerista":"Auditoria Técnica")+'</strong></div></div>'+
+    '<div class="rev-box"><strong>Status: '+esc(rev.status_prontidao)+'</strong></div>'+
+    '<div class="tbl-wrap" style="margin-bottom:14px"><table class="tbl"><thead><tr><th>Critério do Barema</th><th class="num">Máximo</th><th class="num">Nota Simulada</th></tr></thead><tbody>'+linhas+'<tr style="font-weight:800;background:var(--acc-t)"><td>TOTAL</td><td class="num">100</td><td class="num">'+Number(rev.nota_total).toFixed(1)+'</td></tr></tbody></table></div>'+
+    bloqHtml+riscHtml+melHtml+reesc;
+  var msgWa="Olá Silvana! Rodei o Modo Parecerista no meu projeto ("+encodeURIComponent(estado.projeto||"Proposta")+") para o edital "+encodeURIComponent(estado.edital||estado.agencia)+". Nota simulada: "+rev.nota_total+"/100 ("+rev.bloqueadores.length+" bloqueadores). Gostaria de uma revisão especializada!";
+  $("btn-wa-revisao").href="https://wa.me/5532999087323?text="+msgWa;
+}
+
+function rodarRevisaoParecerista(){
+  salvarEstado();
+  abrirAba("t-parecerista");
+  $("rev-output").innerHTML='<p style="text-align:center;padding:28px;color:var(--acc);font-weight:700">🧑‍⚖️ Auditando campos narrativos, TRL, ICT, orçamento e os 12 erros que desclassificam...</p>';
+  var payload={
+    agencia:estado.agencia,
+    edital:estado.edital,
+    projeto:estado.projeto,
+    meta:{trl_inicial:+estado.trl_ini,trl_final:+estado.trl_fim,meses:+estado.meses,tem_ict:estado.tem_ict,lucro_real:estado.lucro_real},
+    campos:estado.campos,
+    orcamento:estado.orcamento
+  };
+  fetch("/api/revisar-proposta",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+    .then(function(res){
+      if(res&&res.revisao)renderRevisao(res.revisao);
+      else throw new Error("Sem revisão");
+    })
+    .catch(function(){
+      // Fallback local imediato caso rodado offline
+      var bloqs=[],riscs=[];
+      if(estado.agencia==="finep"&&+estado.trl_ini<3)bloqs.push("TRL inicial abaixo do mínimo exigido pela FINEP (TRL 3).");
+      if(!(estado.campos.riscos||"").trim())bloqs.push("Campo de Riscos Tecnológicos vazio (condição de elegibilidade em P&D).");
+      if(!estado.orcamento.length)riscs.push("Orçamento ainda não preenchido.");
+      renderRevisao({
+        fonte_analise:"auditoria_local",nota_total:bloqs.length?48.0:72.0,
+        status_prontidao:bloqs.length?"BLOQUEADORES IDENTIFICADOS":"EM ESTRUTURAÇÃO",
+        criterios:[{nome:"1. Mérito Tecnológico",maximo:20,nota:13},{nome:"2. Relevância e Mercado",maximo:20,nota:13},{nome:"3. Equipe, ICT e Metodologia",maximo:20,nota:12},{nome:"4. Orçamento e Contrapartida",maximo:10,nota:5},{nome:"5. Resultados e Impactos",maximo:20,nota:12},{nome:"6. Histórico e Coerência",maximo:10,nota:6}],
+        bloqueadores:bloqs,riscos:riscs,melhorias:["Conecte-se à internet / configure GEMINI_API_KEY no Vercel para análise textual profunda por IA."],
+        reescrita_exemplo:""
+      });
+    });
+}
+
+function abrirAba(id){
+  document.querySelectorAll(".pane").forEach(function(p){p.hidden=(p.id!==id)});
+  document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-tab")===id)});
+}
+document.querySelectorAll(".tab-btn").forEach(function(b){b.onclick=function(){abrirAba(b.getAttribute("data-tab"))}});
+$("btn-ir-revisao").onclick=rodarRevisaoParecerista;
+$("btn-rodar-parecer").onclick=rodarRevisaoParecerista;
+
+["m-edital","m-agencia","m-projeto","m-trl-ini","m-trl-fim","m-meses","m-ict","m-lucro-real"].forEach(function(id){
+  $(id).addEventListener("change",function(){salvarEstado();renderCampos();renderOrcamento()});
+  $(id).addEventListener("input",salvarEstado);
+});
+
+$("btn-export-json").onclick=function(){
+  salvarEstado();
+  var blob=new Blob([JSON.stringify(estado,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="proposta-fomento-"+(estado.projeto||"rascunho").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".json";
+  a.click();
+};
+$("inp-import-json").onchange=function(ev){
+  var f=ev.target.files&&ev.target.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var obj=JSON.parse(rd.result);
+      estado=Object.assign(estado,obj);
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(estado));
+      carregarEstado();renderCampos();renderOrcamento();renderChecklist();atualizarGatesTopo();
+    }catch(e){alert("Arquivo JSON inválido.")}
+  };
+  rd.readAsText(f);
+};
+
+carregarEstado();
+renderCampos();
+renderOrcamento();
+renderChecklist();
+atualizarGatesTopo();
+</script>
+</body>
+</html>

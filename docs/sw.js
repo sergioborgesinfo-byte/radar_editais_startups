@@ -1,5 +1,5 @@
-const CACHE = "radar-acompanhamento-v27";
-const SHELL = ["./", "index.html", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "radar-acompanhamento-v28";
+const SHELL = ["./", "index.html", "consultoria.html", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
