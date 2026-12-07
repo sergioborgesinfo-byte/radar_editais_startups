@@ -407,7 +407,7 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
       <span class="brand-sub">Radar de Editais, Diagnóstico de Aderência e Estruturação de Propostas</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <a class="lnk" href="consultoria.html" style="border-color:var(--acc);font-weight:700;border-radius:99px;padding:5px 12px">✍️ Estruturar Proposta</a>
+      <a class="lnk" href="/consultoria" style="border-color:var(--acc);font-weight:700;border-radius:99px;padding:5px 12px">✍️ Estruturar Proposta</a>
       <a class="brand-wa" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20vim%20pelo%20Radar%20de%20Editais%20e%20gostaria%20de%20conversar%20sobre%20capta%C3%A7%C3%A3o%20de%20fomento." target="_blank" rel="noopener noreferrer">💬 (32) 99908-7323</a>
     </div>
   </div>
@@ -1073,7 +1073,7 @@ function renderizarRelatorio(edital,diag,alts){
         descricao:(perfil&&perfil.descricao)||""
       }));
     }catch(e){}
-    location.href="consultoria.html";
+    location.href="/consultoria";
   };
   $("rep-close").onclick=function(){$("report-overlay").hidden=true};
   $("rep-edit-proj").onclick=function(){
