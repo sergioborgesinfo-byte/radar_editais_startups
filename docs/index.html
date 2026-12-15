@@ -1053,13 +1053,18 @@ function renderizarRelatorio(edital,diag,alts){
     '</div>';
   $("rep-print").onclick=function(){window.print()};
   $("rep-estruturar").onclick=function(){
-    var txtEd=textoTriagem(edital.t+" "+edital.o+" "+edital.tipo);
-    var ag="cpsi";
+    var txtEd=textoTriagem(edital.t+" "+edital.o+" "+edital.tipo+" "+(edital.desc||""));
+    var ag="fomento_geral";
     if(/finep/.test(txtEd))ag=/credito|inovacred/.test(txtEd)?"bndes_credito":"finep";
-    else if(/fapemig/.test(txtEd))ag=(perfil&&perfil.ict)?"fapemig_triplice":"fapemig_empresarial";
-    else if(/fapesp|pipe/.test(txtEd))ag="fapesp_pipe";
+    else if(/fapemig|compete minas/.test(txtEd))ag=(perfil&&perfil.ict)?"fapemig_triplice":"fapemig_empresarial";
+    else if(/fapesp|\bpipe\b|\bpite\b/.test(txtEd))ag="fapesp_pipe";
     else if(/embrapii/.test(txtEd))ag="embrapii";
-    else if(/bndes|bdmg|bnb|credito/.test(txtEd))ag="bndes_credito";
+    else if(/fapdf|faperj|fapes\b|fapergs|fapesc|facepe|funcap|fap\b/.test(txtEd))ag="fap_estadual";
+    else if(/bndes|finame|bdmg|\bbnb\b|credito|financiamento/.test(txtEd)&&!/garagem/.test(txtEd))ag="bndes_credito";
+    else if(/premio|competicao|competition|south summit|desafio unicamp/.test(txtEd))ag="premio_competicao";
+    else if(/cpsi|govtech|enap|prefeitura|setor publico|hubmg gov|mgi|memp/.test(txtEd))ag="cpsi";
+    else if(/incub|pre-incub|residencia|parque tecnolog|acelerac|inovativa|garagem|critt|centev|puctec|start\s?bsb|startup\s?es/.test(txtEd))ag="aceleracao_incubacao";
+    else if(/ventures|cvc|open innovation|inovacao aberta|petrobras|vivo|wayra|arcelor|acolab|ache|fleury|stefanini|tupy/.test(txtEd))ag="inovacao_aberta";
     var trlIni=perfil&&perfil.trl==="trl_1_2"?2:perfil&&perfil.trl==="trl_5_6"?5:perfil&&perfil.trl==="trl_7_9"?7:3;
     try{
       localStorage.setItem("radar-consultoria-ctx",JSON.stringify({

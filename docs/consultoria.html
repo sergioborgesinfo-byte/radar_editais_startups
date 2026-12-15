@@ -114,19 +114,31 @@ table.tbl td.num,table.tbl th.num{text-align:right}
   <section class="card">
     <div class="cfg-grid">
       <div class="fld">
-        <label for="m-edital">Qual edital você vai disputar?</label>
-        <input id="m-edital" type="text" placeholder="Ex.: FINEP Mais Inovação, Compete Minas, PIPE...">
+        <label for="m-edital">Qual edital ou chamada você vai disputar?</label>
+        <input id="m-edital" list="lista-editais-radar" type="text" placeholder="Busque entre as 142+ chamadas do Radar ou digite outra...">
+        <datalist id="lista-editais-radar"></datalist>
       </div>
       <div class="fld">
-        <label for="m-agencia">Órgão / Tipo de regra</label>
+        <label for="m-agencia">Tipo de chamada / Regra de avaliação</label>
         <select id="m-agencia">
-          <option value="finep">FINEP — Subvenção (dinheiro não reembolsável)</option>
-          <option value="fapemig_empresarial">FAPEMIG — Compete Minas (sem universidade)</option>
-          <option value="fapemig_triplice">FAPEMIG — Compete Minas (com universidade/ICT)</option>
-          <option value="fapesp_pipe">FAPESP — PIPE (São Paulo)</option>
-          <option value="embrapii">EMBRAPII — Projeto em parceria</option>
-          <option value="bndes_credito">BNDES / Inovacred / BDMG (Crédito)</option>
-          <option value="cpsi">Inovação Aberta / CPSI / Outros editais</option>
+          <optgroup label="Fomento Público (Dinheiro Não Reembolsável)">
+            <option value="finep">FINEP — Subvenção (Mais Inovação, Tecnova, Centelha)</option>
+            <option value="fapemig_empresarial">FAPEMIG — Compete Minas / Empresarial (sem universidade)</option>
+            <option value="fapemig_triplice">FAPEMIG — Compete Minas / Tríplice Hélice (com universidade/ICT)</option>
+            <option value="fapesp_pipe">FAPESP — PIPE / PITE (São Paulo)</option>
+            <option value="fap_estadual">Outras FAPs Estaduais (FAPDF, FAPERJ, FAPES, FAPERGS, FAPESC...)</option>
+            <option value="embrapii">EMBRAPII — Projeto com Unidade EMBRAPII / BNDES</option>
+            <option value="fomento_geral">Sebrae / Senai / CNPq / Ministérios (Subvenção e Editais Públicos)</option>
+          </optgroup>
+          <optgroup label="Crédito e Financiamento">
+            <option value="bndes_credito">BNDES / Finep Inovacred / BDMG / BNB (Crédito Reembolsável)</option>
+          </optgroup>
+          <optgroup label="Startups, Corporativo, Aceleração &amp; Governo">
+            <option value="inovacao_aberta">Inovação Aberta Corporativa / CVC (Vivo, Petrobras, Wayra, Arcelor...)</option>
+            <option value="aceleracao_incubacao">Aceleração, Incubação e Parques Tecnológicos (InovAtiva, Garagem, CRITT...)</option>
+            <option value="cpsi">Setor Público / Govtech / CPSI (Desafios de Governo e Enap)</option>
+            <option value="premio_competicao">Prêmios, Competições e Chamadas Internacionais</option>
+          </optgroup>
         </select>
       </div>
       <div class="fld">
@@ -134,6 +146,7 @@ table.tbl td.num,table.tbl th.num{text-align:right}
         <input id="m-projeto" type="text" placeholder="Ex.: AgroIA — Monitoramento de Safra">
       </div>
     </div>
+    <div id="edital-selecionado-info" style="margin-top:8px"></div>
     <div class="cfg-grid-2">
       <div class="fld">
         <label for="m-trl-ini">Em que estágio está o projeto hoje?</label>
@@ -465,6 +478,79 @@ function salvarEstado(){
   atualizarGatesTopo();
 }
 
+var SUBVENCAO_AGENCIAS=["finep","fapemig_empresarial","fapemig_triplice","fapesp_pipe","fap_estadual","embrapii","fomento_geral"];
+var EDITAIS_RADAR=[];
+
+function normTxt(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+
+function detectarModeloEdital(ed){
+  var txt=normTxt((ed.t||"")+" "+(ed.o||"")+" "+(ed.tipo||"")+" "+(ed.desc||""));
+  if(/finep/.test(txt))return /credito|inovacred|reembolsavel/.test(txt)?"bndes_credito":"finep";
+  if(/fapemig|compete minas/.test(txt))return estado.tem_ict?"fapemig_triplice":"fapemig_empresarial";
+  if(/fapesp|\bpipe\b|\bpite\b/.test(txt))return "fapesp_pipe";
+  if(/embrapii/.test(txt))return "embrapii";
+  if(/fapdf|faperj|fapes\b|fapergs|fapesc|facepe|funcap|fapema|fapeam|fapeg|fapepi|fapesb|fapeal|fapesq|fapern|fapemat|fapec|fundect|fap\b/.test(txt))return "fap_estadual";
+  if(/bndes|finame|bdmg|\bbnb\b|credito|financiamento|reembolsavel/.test(txt)&&!/garagem/.test(txt))return "bndes_credito";
+  if(/premio|competicao|competition|south summit|award|hackathon|desafio unicamp/.test(txt))return "premio_competicao";
+  if(/cpsi|govtech|enap|prefeitura|setor publico|hubmg gov|governo|mgi|memp/.test(txt))return "cpsi";
+  if(/incub|pre-incub|residencia|parque tecnolog|loteamento|acelerac|inovativa|garagem|critt|centev|puctec|startup\s?es|start\s?bsb|hardware\.org|jumpstart|google for startups|microsoft for startups|nvidia/.test(txt))return "aceleracao_incubacao";
+  if(/ventures|cvc|open innovation|inovacao aberta|petrobras|vivo|wayra|arcelor|acolab|ache|fleury|stefanini|tupy|embraer|vale|gerdau|suzano|ambev|braskem|raizen|itau|bradesco/.test(txt))return "inovacao_aberta";
+  if(/subvencao|sebrae|senai|cnpq|capes|mcti|centelha|catalisa|tecnova|fomento/.test(txt))return "fomento_geral";
+  if(/aceleracao/.test(normTxt(ed.tipo)))return "aceleracao_incubacao";
+  if(/credito/.test(normTxt(ed.tipo)))return "bndes_credito";
+  if(/inovacao aberta/.test(normTxt(ed.tipo)))return "inovacao_aberta";
+  return "fomento_geral";
+}
+
+function renderEditalInfo(ed){
+  var box=$("edital-selecionado-info");
+  if(!box)return;
+  if(!ed){box.innerHTML="";return}
+  var linkHref=ed.pdf||ed.link||"";
+  var linkLbl=ed.pdf?"📄 Abrir PDF do edital":"🔗 Abrir página oficial";
+  var partes=[ed.o,ed.tipo,ed.prazo?"Prazo: "+ed.prazo:"Fluxo contínuo"].filter(Boolean).join(" · ");
+  box.innerHTML='<div class="al ok" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><span>📌 <strong>Chamada do Radar conectada:</strong> '+esc(partes)+'</span>'+(linkHref?'<a href="'+esc(linkHref)+'" target="_blank" rel="noopener noreferrer" style="color:var(--acc);font-weight:700;text-decoration:none">'+linkLbl+' ↗</a>':"")+'</div>';
+}
+
+function carregarEditaisRadar(){
+  fetch("./editais.json").then(function(r){return r.ok?r.json():[]}).then(function(lista){
+    if(!Array.isArray(lista))return;
+    EDITAIS_RADAR=lista.filter(function(e){return e&&e.t});
+    var dl=$("lista-editais-radar");
+    if(!dl)return;
+    dl.innerHTML=EDITAIS_RADAR.map(function(e){
+      var label=e.t+(e.o?" — "+e.o:"");
+      return '<option value="'+esc(label)+'"></option>';
+    }).join("");
+    var inp=$("m-edital");
+    if(inp&&EDITAIS_RADAR.length){
+      inp.placeholder="Busque entre as "+EDITAIS_RADAR.length+" chamadas do Radar ou digite outra...";
+    }
+    checarMatchEditalDigitado(false);
+  }).catch(function(){});
+}
+
+function checarMatchEditalDigitado(autoAjustarAgencia){
+  var val=($("m-edital").value||"").trim();
+  if(!val||!EDITAIS_RADAR.length){renderEditalInfo(null);return}
+  var nVal=normTxt(val);
+  var found=EDITAIS_RADAR.find(function(e){
+    var lbl=normTxt(e.t+(e.o?" — "+e.o:""));
+    var lblPar=normTxt(e.t+(e.o?" ("+e.o+")":""));
+    return lbl===nVal||lblPar===nVal||normTxt(e.t)===nVal;
+  });
+  renderEditalInfo(found||null);
+  if(found&&autoAjustarAgencia){
+    var novoMod=detectarModeloEdital(found);
+    if(novoMod&&$("m-agencia").value!==novoMod){
+      $("m-agencia").value=novoMod;
+      salvarEstado();
+      renderCampos();
+      renderOrcamento();
+    }
+  }
+}
+
 function atualizarGatesTopo(){
   var msgs=[];
   var ag=estado.agencia,ti=+estado.trl_ini,tf=+estado.trl_fim;
@@ -478,6 +564,17 @@ function atualizarGatesTopo(){
   }
   if(ag==="fapemig_triplice"&&!estado.tem_ict){
     msgs.push('<div class="al warn">🟡 Na linha com universidade/ICT da FAPEMIG, é obrigatório incluir uma universidade ou instituto de pesquisa parceiro nas etapas e no orçamento.</div>');
+  }
+  if(ag==="inovacao_aberta"){
+    msgs.push('<div class="al ok">💡 Inovação Aberta Corporativa / CVC: os avaliadores priorizam aderência ao desafio da empresa, tração atual, rapidez para rodar um piloto (PoC) e potencial de escala comercial.</div>');
+  }else if(ag==="aceleracao_incubacao"){
+    msgs.push('<div class="al ok">💡 Aceleração, Incubação e Parques: destaque a dor real do cliente, o potencial de crescimento do negócio, o comprometimento dos fundadores e o que você espera ganhar com o programa.</div>');
+  }else if(ag==="premio_competicao"){
+    msgs.push('<div class="al ok">💡 Prêmios e Competições: seja direto, mostre resultados já alcançados, impacto claro e diferenciais frente aos concorrentes.</div>');
+  }else if(ag==="cpsi"){
+    msgs.push('<div class="al ok">💡 Govtech / CPSI (Setor Público): destaque aderência ao desafio do órgão público, viabilidade de teste em ambiente real e impacto na qualidade ou economia do serviço público.</div>');
+  }else if(ag==="bndes_credito"){
+    msgs.push('<div class="al ok">💡 Crédito e Financiamento: além da inovação, bancos avaliam capacidade de pagamento, garantias, retorno financeiro e geração de receita.</div>');
   }
   if(estado.lucro_real){
     msgs.push('<div class="al ok">🟢 Empresa no Lucro Real: guarde os registros técnicos e gastos do projeto para aproveitar o benefício fiscal da Lei do Bem no fim do ano.</div>');
@@ -549,6 +646,7 @@ function renderOrcamento(){
   var f=0,cf=0,ce=0;
   var alertas=[];
   var temIctOrc=false;
+  var ehSubvencao=SUBVENCAO_AGENCIAS.indexOf(estado.agencia)>=0;
   var rows=estado.orcamento.map(function(it,idx){
     var v=Number(it.valor||0);
     if(it.fonte==="fomento")f+=v;
@@ -556,10 +654,10 @@ function renderOrcamento(){
     else ce+=v;
     if(it.rubrica==="servicos_ict"&&v>0)temIctOrc=true;
     if(estado.agencia==="finep"&&(it.rubrica==="bolsas"||it.rubrica==="pro_labore")){
-      alertas.push({cls:"bad",msg:'🔴 VEDADO NA FINEP: item "'+it.descricao+'" ('+RUBRICAS_LBL[it.rubrica]+') pode desclassificar a proposta.'});
+      alertas.push({cls:"bad",msg:'🔴 PROIBIDO NA FINEP: item "'+it.descricao+'" ('+RUBRICAS_LBL[it.rubrica]+') pode eliminar a proposta.'});
     }
-    if(estado.agencia!=="bndes_credito"&&["obras_civis","veiculos_mobiliario","overhead","marketing_geral"].indexOf(it.rubrica)>=0){
-      alertas.push({cls:"bad",msg:'🔴 VEDADO EM SUBVENÇÃO: item "'+it.descricao+'" ('+RUBRICAS_LBL[it.rubrica]+') é normalmente vedado em fomento não reembolsável.'});
+    if(ehSubvencao&&["obras_civis","veiculos_mobiliario","overhead","marketing_geral"].indexOf(it.rubrica)>=0){
+      alertas.push({cls:"bad",msg:'🔴 PROIBIDO EM SUBVENÇÃO: item "'+it.descricao+'" ('+RUBRICAS_LBL[it.rubrica]+') costuma ser proibido em dinheiro público não reembolsável.'});
     }
     if(estado.agencia==="finep"&&it.rubrica==="equipamentos"&&v>=100000){
       alertas.push({cls:"warn",msg:'🟡 FINEP: equipamento "'+it.descricao+'" ('+brl(v)+') acima de R$ 100 mil exige justificativa técnica dedicada.'});
@@ -575,13 +673,13 @@ function renderOrcamento(){
   $("k-ceco").textContent=brl(ce);
   $("k-total").textContent=brl(tot)+" ("+pct.toFixed(1)+"%)";
   if((estado.tem_ict||estado.agencia==="fapemig_triplice"||estado.agencia==="embrapii")&&!temIctOrc){
-    alertas.push({cls:"bad",msg:"🔴 ICT marcada no projeto, mas ainda não há nenhum item de Serviços de ICT no orçamento."});
+    alertas.push({cls:"bad",msg:"🔴 Você marcou parceria com Universidade/ICT, mas ainda não lançou nenhum custo de Serviços de ICT no orçamento."});
   }
   if(estado.agencia==="embrapii"&&tot>0&&cf<=0){
-    alertas.push({cls:"bad",msg:"🔴 EMBRAPII exige parcela de contrapartida financeira (dinheiro novo) da empresa."});
+    alertas.push({cls:"bad",msg:"🔴 Na EMBRAPII, a empresa precisa entrar com uma parte de contrapartida em dinheiro novo."});
   }
-  if(tot>0&&estado.agencia!=="bndes_credito"&&pct<5){
-    alertas.push({cls:"warn",msg:"🟡 Contrapartida em "+pct.toFixed(1)+"% — confira o percentual mínimo do edital (normalmente 5% a 10% para MPEs e até 50% para grandes empresas)."});
+  if(tot>0&&ehSubvencao&&pct<5){
+    alertas.push({cls:"warn",msg:"🟡 Contrapartida em "+pct.toFixed(1)+"% — confira o percentual mínimo exigido no edital (normalmente 5% a 10% para pequenas empresas e até 50% para grandes)."});
   }
   $("orc-alertas").innerHTML=alertas.map(function(a){return '<div class="al '+a.cls+'">'+esc(a.msg)+'</div>'}).join("");
   $("orc-tbody").innerHTML=rows||'<tr><td colspan="6" style="text-align:center;color:var(--mute);padding:18px">Nenhum item lançado ainda. Adicione as despesas do projeto acima para validar rubricas e contrapartida.</td></tr>';
@@ -682,8 +780,14 @@ $("btn-ir-revisao").onclick=rodarRevisaoParecerista;
 $("btn-rodar-parecer").onclick=rodarRevisaoParecerista;
 
 ["m-edital","m-agencia","m-projeto","m-trl-ini","m-trl-fim","m-meses","m-ict","m-lucro-real"].forEach(function(id){
-  $(id).addEventListener("change",function(){salvarEstado();renderCampos();renderOrcamento()});
-  $(id).addEventListener("input",salvarEstado);
+  $(id).addEventListener("change",function(){
+    if(id==="m-edital")checarMatchEditalDigitado(true);
+    salvarEstado();renderCampos();renderOrcamento();
+  });
+  $(id).addEventListener("input",function(){
+    if(id==="m-edital")checarMatchEditalDigitado(true);
+    salvarEstado();
+  });
 });
 
 $("btn-export-json").onclick=function(){
@@ -713,6 +817,7 @@ renderCampos();
 renderOrcamento();
 renderChecklist();
 atualizarGatesTopo();
+carregarEditaisRadar();
 </script>
 </body>
 </html>

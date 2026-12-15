@@ -29,8 +29,34 @@ function clamp(n, min, max) {
   return Math.max(min, Math.min(max, n));
 }
 
+const SUBVENCAO_AGENCIAS = [
+  "finep",
+  "fapemig_empresarial",
+  "fapemig_triplice",
+  "fapesp_pipe",
+  "fap_estadual",
+  "embrapii",
+  "fomento_geral",
+];
+
+const NOMES_AGENCIA = {
+  finep: "FINEP — Subvenção Econômica (Mais Inovação, Tecnova, Centelha)",
+  fapemig_empresarial: "FAPEMIG — Compete Minas / Empresarial (sem universidade)",
+  fapemig_triplice: "FAPEMIG — Compete Minas / Tríplice Hélice (com universidade/ICT)",
+  fapesp_pipe: "FAPESP — PIPE / PITE (São Paulo)",
+  fap_estadual: "FAP Estadual (FAPDF, FAPERJ, FAPES, FAPERGS, FAPESC, etc.)",
+  embrapii: "EMBRAPII — Projeto em parceria com Unidade EMBRAPII",
+  fomento_geral: "Sebrae / Senai / CNPq / Ministérios (Subvenção e Editais Públicos)",
+  bndes_credito: "BNDES / Finep Inovacred / BDMG / BNB (Crédito Reembolsável)",
+  inovacao_aberta: "Inovação Aberta Corporativa / Corporate Venture Capital (CVC)",
+  aceleracao_incubacao: "Aceleração, Incubação e Parques Tecnológicos",
+  cpsi: "Setor Público / Govtech / CPSI (Contrato Público para Solução Inovadora)",
+  premio_competicao: "Prêmios, Competições e Chamadas Internacionais de Startups",
+};
+
 function auditoriaDeterministica(payload) {
   const agencia = payload.agencia || "finep";
+  const ehSubvencao = SUBVENCAO_AGENCIAS.includes(agencia);
   const campos = payload.campos || {};
   const orcamento = Array.isArray(payload.orcamento) ? payload.orcamento : [];
   const meta = payload.meta || {};
@@ -70,14 +96,20 @@ function auditoriaDeterministica(payload) {
     );
   }
 
-  // 2. Checagem de Risco Tecnológico (Erro 04)
-  if (riscosTxt.length < 150) {
-    bloqueadores.push(
-      "[Projeto sem risco tecnológico] O campo de Riscos Tecnológicos está vazio ou raso. Na subvenção (Decreto 9.283/2018), ausência de incerteza tecnológica descaracteriza P&D e desclassifica a proposta."
-    );
-  } else if (!/mitiga|probabilidade|impacto/i.test(riscosTxt)) {
+  // 2. Checagem de Risco Tecnológico (Erro 04 — obrigatório em subvenção de P&D)
+  if (ehSubvencao) {
+    if (riscosTxt.length < 150) {
+      bloqueadores.push(
+        "[Projeto sem risco tecnológico] O campo de Riscos está vazio ou raso. Em editais de subvenção (Decreto 9.283/2018), ausência de incerteza tecnológica descaracteriza P&D e pode eliminar a proposta."
+      );
+    } else if (!/mitiga|probabilidade|impacto/i.test(riscosTxt)) {
+      riscos.push(
+        "Estruture os riscos no formato codificado (R1, R2...) com Probabilidade, Impacto e 2 a 3 ações concretas de prevenção."
+      );
+    }
+  } else if (riscosTxt.length < 80) {
     riscos.push(
-      "Estruture os riscos no formato codificado (R1, R2...) com Probabilidade, Impacto e 2 a 3 ações concretas de mitigação."
+      "Descreva os principais riscos técnicos, regulatórios ou de mercado e como a equipe pretende contorná-los."
     );
   }
 
@@ -119,11 +151,11 @@ function auditoriaDeterministica(payload) {
     });
   }
   const vedadasSubvencao = ["obras_civis", "veiculos_mobiliario", "overhead", "marketing_geral"];
-  if (agencia !== "bndes_credito") {
+  if (ehSubvencao) {
     orcamento.forEach((it) => {
       if (vedadasSubvencao.includes(it.rubrica) && Number(it.valor || 0) > 0) {
         bloqueadores.push(
-          `[Rubrica vedada em subvenção] Item "${it.descricao || it.rubrica}" utiliza rubrica normalmente vedada em recursos não reembolsáveis.`
+          `[Rubrica proibida em subvenção] Item "${it.descricao || it.rubrica}" utiliza tipo de gasto normalmente proibido em recursos públicos não reembolsáveis.`
         );
       }
     });
@@ -148,7 +180,7 @@ function auditoriaDeterministica(payload) {
     if (agencia === "embrapii" && totalContraFin <= 0) {
       bloqueadores.push("[EMBRAPII] O modelo EMBRAPII exige parcela de contrapartida financeira (dinheiro novo) da empresa.");
     }
-    if (agencia !== "bndes_credito" && pctContra < 5) {
+    if (ehSubvencao && pctContra < 5) {
       riscos.push(
         `Contrapartida total está em ${pctContra.toFixed(1)}%. Em geral, micro e pequenas empresas precisam de 5% a 10% (e médias/grandes até 50%). Confirme o mínimo do edital.`
       );
@@ -262,10 +294,15 @@ function auditoriaDeterministica(payload) {
 }
 
 function montarPromptRevisor(payload, auditBase) {
-  return `Você é um parecerista sênior de agências de fomento no Brasil (FINEP, FAPEMIG, FAPESP, EMBRAPII, BNDES, CPSI) atuando na consultoria "Silvana Fanni | Consultoria em Fomento & Inovação".
-Faça uma REVISÃO DE PARECERISTA rigorosa da proposta abaixo, classificando os achados em 3 níveis:
-1) "bloqueadores": erros formais ou técnicos que podem DESCLASSIFICAR a proposta (ex.: TRL abaixo do gate, projeto sem risco tecnológico, ICT citada no texto mas fora do cronograma/orçamento, rubricas vedadas como bolsas/pró-labore na FINEP ou obras/overhead em subvenção, incoerência de TRL/prazo/valor entre abas).
-2) "riscos": fragilidades que fazem PERDER PONTOS no barema (ex.: afirmações sem dados/fontes, falta de comparação com concorrentes, critérios rasos de externalidades/internacionalização/PI, texto em 1ª pessoa ou com promessas genéricas).
+  const nomeModelo = NOMES_AGENCIA[payload.agencia] || payload.agencia || "Fomento e Inovação";
+  return `Você é um avaliador sênior de editais, programas de fomento, crédito, aceleração, incubação, inovação aberta corporativa (CVC) e govtech no Brasil, atuando na consultoria "Silvana Fanni | Consultoria em Fomento & Inovação".
+O modelo de chamada escolhido pelo proponente é: **${nomeModelo}**.
+Adapte TODO o rigor e os critérios da sua avaliação especificamente às regras desse tipo de chamada (por exemplo: em subvenção pública FINEP/FAPs cobre risco tecnológico, TRL e rubricas permitidas; em Inovação Aberta Corporativa/CVC priorize aderência ao desafio da corporação, tração, proposta de piloto e escala; em Aceleração/Incubação priorize problema, mercado, modelo de negócio e equipe; em Crédito/BNDES priorize viabilidade econômico-financeira; em Govtech/CPSI priorize impacto no serviço público e viabilidade de teste).
+Escreva em português claro e direto (sem jargões desnecessários).
+
+Faça uma REVISÃO rigorosa da proposta abaixo, classificando os achados em 3 níveis:
+1) "bloqueadores": erros graves ou formais que podem ELIMINAR a proposta segundo as regras desse tipo de chamada.
+2) "riscos": fragilidades que fazem PERDER PONTOS na avaliação (ex.: afirmações sem dados/fontes, falta de comparação com concorrentes, promessas genéricas, orçamento desconectado das etapas).
 3) "melhorias": ações concretas para ELEVAR A NOTA acima de 80/100.
 
 Também forneça "reescrita_exemplo": escolha o trecho mais fraco da proposta (preferencialmente o Resumo ou a Descrição da Solução) e reescreva um parágrafo exemplar em 3ª pessoa, tom técnico-persuasivo, sem exclamações, com estrutura lógica e placeholders [X%] caso falte algum dado numérico do cliente.
