@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin de Banners — Radar de Editais</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f7;--card:#fff;--ink:#14232b;--mute:#5b6b74;--line:#d5dee3;--acc:#0b6e8a;--acc-t:#e1f1f6;--warn:#b45309;--warn-t:#fdf0dc;--bad:#a12b2b;--bad-t:#f9e3e3;--ok:#157347;--ok-t:#d1fae5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+main{max-width:920px;margin:0 auto;padding:18px 16px 56px}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;margin-bottom:16px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc)}
+.brand{font-weight:800;color:var(--acc);font-size:.9rem;text-transform:uppercase;letter-spacing:.02em}
+.brand small{display:block;font-weight:400;color:var(--mute);text-transform:none;letter-spacing:0;font-size:.76rem}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h1{font-size:clamp(1.4rem,4vw,1.9rem);margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:1.1rem}
+.login-box{max-width:420px;margin:48px auto;text-align:left}
+.grid-2{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:640px){.grid-2{grid-template-columns:1fr 1fr}}
+.grid-3{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:640px){.grid-3{grid-template-columns:1fr 1fr 1fr}}
+.fld label{display:block;font-size:.8rem;font-weight:700;margin-bottom:4px;color:var(--ink)}
+.fld input,.fld select{font:inherit;font-size:.88rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+.fld small{display:block;font-size:.74rem;color:var(--mute);margin-top:4px}
+.btn{font:inherit;font-size:.84rem;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:.78rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.msg{padding:10px 12px;border-radius:8px;font-size:.84rem;font-weight:600;margin-bottom:12px}
+.msg.bad{background:var(--bad-t);color:var(--bad)}
+.msg.warn{background:var(--warn-t);color:var(--warn)}
+.msg.ok{background:var(--ok-t);color:var(--ok)}
+.msg[hidden]{display:none}
+.spec-box{background:var(--acc-t);border:1px solid #b5dce8;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.84rem}
+.spec-box strong{color:var(--acc)}
+.spec-grid{display:grid;gap:10px;grid-template-columns:1fr;margin-top:8px}
+@media (min-width:640px){.spec-grid{grid-template-columns:1fr 1fr}}
+.spec-item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:12px;background:var(--bg);text-align:center}
+.drop input[type=file]{width:100%;font-size:.8rem}
+.dim-info{font-size:.76rem;color:var(--mute);margin-top:6px;font-weight:600}
+.prev-wrap{display:grid;gap:14px;grid-template-columns:1fr;margin-top:14px;align-items:start}
+@media (min-width:720px){.prev-wrap{grid-template-columns:1.55fr 0.85fr}}
+.prev-frame{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.prev-frame span.lbl{display:block;font-size:.74rem;font-weight:700;color:var(--mute);margin-bottom:6px;text-transform:uppercase}
+.prev-stage{position:relative;width:100%;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#dde6eb}
+.prev-stage.desk{aspect-ratio:728/140}
+.prev-stage.mob{aspect-ratio:3/1;max-width:340px;margin:0 auto}
+.prev-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.prev-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--mute);padding:8px;text-align:center}
+.prev-badge{position:absolute;top:6px;left:8px;background:rgba(15,26,32,.72);color:#fff;font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:99px;letter-spacing:.03em;text-transform:uppercase}
+.b-list{display:flex;flex-direction:column;gap:12px}
+.b-row{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:680px){.b-row{grid-template-columns:240px 1fr}}
+.b-thumb{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#dde6eb;aspect-ratio:728/140}
+.b-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.b-meta h3{margin:0 0 4px;font-size:.98rem}
+.b-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.tag{font-size:.73rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.tag.live{background:var(--ok-t);color:var(--ok);border-color:#6ee7b7}
+.tag.off{background:var(--warn-t);color:var(--warn);border-color:#fcd34d}
+.tag.exp{background:var(--bad-t);color:var(--bad);border-color:#fca5a5}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;cursor:pointer;margin-top:6px}
+.chk input{accent-color:var(--acc)}
+.setup-box{background:var(--warn-t);border:1px solid #f59e0b;border-radius:10px;padding:12px 14px;font-size:.84rem;margin-bottom:14px}
+.setup-box code{background:rgba(255,255,255,.7);padding:1px 5px;border-radius:4px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <div class="brand">
+      Painel Administrativo · Banners do Radar
+      <small>Silvana Fanni | Consultoria em Fomento &amp; Inovação</small>
+    </div>
+    <div class="acts">
+      <a class="btn sm" href="/">← Ver Radar ao vivo</a>
+      <button type="button" class="btn sm bad" id="btn-sair" hidden>Sair</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <section id="sec-login" class="card login-box">
+    <h1>🔐 Acesso Administrativo</h1>
+    <p class="sub">Digite sua senha de administrador para subir, editar ou pausar os banners patrocinados do Radar.</p>
+    <div id="login-msg" class="msg bad" hidden></div>
+    <form id="form-login">
+      <div class="fld" style="margin-bottom:12px">
+        <label for="inp-pass">Senha do Painel</label>
+        <input id="inp-pass" type="password" required placeholder="Digite a ADMIN_PASSWORD configurada na Vercel" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn pri" id="btn-entrar" style="width:100%;justify-content:center">Entrar no Painel</button>
+    </form>
+  </section>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div id="sec-app" hidden>
+    <div id="setup-warn" class="setup-box" hidden></div>
+    <div id="app-msg" class="msg" hidden></div>
+
+    <div class="spec-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <strong>📐 Medidas recomendadas para passar ao anunciante (sem cortar nem distorcer)</strong>
+        <button type="button" class="btn sm pri" id="btn-copiar-spec">📋 Copiar medidas para WhatsApp</button>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <strong>💻 Versão PC (Desktop)</strong><br>
+          Arte em alta definição: <b>1456 × 280 px</b> (proporção 5,2 : 1)<br>
+          <span style="color:var(--mute);font-size:.78rem">Exibido em 728 × 140 px · JPG, PNG ou WebP (ideal &lt; 400 KB)</span>
+        </div>
+        <div class="spec-item">
+          <strong>📱 Versão Smartphone (Mobile)</strong><br>
+          Arte em alta definição: <b>1080 × 360 px</b> (proporção 3 : 1)<br>
+          <span style="color:var(--mute);font-size:.78rem">Exibido em 100% largura (~360 × 120 px) · Evita texto miúdo no celular</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO DE CADASTRO / EDIÇÃO -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <h2 id="form-titulo" style="margin:0">➕ Novo Banner Patrocinado</h2>
+        <button type="button" class="btn sm" id="btn-cancel-edit" hidden>Cancelar edição</button>
+      </div>
+
+      <form id="form-banner">
+        <input type="hidden" id="b-id">
+        <div class="grid-2" style="margin-bottom:12px">
+          <div class="fld">
+            <label for="b-titulo">Nome / Anunciante do Banner *</label>
+            <input id="b-titulo" type="text" required placeholder="Ex.: Prêmio Startups 2026 — Inscrições Abertas">
+          </div>
+          <div class="fld">
+            <label for="b-link">Link de destino ao clicar *</label>
+            <input id="b-link" type="url" required placeholder="https://premiostartups.com.br/inscricao">
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px">
+          <div class="fld">
+            <label for="b-selo">Etiqueta no canto</label>
+            <select id="b-selo">
+              <option value="Patrocinado">Patrocinado</option>
+              <option value="Prêmio">Prêmio</option>
+              <option value="Destaque">Destaque</option>
+              <option value="Parceiro">Parceiro</option>
+              <option value="Evento">Evento</option>
+              <option value="">Sem etiqueta</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="b-inicio">Começa a exibir em (opcional)</label>
+            <input id="b-inicio" type="date">
+          </div>
+          <div class="fld">
+            <label for="b-fim">Encerra automaticamente em (opcional)</label>
+            <input id="b-fim" type="date">
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px">
+          <div class="drop">
+            <label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:6px">💻 Arte Desktop (1456 × 280 px) *</label>
+            <input id="f-desktop" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <div class="dim-info" id="info-desktop">Nenhuma nova imagem selecionada</div>
+          </div>
+          <div class="drop">
+            <label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:6px">📱 Arte Smartphone (1080 × 360 px) — recomendado</label>
+            <input id="f-mobile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <div class="dim-info" id="info-mobile">Opcional (se vazio, usa a arte Desktop)</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px">
+          <label class="chk"><input type="checkbox" id="b-ativo" checked> Banner ativo (exibir no site)</label>
+          <label class="chk"><input type="checkbox" id="b-utm" checked> Adicionar UTM automático (<code>utm_source=radar_editais</code>)</label>
+        </div>
+
+        <!-- PRÉ-VISUALIZAÇÃO AO VIVO -->
+        <div class="prev-wrap">
+          <div class="prev-frame">
+            <span class="lbl">Prévia no PC (728 × 140 px)</span>
+            <div class="prev-stage desk">
+              <img id="prev-desk-img" alt="Prévia Desktop" hidden>
+              <div id="prev-desk-empty" class="prev-empty">Escolha uma imagem Desktop para ver como ficará no PC</div>
+              <span id="prev-desk-badge" class="prev-badge">Patrocinado</span>
+            </div>
+          </div>
+          <div class="prev-frame">
+            <span class="lbl">Prévia no Celular (3 : 1)</span>
+            <div class="prev-stage mob">
+              <img id="prev-mob-img" alt="Prévia Mobile" hidden>
+              <div id="prev-mob-empty" class="prev-empty">Prévia mobile</div>
+              <span id="prev-mob-badge" class="prev-badge">Patrocinado</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px">
+          <button type="submit" class="btn ok" id="btn-salvar">🚀 Publicar Banner</button>
+          <span id="save-hint" style="font-size:.78rem;color:var(--mute)">Ao publicar, o banner entra no ar automaticamente no Radar.</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- CONFIGURAÇÃO DO CARROSSEL -->
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <strong style="font-size:.94rem">⏱️ Velocidade do carrossel</strong>
+        <div style="font-size:.8rem;color:var(--mute)">Tempo em segundos que cada banner fica na tela antes de passar para o próximo.</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="inp-intervalo" type="number" min="3" max="20" value="5" style="width:74px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);font:inherit">
+        <span style="font-size:.84rem;color:var(--mute)">seg</span>
+        <button type="button" class="btn sm pri" id="btn-salvar-tempo">Salvar tempo</button>
+      </div>
+    </section>
+
+    <!-- LISTA DE BANNERS -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <h2 style="margin:0">🖼️ Banners cadastrados (<span id="b-count">0</span>)</h2>
+        <button type="button" class="btn sm" id="btn-recarregar">↻ Atualizar lista</button>
+      </div>
+      <div id="b-list" class="b-list"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var PASS_KEY="radar-admin-pass-session";
+var state={pass:"",banners:[],intervalo_segundos:5,desktopDataUrl:"",mobileDataUrl:"",editing:null};
+
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+function showMsg(txt,cls){
+  var el=$("app-msg");
+  if(!txt){el.hidden=true;return}
+  el.textContent=txt;
+  el.className="msg "+(cls||"ok");
+  el.hidden=false;
+  el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function imgUrl(rel){
+  if(!rel)return "";
+  if(/^data:|^https?:\/\//i.test(rel))return rel;
+  return "/api/banners?img="+encodeURIComponent(rel);
+}
+
+function apiPost(payload){
+  return fetch("/api/banners",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","x-admin-password":state.pass},
+    body:JSON.stringify(payload)
+  }).then(function(r){
+    return r.json().then(function(j){
+      if(!r.ok)throw new Error(j.error||"Erro HTTP "+r.status);
+      return j;
+    });
+  });
+}
+
+function lerEOtimizarImagem(file,maxW,maxH){
+  return new Promise(function(resolve,reject){
+    var rd=new FileReader();
+    rd.onerror=function(){reject(new Error("Não foi possível ler o arquivo."))};
+    rd.onload=function(){
+      var dataUrl=rd.result;
+      var im=new Image();
+      im.onerror=function(){reject(new Error("Arquivo não é uma imagem válida."))};
+      im.onload=function(){
+        var w=im.naturalWidth,h=im.naturalHeight;
+        // Se for GIF animado ou imagem pequena (< 450 KB), preserva original
+        if(file.type==="image/gif"||file.size<=450*1024){
+          return resolve({dataUrl:dataUrl,w:w,h:h,kb:Math.round(file.size/1024)});
+        }
+        // Caso seja pesada, otimiza mantendo nitidez (até maxW x maxH)
+        var scale=Math.min(1,maxW/w,maxH/h);
+        var cw=Math.round(w*scale),ch=Math.round(h*scale);
+        var cv=document.createElement("canvas");
+        cv.width=cw;cv.height=ch;
+        var ctx=cv.getContext("2d");
+        ctx.drawImage(im,0,0,cw,ch);
+        var out=cv.toDataURL("image/webp",0.86);
+        if(!/^data:image\/webp/.test(out))out=cv.toDataURL("image/jpeg",0.86);
+        resolve({dataUrl:out,w:cw,h:ch,kb:Math.round((out.length*3/4)/1024)});
+      };
+      im.src=dataUrl;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+function atualizarPrevia(){
+  var selo=$("b-selo").value;
+  var dSrc=state.desktopDataUrl||(state.editing&&state.editing.img_desktop?imgUrl(state.editing.img_desktop):"");
+  var mSrc=state.mobileDataUrl||(state.editing&&state.editing.img_mobile?imgUrl(state.editing.img_mobile):"")||dSrc;
+
+  var pd=$("prev-desk-img"),pde=$("prev-desk-empty"),pdb=$("prev-desk-badge");
+  if(dSrc){pd.src=dSrc;pd.hidden=false;pde.hidden=true}else{pd.hidden=true;pde.hidden=false}
+  pdb.textContent=selo;pdb.hidden=!selo;
+
+  var pm=$("prev-mob-img"),pme=$("prev-mob-empty"),pmb=$("prev-mob-badge");
+  if(mSrc){pm.src=mSrc;pm.hidden=false;pme.hidden=true}else{pm.hidden=true;pme.hidden=false}
+  pmb.textContent=selo;pmb.hidden=!selo;
+}
+
+function statusBanner(b){
+  var hoje=new Date().toISOString().slice(0,10);
+  if(!b.ativo)return {cls:"off",txt:"⏸️ Pausado"};
+  if(b.inicio&&hoje<b.inicio)return {cls:"off",txt:"📅 Agendado ("+b.inicio+")"};
+  if(b.fim&&hoje>b.fim)return {cls:"exp",txt:"⌛ Encerrado ("+b.fim+")"};
+  return {cls:"live",txt:"🟢 No ar"};
+}
+
+function renderLista(){
+  $("b-count").textContent=state.banners.length;
+  $("inp-intervalo").value=state.intervalo_segundos||5;
+  var box=$("b-list");
+  if(!state.banners.length){
+    box.innerHTML='<p class="sub" style="margin:0;text-align:center;padding:18px">Nenhum banner cadastrado ainda. Suba o primeiro banner no formulário acima!</p>';
+    return;
+  }
+  box.innerHTML=state.banners.map(function(b,idx){
+    var st=statusBanner(b);
+    var periodo=(b.inicio||b.fim)?((b.inicio||"agora")+" até "+(b.fim||"sem prazo")):"Sem prazo de encerramento";
+    return '<div class="b-row">'+
+      '<div>'+
+        '<div class="b-thumb"><img src="'+esc(imgUrl(b.img_desktop))+'" alt="'+esc(b.titulo)+'" loading="lazy"></div>'+
+        '<div style="font-size:.72rem;color:var(--mute);margin-top:4px">'+(b.img_mobile?"✅ Arte Mobile dedicada":"ℹ️ Mobile usa arte Desktop")+'</div>'+
+      '</div>'+
+      '<div class="b-meta">'+
+        '<h3>'+esc(b.titulo)+'</h3>'+
+        '<div style="font-size:.8rem;color:var(--acc);word-break:break-all"><a href="'+esc(b.link)+'" target="_blank" rel="noopener noreferrer" style="color:inherit">'+esc(b.link)+'</a></div>'+
+        '<div class="b-tags">'+
+          '<span class="tag '+st.cls+'">'+st.txt+'</span>'+
+          (b.selo?'<span class="tag">'+esc(b.selo)+'</span>':'')+
+          '<span class="tag">🗓️ '+esc(periodo)+'</span>'+
+        '</div>'+
+        '<div class="acts">'+
+          '<button type="button" class="btn sm" data-act="up" data-id="'+esc(b.id)+'"'+(idx===0?' disabled':'')+'>↑ Subir</button>'+
+          '<button type="button" class="btn sm" data-act="down" data-id="'+esc(b.id)+'"'+(idx===state.banners.length-1?' disabled':'')+'>↓ Descer</button>'+
+          '<button type="button" class="btn sm pri" data-act="edit" data-id="'+esc(b.id)+'">✏️ Editar</button>'+
+          '<button type="button" class="btn sm" data-act="toggle" data-id="'+esc(b.id)+'">'+(b.ativo?'⏸️ Pausar':'▶️ Ativar')+'</button>'+
+          '<button type="button" class="btn sm bad" data-act="del" data-id="'+esc(b.id)+'">🗑️ Excluir</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join("");
+
+  box.querySelectorAll("button[data-act]").forEach(function(btn){
+    btn.onclick=function(){
+      var act=btn.getAttribute("data-act"),id=btn.getAttribute("data-id");
+      var b=state.banners.find(function(x){return x.id===id});
+      if(!b)return;
+      if(act==="edit"){
+        state.editing=b;state.desktopDataUrl="";state.mobileDataUrl="";
+        $("b-id").value=b.id;
+        $("b-titulo").value=b.titulo||"";
+        $("b-link").value=b.link||"";
+        $("b-selo").value=b.selo||"";
+        $("b-inicio").value=b.inicio||"";
+        $("b-fim").value=b.fim||"";
+        $("b-ativo").checked=b.ativo!==false;
+        $("b-utm").checked=b.utm_auto!==false;
+        $("f-desktop").value="";$("f-mobile").value="";
+        $("info-desktop").textContent="Mantendo arte atual (selecione outra só se quiser trocar)";
+        $("info-mobile").textContent=b.img_mobile?"Mantendo arte mobile atual (selecione outra se quiser trocar)":"Sem arte mobile dedicada";
+        $("form-titulo").textContent="✏️ Editando: "+b.titulo;
+        $("btn-salvar").textContent="💾 Salvar alterações";
+        $("btn-cancel-edit").hidden=false;
+        atualizarPrevia();
+        window.scrollTo({top:0,behavior:"smooth"});
+        return;
+      }
+      if(act==="del"&&!confirm('Excluir o banner "'+b.titulo+'"?'))return;
+      btn.disabled=true;
+      showMsg("Salvando alteração no GitHub…","warn");
+      var req=act==="toggle"?{action:"toggle",id:id}:act==="del"?{action:"delete",id:id}:{action:"reorder",id:id,direction:act};
+      apiPost(req).then(function(res){
+        state.banners=res.banners||[];
+        state.intervalo_segundos=res.intervalo_segundos||5;
+        renderLista();
+        showMsg("✅ Alteração salva! O carrossel do Radar já foi atualizado.","ok");
+      }).catch(function(e){
+        btn.disabled=false;
+        showMsg("❌ "+e.message,"bad");
+      });
+    };
+  });
+}
+
+function limparForm(){
+  state.editing=null;state.desktopDataUrl="";state.mobileDataUrl="";
+  $("form-banner").reset();
+  $("b-id").value="";
+  $("b-ativo").checked=true;
+  $("b-utm").checked=true;
+  $("info-desktop").textContent="Nenhuma nova imagem selecionada";
+  $("info-mobile").textContent="Opcional (se vazio, usa a arte Desktop)";
+  $("form-titulo").textContent="➕ Novo Banner Patrocinado";
+  $("btn-salvar").textContent="🚀 Publicar Banner";
+  $("btn-cancel-edit").hidden=true;
+  atualizarPrevia();
+}
+
+function entrarComSenha(pass,silencioso){
+  state.pass=pass;
+  $("btn-entrar").disabled=true;
+  $("login-msg").hidden=true;
+  apiPost({action:"verify"}).then(function(res){
+    sessionStorage.setItem(PASS_KEY,pass);
+    state.banners=res.banners||[];
+    state.intervalo_segundos=res.intervalo_segundos||5;
+    $("sec-login").hidden=true;
+    $("sec-app").hidden=false;
+    $("btn-sair").hidden=false;
+    if(!res.github_configured){
+      var sw=$("setup-warn");
+      sw.innerHTML='⚠️ <strong>Falta apenas 1 passo na Vercel:</strong> adicione a variável <code>GITHUB_TOKEN</code> nas Environment Variables do projeto na Vercel (token Fine-grained do GitHub com permissão <em>Contents: Read and write</em> neste repositório) e clique em <strong>Redeploy</strong> para liberar o upload de imagens.';
+      sw.hidden=false;
+    }else{
+      $("setup-warn").hidden=true;
+    }
+    renderLista();
+    atualizarPrevia();
+  }).catch(function(e){
+    $("btn-entrar").disabled=false;
+    sessionStorage.removeItem(PASS_KEY);
+    if(!silencioso){
+      $("login-msg").textContent=e.message;
+      $("login-msg").hidden=false;
+    }
+  });
+}
+
+$("form-login").onsubmit=function(ev){
+  ev.preventDefault();
+  entrarComSenha($("inp-pass").value.trim(),false);
+};
+
+$("btn-sair").onclick=function(){
+  sessionStorage.removeItem(PASS_KEY);
+  state.pass="";
+  $("sec-app").hidden=true;
+  $("btn-sair").hidden=true;
+  $("sec-login").hidden=false;
+  $("inp-pass").value="";
+  $("btn-entrar").disabled=false;
+};
+
+$("btn-cancel-edit").onclick=limparForm;
+$("b-selo").onchange=atualizarPrevia;
+
+$("f-desktop").onchange=function(ev){
+  var f=ev.target.files&&ev.target.files[0];
+  if(!f){state.desktopDataUrl="";atualizarPrevia();return}
+  $("info-desktop").textContent="Processando imagem…";
+  lerEOtimizarImagem(f,1600,600).then(function(r){
+    state.desktopDataUrl=r.dataUrl;
+    var ratio=(r.w/r.h).toFixed(1);
+    var aviso=(r.w/r.h<3.5||r.w/r.h>7)?" · ⚠️ Proporção ideal ~5,2:1 (1456×280)":" · ✅ Boa proporção";
+    $("info-desktop").textContent=r.w+"×"+r.h+" px ("+r.kb+" KB, prop. "+ratio+":1)"+aviso;
+    atualizarPrevia();
+  }).catch(function(e){
+    state.desktopDataUrl="";
+    $("info-desktop").textContent="❌ "+e.message;
+  });
+};
+
+$("f-mobile").onchange=function(ev){
+  var f=ev.target.files&&ev.target.files[0];
+  if(!f){state.mobileDataUrl="";atualizarPrevia();return}
+  $("info-mobile").textContent="Processando imagem…";
+  lerEOtimizarImagem(f,1200,600).then(function(r){
+    state.mobileDataUrl=r.dataUrl;
+    var ratio=(r.w/r.h).toFixed(1);
+    var aviso=(r.w/r.h<2||r.w/r.h>4.2)?" · ⚠️ Proporção ideal ~3:1 (1080×360)":" · ✅ Boa proporção";
+    $("info-mobile").textContent=r.w+"×"+r.h+" px ("+r.kb+" KB, prop. "+ratio+":1)"+aviso;
+    atualizarPrevia();
+  }).catch(function(e){
+    state.mobileDataUrl="";
+    $("info-mobile").textContent="❌ "+e.message;
+  });
+};
+
+$("form-banner").onsubmit=function(ev){
+  ev.preventDefault();
+  var btn=$("btn-salvar");
+  btn.disabled=true;
+  showMsg("Enviando arte e publicando banner…","warn");
+  apiPost({
+    action:"save",
+    id:$("b-id").value||undefined,
+    titulo:$("b-titulo").value.trim(),
+    link:$("b-link").value.trim(),
+    selo:$("b-selo").value,
+    inicio:$("b-inicio").value,
+    fim:$("b-fim").value,
+    ativo:$("b-ativo").checked,
+    utm_auto:$("b-utm").checked,
+    desktop_data_url:state.desktopDataUrl||undefined,
+    mobile_data_url:state.mobileDataUrl||undefined
+  }).then(function(res){
+    state.banners=res.banners||[];
+    state.intervalo_segundos=res.intervalo_segundos||5;
+    limparForm();
+    renderLista();
+    showMsg("✅ Banner publicado com sucesso! Ele já aparece no Radar (em até ~30s também servido via CDN).","ok");
+  }).catch(function(e){
+    showMsg("❌ "+e.message,"bad");
+  }).finally(function(){
+    btn.disabled=false;
+  });
+};
+
+$("btn-salvar-tempo").onclick=function(){
+  var btn=$("btn-salvar-tempo");
+  btn.disabled=true;
+  apiPost({action:"update_settings",intervalo_segundos:+$("inp-intervalo").value||5}).then(function(res){
+    state.intervalo_segundos=res.intervalo_segundos||5;
+    showMsg("✅ Tempo do carrossel atualizado para "+state.intervalo_segundos+" segundos.","ok");
+  }).catch(function(e){
+    showMsg("❌ "+e.message,"bad");
+  }).finally(function(){btn.disabled=false});
+};
+
+$("btn-recarregar").onclick=function(){entrarComSenha(state.pass,false)};
+
+$("btn-copiar-spec").onclick=function(){
+  var txt="Especificações do Banner — Radar de Editais:\n\n"+
+    "• Versão PC (Desktop): 1456 x 280 px (proporção 5,2:1)\n"+
+    "• Versão Celular (Mobile): 1080 x 360 px (proporção 3:1)\n"+
+    "• Formato: PNG, JPG ou WebP (até 400 KB cada)\n"+
+    "• Margem de segurança: deixar ~24 px livres nas bordas sem texto\n"+
+    "• Enviar junto: link de destino (URL) e datas de início/fim da campanha.";
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(function(){
+      showMsg("📋 Especificações copiadas! Basta colar no WhatsApp para o anunciante.","ok");
+    });
+  }else{
+    prompt("Copie as especificações:",txt);
+  }
+};
+
+var savedPass=sessionStorage.getItem(PASS_KEY);
+if(savedPass){entrarComSenha(savedPass,true)}
+</script>
+</body>
+</html>

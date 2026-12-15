@@ -188,6 +188,22 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
   .rep-kpis{grid-template-columns:repeat(3,1fr) !important}
   .rep-btn-alt-diag{display:none !important}
 }
+.banner-wrap{position:relative;margin:0 0 14px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px rgba(15,26,32,.06)}
+.banner-wrap[hidden]{display:none}
+.banner-track{display:flex;transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.banner-slide{flex:0 0 100%;min-width:100%;position:relative;display:block;text-decoration:none;aspect-ratio:728/140;background:var(--bg)}
+.banner-slide picture,.banner-slide img{width:100%;height:100%;display:block;object-fit:cover}
+.banner-badge{position:absolute;top:8px;left:10px;background:rgba(15,26,32,.72);color:#fff;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.03em;text-transform:uppercase;backdrop-filter:blur(4px);pointer-events:none}
+.banner-nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:99px;border:none;background:rgba(15,26,32,.55);color:#fff;font-size:1.1rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2;transition:background .2s}
+.banner-nav:hover{background:rgba(15,26,32,.82)}
+.banner-nav.prev{left:8px}.banner-nav.next{right:8px}
+.banner-dots{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);display:flex;gap:6px;padding:3px 8px;border-radius:99px;background:rgba(15,26,32,.42);z-index:2}
+.banner-dot{width:7px;height:7px;border-radius:99px;border:none;padding:0;background:rgba(255,255,255,.55);cursor:pointer;transition:width .2s,background .2s}
+.banner-dot.active{width:18px;background:#fff}
+@media (max-width:600px){
+  .banner-slide{aspect-ratio:3/1}
+  .banner-nav{display:none}
+}
 .credit-footer{text-align:center;padding:1rem 1rem .8rem;margin-top:1.5rem;color:var(--mute);font-size:.75rem;border-top:1px solid var(--line)}
 .credit-footer strong{color:var(--ink);font-weight:600}
 .credit-footer .sub{font-size:.65rem;margin:0.2rem auto 0;opacity:.75}
@@ -413,6 +429,7 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
   </div>
   <h1>Radar de editais para startups</h1>
   <p class="sub">Fomento, subvenção, crédito, inovação aberta e diagnóstico técnico de aderência num só lugar.</p>
+  <section id="banner-carousel" class="banner-wrap" hidden aria-label="Destaques e parceiros"></section>
   <div class="bar" hidden><button id="busca-toggle" type="button" aria-expanded="false" aria-controls="busca-panel" hidden>Acompanhar descobertas</button></div>
   <section id="busca-panel" class="busca-panel" hidden aria-label="Acompanhamento das descobertas">
     <h2>O que o Radar está encontrando</h2>
@@ -1281,6 +1298,104 @@ setInterval(function(){
   }).then(function(a){if(Array.isArray(a)){setData(a,"Editais atualizados automaticamente.",false);try{localStorage.setItem("radar-dados",JSON.stringify({nome:"editais.json",dados:a}))}catch(e){}}}).catch(function(){});
 },60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)render()});
+
+// Carrossel responsivo de banners patrocinados (gerenciado em /admin)
+(function(){
+  var wrap=$("banner-carousel");
+  if(!wrap)return;
+  var timer=null,idx=0,slides=[];
+  function urlComUtm(b){
+    var raw=b.link||"#";
+    if(b.utm_auto===false)return raw;
+    try{
+      var u=new URL(raw);
+      if(!u.searchParams.has("utm_source")){
+        u.searchParams.set("utm_source","radar_editais");
+        u.searchParams.set("utm_medium","banner");
+        u.searchParams.set("utm_campaign",b.id||"destaque");
+      }
+      return u.toString();
+    }catch(e){return raw}
+  }
+  function montarCarrossel(cfg){
+    var hoje=new Date().toISOString().slice(0,10);
+    var lista=(cfg&&Array.isArray(cfg.banners)?cfg.banners:[]).filter(function(b){
+      if(!b||b.ativo===false||!b.img_desktop)return false;
+      if(b.inicio&&hoje<b.inicio)return false;
+      if(b.fim&&hoje>b.fim)return false;
+      return true;
+    });
+    if(!lista.length){wrap.hidden=true;wrap.innerHTML="";return}
+    slides=lista;idx=0;
+    var seg=Math.max(3,Math.min(20,Number(cfg.intervalo_segundos)||5));
+    var html='<div class="banner-track" id="banner-track">'+lista.map(function(b){
+      var href=urlComUtm(b);
+      var dUrl=b.img_desktop;
+      var mUrl=b.img_mobile||"";
+      var dFb="/api/banners?img="+encodeURIComponent(dUrl);
+      var mFb=mUrl?"/api/banners?img="+encodeURIComponent(mUrl):dFb;
+      var badge=b.selo?'<span class="banner-badge">'+esc(b.selo)+'</span>':"";
+      var pic=mUrl
+        ?'<picture><source media="(max-width:600px)" srcset="'+esc(mUrl)+'"><img src="'+esc(dUrl)+'" alt="'+esc(b.titulo||"Banner")+'" loading="eager" data-fb-d="'+esc(dFb)+'" data-fb-m="'+esc(mFb)+'"></picture>'
+        :'<img src="'+esc(dUrl)+'" alt="'+esc(b.titulo||"Banner")+'" loading="eager" data-fb-d="'+esc(dFb)+'">';
+      return '<a class="banner-slide" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer sponsored" aria-label="'+esc(b.titulo||"Abrir destaque")+'">'+pic+badge+'</a>';
+    }).join("")+'</div>';
+    if(lista.length>1){
+      html+='<button type="button" class="banner-nav prev" id="b-prev" aria-label="Banner anterior">‹</button>'+
+            '<button type="button" class="banner-nav next" id="b-next" aria-label="Próximo banner">›</button>'+
+            '<div class="banner-dots" id="b-dots">'+lista.map(function(_,i){
+              return '<button type="button" class="banner-dot'+(i===0?' active':'')+'" data-bi="'+i+'" aria-label="Ir para banner '+(i+1)+'"></button>';
+            }).join("")+'</div>';
+    }
+    wrap.innerHTML=html;
+    wrap.hidden=false;
+
+    // Fallback instantâneo para /api/banners?img=... caso a arte tenha acabado de ser enviada no /admin
+    wrap.querySelectorAll("img[data-fb-d]").forEach(function(im){
+      im.addEventListener("error",function(){
+        if(im.getAttribute("data-fb-tried"))return;
+        im.setAttribute("data-fb-tried","1");
+        var isMob=window.matchMedia&&window.matchMedia("(max-width:600px)").matches;
+        var srcNode=im.parentElement&&im.parentElement.querySelector("source");
+        if(srcNode&&im.getAttribute("data-fb-m"))srcNode.setAttribute("srcset",im.getAttribute("data-fb-m"));
+        im.src=(isMob&&im.getAttribute("data-fb-m"))?im.getAttribute("data-fb-m"):im.getAttribute("data-fb-d");
+      });
+    });
+
+    if(lista.length<=1)return;
+    var track=$("banner-track");
+    var dots=wrap.querySelectorAll(".banner-dot");
+    function ir(n){
+      idx=(n+slides.length)%slides.length;
+      track.style.transform="translateX(-"+(idx*100)+"%)";
+      dots.forEach(function(d,i){d.classList.toggle("active",i===idx)});
+    }
+    function iniciar(){parar();timer=setInterval(function(){ir(idx+1)},seg*1000)}
+    function parar(){if(timer){clearInterval(timer);timer=null}}
+    $("b-prev").onclick=function(e){e.preventDefault();ir(idx-1);iniciar()};
+    $("b-next").onclick=function(e){e.preventDefault();ir(idx+1);iniciar()};
+    dots.forEach(function(d){d.onclick=function(e){e.preventDefault();ir(+d.getAttribute("data-bi"));iniciar()}});
+    wrap.addEventListener("mouseenter",parar);
+    wrap.addEventListener("mouseleave",iniciar);
+
+    // Suporte a swipe com o dedo no smartphone
+    var tx0=null;
+    wrap.addEventListener("touchstart",function(e){tx0=e.touches&&e.touches[0]?e.touches[0].clientX:null;parar()},{passive:true});
+    wrap.addEventListener("touchend",function(e){
+      if(tx0===null)return;
+      var tx1=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientX:tx0;
+      var diff=tx1-tx0;tx0=null;
+      if(Math.abs(diff)>40){ir(diff<0?idx+1:idx-1)}
+      iniciar();
+    },{passive:true});
+    iniciar();
+  }
+  fetch("/api/banners",{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .catch(function(){return fetch("banners.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null})})
+    .then(function(cfg){if(cfg)montarCarrossel(cfg)})
+    .catch(function(){});
+})();
 </script>
 <script src="acompanhamento.js"></script>
 <footer class="credit-footer" id="credit-footer">

@@ -1,4 +1,4 @@
-const CACHE = "radar-acompanhamento-v32";
+const CACHE = "radar-acompanhamento-v33";
 const SHELL = ["./", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", event => {
@@ -20,7 +20,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const req = event.request;
   const reqUrl = new URL(req.url);
-  if (req.method !== "GET" || reqUrl.origin !== self.location.origin || reqUrl.pathname.startsWith("/api/")) return;
+  if (req.method !== "GET" || reqUrl.origin !== self.location.origin || reqUrl.pathname.startsWith("/api/") || reqUrl.pathname === "/admin" || reqUrl.pathname.startsWith("/admin/")) return;
 
   // Para navegações entre páginas (/ e /consultoria), segue redirects do Vercel (cleanUrls) sem falsos erros de "Sem conexão"
   if (req.mode === "navigate") {
