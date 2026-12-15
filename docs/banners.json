@@ -1,7 +1,21 @@
 {
   "intervalo_segundos": 5,
-  "atualizado_em": "2026-12-15T23:18:58.535Z",
+  "atualizado_em": "2026-12-15T23:50:58.257Z",
   "banners": [
+    {
+      "id": "viroutroca-5c21",
+      "titulo": "VirouTroca",
+      "selo": "Patrocinado",
+      "link": "https://viroutroca.com.br/",
+      "img_desktop": "banners/viroutroca-5c21-desktop-mxpcuepy.jpg",
+      "img_mobile": "banners/viroutroca-5c21-mobile-mxpcufp4.jpg",
+      "ativo": true,
+      "inicio": "",
+      "fim": "2027-12-31",
+      "utm_auto": true,
+      "criado_em": "2026-12-15T23:50:58.257Z",
+      "atualizado_em": "2026-12-15T23:50:58.257Z"
+    },
     {
       "id": "taxi-br-ed85",
       "titulo": "Táxi BR",
