@@ -1,5 +1,20 @@
 {
   "intervalo_segundos": 5,
-  "atualizado_em": null,
-  "banners": []
+  "atualizado_em": "2026-12-15T23:18:58.535Z",
+  "banners": [
+    {
+      "id": "taxi-br-ed85",
+      "titulo": "Táxi BR",
+      "selo": "Patrocinado",
+      "link": "http://taxibr.silvanafanni.com.br/",
+      "img_desktop": "banners/taxi-br-ed85-desktop-mxpbp9mb.png",
+      "img_mobile": "banners/taxi-br-ed85-mobile-mxpbpald.png",
+      "ativo": true,
+      "inicio": "",
+      "fim": "2027-12-31",
+      "utm_auto": true,
+      "criado_em": "2026-12-15T23:18:58.535Z",
+      "atualizado_em": "2026-12-15T23:18:58.535Z"
+    }
+  ]
 }
