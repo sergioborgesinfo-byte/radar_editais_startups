@@ -24,26 +24,31 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:clip}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;overflow-x:clip;max-width:100%}
-main{max-width:760px;width:100%;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:clamp(1.55rem,5.4vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;line-height:1.1}
-.sub{color:var(--mute);margin:0 0 18px;max-width:52ch}
-.app-hero{display:flex;align-items:center;gap:16px;margin:4px 0 18px}
-.app-logo-wrap{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;box-shadow:0 2px 10px rgba(15,26,32,.06);display:flex;align-items:center;justify-content:center}
-.app-logo{display:block;width:88px;height:auto}
-.app-hero-text{min-width:0;flex:1 1 auto}
-.app-hero-text h1{margin:0 0 6px}
-.app-hero-text .sub{margin:0}
+main{max-width:760px;width:100%;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:clamp(1.35rem,4.5vw,1.82rem);font-weight:800;letter-spacing:-.02em;margin:0 0 3px;line-height:1.12}
+.sub{color:var(--mute);margin:0;font-size:.88rem;max-width:56ch}
+.top-header{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(15,26,32,.05)}
+.top-header-row{display:flex;align-items:center;gap:14px}
+.app-logo-wrap{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:center}
+.app-logo{display:block;width:72px;height:auto}
+.top-header-main{min-width:0;flex:1 1 auto}
+.top-meta-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.brand-credit{font-size:.78rem;color:var(--mute);line-height:1.3}
+.brand-credit strong{color:var(--acc);font-weight:800;letter-spacing:.01em}
+.top-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media (max-width:480px){
-  .app-hero{gap:12px;margin:4px 0 16px}
-  .app-logo-wrap{padding:8px 10px;border-radius:12px}
-  .app-logo{width:70px}
+  .top-header{padding:12px}
+  .top-header-row{gap:11px}
+  .app-logo-wrap{padding:6px 8px;border-radius:10px}
+  .app-logo{width:58px}
 }
-.demo{background:var(--warn-t);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:.85rem;margin-bottom:16px}
-.tools{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:8px;min-width:0}
-.tools input,.tools select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0;width:100%;max-width:100%}
-.tools input{grid-column:1/-1}
+.demo{background:var(--warn-t);color:var(--warn);border-radius:8px;padding:7px 12px;font-size:.83rem;margin-bottom:10px}
+.tools{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:6px;min-width:0}
+.tools input,.tools select{font:inherit;font-size:.88rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0;width:100%;max-width:100%}
+.tools input{grid-column:1/-1;font-size:.92rem;padding:10px 12px}
 .tools :focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.85rem;margin:14px 2px 10px}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:.84rem;margin:10px 2px 8px}
+.meta strong{color:var(--ink)}
 .list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .item{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:14px;min-width:0;max-width:100%;overflow:hidden}
 .item.urg{border-left-color:var(--warn)}.item.enc{border-left-color:var(--off);opacity:.75}
@@ -70,7 +75,7 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
   .days b{font-size:1.15rem !important}
   .tools{grid-template-columns:1fr}
 }
-@media (min-width:600px){.tools{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.tools input{grid-column:1/-1}}
+@media (min-width:600px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.tools.has-match{grid-template-columns:repeat(3,minmax(0,1fr))}.tools input{grid-column:1/-1}}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .real{background:var(--acc-t);color:var(--acc);border-radius:8px;padding:8px 12px;font-size:.85rem;margin-bottom:12px}
 .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -82,10 +87,11 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
 .busca-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
 .busca-stat{padding:12px;border-radius:8px;background:var(--acc-t)}.busca-stat strong{display:block;font-size:1.6rem}.busca-stat span{font-size:.8rem}
 .busca-panel .item{margin-top:10px}.busca-panel .tags{margin-top:10px}.busca-panel button{min-height:44px}
-.match-cta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px;border-radius:10px;background:var(--acc-t);border:1px solid var(--acc)}
-.match-cta-info strong{display:block;color:var(--acc);font-size:.98rem}
-.match-cta-info span{font-size:.82rem;color:var(--mute)}
-.btn-primary{background:var(--acc);color:var(--card);border:1px solid var(--acc);font-weight:600;padding:8px 14px;border-radius:8px}
+.match-cta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px;margin-bottom:12px;border-radius:10px;background:var(--acc-t);border:1px solid var(--acc)}
+.match-cta-info{min-width:0;flex:1 1 300px}
+.match-cta-info strong{display:block;color:var(--acc);font-size:.94rem;line-height:1.25}
+.match-cta-info span{display:block;font-size:.81rem;color:var(--mute);margin-top:2px;line-height:1.35}
+.btn-primary{background:var(--acc);color:var(--card);border:1px solid var(--acc);font-weight:700;padding:8px 14px;border-radius:8px;white-space:nowrap}
 .match-panel{margin:0 0 18px;padding:16px;border:2px solid var(--acc);border-radius:12px;background:var(--card)}
 .match-panel[hidden]{display:none}
 .match-panel h2{margin:0 0 4px;font-size:1.2rem}
@@ -202,7 +208,7 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
   .rep-kpis{grid-template-columns:repeat(3,1fr) !important}
   .rep-btn-alt-diag{display:none !important}
 }
-.banner-wrap{position:relative;margin:0 0 14px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px rgba(15,26,32,.06)}
+.banner-wrap{position:relative;margin:0 0 12px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px rgba(15,26,32,.06)}
 .banner-wrap[hidden]{display:none}
 .banner-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;background:var(--card);border-bottom:1px solid var(--line);min-height:28px}
 .banner-bar[hidden]{display:none}
@@ -434,26 +440,38 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
 </div>
 
 <main>
-  <div class="brand-bar">
-    <div>
-      <span class="brand-name">Silvana Fanni | Consultoria em Fomento &amp; Inovação</span>
-      <span class="brand-sub">Radar de Editais, Diagnóstico de Aderência e Estruturação de Propostas</span>
+  <header class="top-header">
+    <div class="top-header-row">
+      <div class="app-logo-wrap">
+        <img class="app-logo" src="icons/logo-radar-editais.png" alt="Radar Editais — Oportunidades para Startups" width="72" height="102" decoding="async">
+      </div>
+      <div class="top-header-main">
+        <h1>Radar de editais para startups</h1>
+        <p class="sub">Fomento, subvenção, crédito, inovação aberta e diagnóstico técnico num só lugar.</p>
+      </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <a class="lnk" href="/consultoria" style="border-color:var(--acc);font-weight:700;border-radius:99px;padding:5px 12px">✍️ Estruturar Proposta</a>
-      <a class="brand-wa" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20vim%20pelo%20Radar%20de%20Editais%20e%20gostaria%20de%20conversar%20sobre%20capta%C3%A7%C3%A3o%20de%20fomento." target="_blank" rel="noopener noreferrer">💬 (32) 99908-7323</a>
-    </div>
-  </div>
-  <header class="app-hero">
-    <div class="app-logo-wrap">
-      <img class="app-logo" src="icons/logo-radar-editais.png" alt="Radar Editais — Oportunidades para Startups" width="88" height="125" decoding="async">
-    </div>
-    <div class="app-hero-text">
-      <h1>Radar de editais para startups</h1>
-      <p class="sub">Fomento, subvenção, crédito, inovação aberta e diagnóstico técnico de aderência num só lugar.</p>
+    <div class="top-meta-bar">
+      <div class="brand-credit">Curadoria: <strong>Silvana Fanni</strong> · Consultoria em Fomento &amp; Inovação</div>
+      <div class="top-acts">
+        <a class="lnk" href="/consultoria" style="border-color:var(--acc);font-weight:700;border-radius:99px;padding:5px 12px;font-size:.8rem">✍️ Estruturar Proposta</a>
+        <a class="brand-wa" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20vim%20pelo%20Radar%20de%20Editais%20e%20gostaria%20de%20conversar%20sobre%20capta%C3%A7%C3%A3o%20de%20fomento." target="_blank" rel="noopener noreferrer">💬 (32) 99908-7323</a>
+      </div>
     </div>
   </header>
   <section id="banner-carousel" class="banner-wrap" hidden aria-label="Destaques e parceiros"></section>
+  <div class="match-cta" id="match-banner">
+    <div class="match-cta-info">
+      <strong id="match-banner-title">🎯 Diagnóstico de Aderência &amp; Simulação de Nota (PDF)</strong>
+      <span id="match-banner-sub">Descubra em 3 passos quais editais combinam com sua startup e baixe seu relatório gratuito.</span>
+    </div>
+    <div class="acts" style="flex-wrap:wrap">
+      <button id="match-toggle" type="button" class="btn-primary">Gerar Diagnóstico Gratuito</button>
+      <button id="match-ver-relatorio" type="button" hidden>📄 Ver relatório PDF</button>
+      <button id="match-nova-startup" type="button" hidden>Avaliar outro Projeto</button>
+      <button id="match-reset-all" type="button" hidden>Limpar</button>
+    </div>
+  </div>
+  <div id="src" class="demo" hidden></div>
   <div class="bar" hidden><button id="busca-toggle" type="button" aria-expanded="false" aria-controls="busca-panel" hidden>Acompanhar descobertas</button></div>
   <section id="busca-panel" class="busca-panel" hidden aria-label="Acompanhamento das descobertas">
     <h2>O que o Radar está encontrando</h2>
@@ -470,30 +488,17 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
     <div id="busca-list" class="list"></div>
     <div class="bar" style="margin-top:16px"><button id="busca-prev" type="button">Anterior</button><button id="busca-next" type="button">Próxima</button></div>
   </section>
-  <div id="src" class="demo"></div>
-  <div class="match-cta" id="match-banner">
-    <div class="match-cta-info">
-      <strong id="match-banner-title">🎯 Diagnóstico Técnico de Fomento &amp; Simulação de Nota em PDF</strong>
-      <span id="match-banner-sub">Responda em 3 passos (porte, TRL, resumo do projeto e equipe) para ranquear os 140+ editais e gerar seu Relatório Preliminar de Aderência e Potencial gratuito.</span>
-    </div>
-    <div class="acts" style="flex-wrap:wrap">
-      <button id="match-toggle" type="button" class="btn-primary">Gerar Diagnóstico Gratuito</button>
-      <button id="match-ver-relatorio" type="button" hidden>📄 Ver relatório PDF</button>
-      <button id="match-nova-startup" type="button" hidden>Avaliar outro Projeto</button>
-      <button id="match-reset-all" type="button" hidden>Limpar</button>
-    </div>
-  </div>
   <div class="tools">
     <input id="q" type="search" placeholder="Buscar por tema, órgão ou palavra-chave" aria-label="Buscar editais">
-    <select id="min-match" aria-label="Nível de compatibilidade">
+    <select id="min-match" hidden aria-label="Nível de compatibilidade">
       <option value="70">🎯 Recomendados (70%+)</option>
       <option value="80">🔥 Alta afinidade (80%+)</option>
       <option value="0">📋 Todos os editais (0%+)</option>
     </select>
     <select id="setor" aria-label="Setor ou Vertical"><option value="">Todos os setores</option></select>
     <select id="tipo" aria-label="Tipo"><option value="">Todos os tipos</option></select>
-    <select id="est" aria-label="Estágio"><option value="">Todos os estágios</option></select>
-    <select id="ord" aria-label="Ordenar"><option value="match">Ordenar por Match</option><option value="prazo">Prazo mais próximo</option><option value="valor">Maior valor</option></select>
+    <select id="est" aria-label="Estágio"><option value="">Estágio: todos</option></select>
+    <select id="ord" aria-label="Ordenar"><option value="match">Ordenar: Match</option><option value="prazo">Prazo próximo</option><option value="valor">Maior valor</option></select>
   </div>
   <div class="meta"><span id="cnt"></span><span></span></div>
   <div class="list" id="list"></div>
@@ -730,7 +735,7 @@ function setData(list,label,isDemo){
   });
   selSetor.add(new Option("Multissetorial / Geral","geral"));
   selSetor.value=oldSetor;if(selSetor.value!==oldSetor)selSetor.value="";
-  $("src").className=isDemo?"demo":"real";$("src").textContent=label;render();
+  $("src").className=isDemo?"demo":"real";$("src").textContent=label;$("src").hidden=!isDemo;render();
 }
 function atualizarBannerPerfil(){
   if(lead&&lead.nome&&perfil&&perfil.ativo){
@@ -744,8 +749,8 @@ function atualizarBannerPerfil(){
     $("match-nova-startup").hidden=false;
     $("match-reset-all").hidden=false;
   }else{
-    $("match-banner-title").textContent="🎯 Diagnóstico Técnico de Fomento & Simulação de Nota em PDF";
-    $("match-banner-sub").textContent="Responda em 3 passos (porte, TRL, resumo do projeto e equipe) para ranquear os editais e gerar seu Relatório Preliminar de Aderência e Potencial gratuito.";
+    $("match-banner-title").textContent="🎯 Diagnóstico de Aderência & Simulação de Nota (PDF)";
+    $("match-banner-sub").textContent="Descubra em 3 passos quais editais combinam com sua startup e baixe seu relatório gratuito.";
     $("match-toggle").textContent="Gerar Diagnóstico Gratuito";
     $("match-ver-relatorio").hidden=true;
     $("match-nova-startup").hidden=true;
@@ -756,6 +761,7 @@ function render(){
   var q=$("q").value.toLowerCase(),st=$("setor").value,tp=$("tipo").value,es=$("est").value,od=$("ord").value,minM=+($("min-match").value||0);
   var temPerfil=!!(perfil&&perfil.ativo);
   $("min-match").hidden=!temPerfil;
+  $("min-match").parentElement.classList.toggle("has-match",temPerfil);
   if(!temPerfil&&od==="match")od="prazo";
   E.forEach(function(e){e.match=temPerfil?avaliarMatch(e,perfil):null});
   var totalBase=0,ocultosMatch=0;
@@ -784,8 +790,8 @@ function render(){
     return od==="valor"?b.v-a.v:
     (a.d===null?Infinity:a.d)-(b.d===null?Infinity:b.d)
   });
-  $("cnt").textContent=L.length+(L.length===1?" edital recomendado":" editais recomendados")+(temPerfil&&ocultosMatch>0?" ("+ocultosMatch+" com <"+minM+"% ocultos)":"");
-  if($("src").dataset.demo!=="1")$("src").textContent=totalBase+(totalBase===1?" oportunidade aberta no Radar":" oportunidades abertas no Radar")+(temPerfil&&minM>0?" · Mostrando "+L.length+" com "+minM+"%+ de compatibilidade":"");
+  $("cnt").innerHTML="<strong>"+L.length+(L.length===1?" oportunidade aberta":" oportunidades abertas")+"</strong>"+(temPerfil&&minM>0&&ocultosMatch>0?" ("+minM+"%+ de match · "+ocultosMatch+" com menor afinidade ocultas)":"");
+  if($("src").dataset.demo!=="1")$("src").hidden=true;
   var btnVerTodos=temPerfil&&ocultosMatch>0?'<div style="text-align:center;margin-top:12px"><button type="button" id="btn-ver-todos-match">Ver também os outros '+ocultosMatch+' editais abertos no Brasil (<'+minM+'% de match)</button></div>':"";
   if(!L.length){$("list").innerHTML='<div class="empty">Nenhum edital atingiu '+minM+'% de compatibilidade com este filtro.'+btnVerTodos+'</div>';if($("btn-ver-todos-match"))$("btn-ver-todos-match").onclick=function(){$("min-match").value="0";render()};return}
   $("list").innerHTML=L.map(function(e){
