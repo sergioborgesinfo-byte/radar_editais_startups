@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin de Banners — Radar de Editais</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f1f5f7;--card:#fff;--ink:#14232b;--mute:#5b6b74;--line:#d5dee3;--acc:#0b6e8a;--acc-t:#e1f1f6;--warn:#b45309;--warn-t:#fdf0dc;--bad:#a12b2b;--bad-t:#f9e3e3;--ok:#157347;--ok-t:#d1fae5}
@@ -12,7 +16,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
 main{max-width:920px;margin:0 auto;padding:18px 16px 56px}
 .topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;margin-bottom:16px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc)}
-.brand{font-weight:800;color:var(--acc);font-size:.9rem;text-transform:uppercase;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--acc);font-size:.9rem;text-transform:uppercase;letter-spacing:.02em}
+.brand-logo{display:block;width:36px;height:36px;object-fit:contain;flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}
 .brand small{display:block;font-weight:400;color:var(--mute);text-transform:none;letter-spacing:0;font-size:.76rem}
 .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 h1{font-size:clamp(1.4rem,4vw,1.9rem);margin:0 0 6px;letter-spacing:-.02em}
@@ -77,8 +82,11 @@ h1{font-size:clamp(1.4rem,4vw,1.9rem);margin:0 0 6px;letter-spacing:-.02em}
 <main>
   <div class="topbar">
     <div class="brand">
-      Painel Administrativo · Banners do Radar
-      <small>Silvana Fanni | Consultoria em Fomento &amp; Inovação</small>
+      <img class="brand-logo" src="icons/icon-mark.png" alt="Radar Editais" width="36" height="36">
+      <div>
+        Painel Administrativo · Banners do Radar
+        <small>Silvana Fanni | Consultoria em Fomento &amp; Inovação</small>
+      </div>
     </div>
     <div class="acts">
       <a class="btn sm" href="/">← Ver Radar ao vivo</a>

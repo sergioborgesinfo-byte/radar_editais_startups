@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estruturador de Propostas &amp; Parecerista IA — Silvana Fanni</title>
 <meta name="theme-color" content="#0b6e8a">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f1f5f7;--card:#fff;--ink:#14232b;--mute:#5b6b74;--line:#d5dee3;--acc:#0b6e8a;--acc-t:#e1f1f6;--warn:#b45309;--warn-t:#fdf0dc;--bad:#a12b2b;--bad-t:#f9e3e3;--ok:#166534;--ok-t:#dcfce7}
@@ -18,8 +22,19 @@ main{max-width:960px;width:100%;margin:0 auto;padding:18px 16px 56px}
 .brand-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn-back{font-size:.82rem;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:5px 12px;text-decoration:none;font-weight:600}
 .brand-wa{display:inline-flex;align-items:center;gap:6px;background:#16803d;color:#fff;text-decoration:none;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:99px}
-h1{font-size:clamp(1.5rem,5vw,2.15rem);font-weight:800;margin:6px 0 4px;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(1.45rem,4.8vw,2.1rem);font-weight:800;margin:6px 0 4px;line-height:1.12;letter-spacing:-.02em}
 .sub{color:var(--mute);margin:0 0 16px;font-size:.92rem}
+.app-hero{display:flex;align-items:center;gap:15px;margin:4px 0 16px}
+.app-logo-wrap{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px;box-shadow:0 2px 10px rgba(15,26,32,.06);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.app-logo{display:block;width:74px;height:auto}
+.app-hero-text{min-width:0;flex:1 1 auto}
+.app-hero-text h1{margin:0 0 5px}
+.app-hero-text .sub{margin:0}
+@media (max-width:480px){
+  .app-hero{gap:11px}
+  .app-logo-wrap{padding:7px 9px;border-radius:11px}
+  .app-logo{width:62px}
+}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
 .cfg-grid{display:grid;gap:10px;grid-template-columns:1fr;align-items:end}
 @media (min-width:640px){.cfg-grid{grid-template-columns:1.25fr 1.15fr 1fr}}
@@ -108,8 +123,15 @@ table.tbl td.num,table.tbl th.num{text-align:right}
     </div>
   </div>
 
-  <h1>Estruturador de Propostas &amp; Revisão IA</h1>
-  <p class="sub">Escreva sua proposta de fomento passo a passo com orientações simples, confira se os custos do orçamento são permitidos pelo edital e simule a nota de um avaliador antes de enviar.</p>
+  <header class="app-hero">
+    <a class="app-logo-wrap" href="/" aria-label="Voltar ao Radar Editais">
+      <img class="app-logo" src="icons/logo-radar-editais.png" alt="Radar Editais — Oportunidades para Startups" width="74" height="105" decoding="async">
+    </a>
+    <div class="app-hero-text">
+      <h1>Estruturador de Propostas &amp; Revisão IA</h1>
+      <p class="sub">Escreva sua proposta de fomento passo a passo com orientações simples, confira se os custos do orçamento são permitidos pelo edital e simule a nota de um avaliador antes de enviar.</p>
+    </div>
+  </header>
 
   <section class="card">
     <div class="cfg-grid">

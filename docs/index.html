@@ -10,6 +10,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radar">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -22,8 +25,19 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:clip}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;overflow-x:clip;max-width:100%}
 main{max-width:760px;width:100%;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;line-height:1.1}
+h1{font-size:clamp(1.55rem,5.4vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;line-height:1.1}
 .sub{color:var(--mute);margin:0 0 18px;max-width:52ch}
+.app-hero{display:flex;align-items:center;gap:16px;margin:4px 0 18px}
+.app-logo-wrap{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;box-shadow:0 2px 10px rgba(15,26,32,.06);display:flex;align-items:center;justify-content:center}
+.app-logo{display:block;width:88px;height:auto}
+.app-hero-text{min-width:0;flex:1 1 auto}
+.app-hero-text h1{margin:0 0 6px}
+.app-hero-text .sub{margin:0}
+@media (max-width:480px){
+  .app-hero{gap:12px;margin:4px 0 16px}
+  .app-logo-wrap{padding:8px 10px;border-radius:12px}
+  .app-logo{width:70px}
+}
 .demo{background:var(--warn-t);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:.85rem;margin-bottom:16px}
 .tools{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:8px;min-width:0}
 .tools input,.tools select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0;width:100%;max-width:100%}
@@ -427,8 +441,15 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--bg)}
       <a class="brand-wa" href="https://wa.me/5532999087323?text=Ol%C3%A1%20Silvana%2C%20vim%20pelo%20Radar%20de%20Editais%20e%20gostaria%20de%20conversar%20sobre%20capta%C3%A7%C3%A3o%20de%20fomento." target="_blank" rel="noopener noreferrer">💬 (32) 99908-7323</a>
     </div>
   </div>
-  <h1>Radar de editais para startups</h1>
-  <p class="sub">Fomento, subvenção, crédito, inovação aberta e diagnóstico técnico de aderência num só lugar.</p>
+  <header class="app-hero">
+    <div class="app-logo-wrap">
+      <img class="app-logo" src="icons/logo-radar-editais.png" alt="Radar Editais — Oportunidades para Startups" width="88" height="125" decoding="async">
+    </div>
+    <div class="app-hero-text">
+      <h1>Radar de editais para startups</h1>
+      <p class="sub">Fomento, subvenção, crédito, inovação aberta e diagnóstico técnico de aderência num só lugar.</p>
+    </div>
+  </header>
   <section id="banner-carousel" class="banner-wrap" hidden aria-label="Destaques e parceiros"></section>
   <div class="bar" hidden><button id="busca-toggle" type="button" aria-expanded="false" aria-controls="busca-panel" hidden>Acompanhar descobertas</button></div>
   <section id="busca-panel" class="busca-panel" hidden aria-label="Acompanhamento das descobertas">
