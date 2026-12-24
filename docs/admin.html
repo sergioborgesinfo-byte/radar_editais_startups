@@ -55,12 +55,16 @@ h1{font-size:clamp(1.4rem,4vw,1.9rem);margin:0 0 6px;letter-spacing:-.02em}
 @media (min-width:720px){.prev-wrap{grid-template-columns:1.55fr 0.85fr}}
 .prev-frame{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
 .prev-frame span.lbl{display:block;font-size:.74rem;font-weight:700;color:var(--mute);margin-bottom:6px;text-transform:uppercase}
-.prev-stage{position:relative;width:100%;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#dde6eb}
+.prev-card{overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.prev-card.mob{max-width:340px;margin:0 auto}
+.prev-bar{display:flex;align-items:center;justify-content:space-between;padding:4px 9px;background:var(--card);border-bottom:1px solid var(--line);min-height:24px}
+.prev-bar[hidden]{display:none}
+.prev-stage{position:relative;width:100%;overflow:hidden;background:#dde6eb}
 .prev-stage.desk{aspect-ratio:728/140}
-.prev-stage.mob{aspect-ratio:3/1;max-width:340px;margin:0 auto}
+.prev-stage.mob{aspect-ratio:3/1}
 .prev-stage img{width:100%;height:100%;object-fit:cover;display:block}
 .prev-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--mute);padding:8px;text-align:center}
-.prev-badge{position:absolute;top:6px;left:8px;background:rgba(15,26,32,.72);color:#fff;font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:99px;letter-spacing:.03em;text-transform:uppercase}
+.prev-badge{font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);line-height:1}
 .b-list{display:flex;flex-direction:column;gap:12px}
 .b-row{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);display:grid;gap:12px;grid-template-columns:1fr}
 @media (min-width:680px){.b-row{grid-template-columns:240px 1fr}}
@@ -196,18 +200,22 @@ h1{font-size:clamp(1.4rem,4vw,1.9rem);margin:0 0 6px;letter-spacing:-.02em}
         <div class="prev-wrap">
           <div class="prev-frame">
             <span class="lbl">Prévia no PC (728 × 140 px)</span>
-            <div class="prev-stage desk">
-              <img id="prev-desk-img" alt="Prévia Desktop" hidden>
-              <div id="prev-desk-empty" class="prev-empty">Escolha uma imagem Desktop para ver como ficará no PC</div>
-              <span id="prev-desk-badge" class="prev-badge">Patrocinado</span>
+            <div class="prev-card">
+              <div id="prev-desk-bar" class="prev-bar"><span id="prev-desk-badge" class="prev-badge">Patrocinado</span></div>
+              <div class="prev-stage desk">
+                <img id="prev-desk-img" alt="Prévia Desktop" hidden>
+                <div id="prev-desk-empty" class="prev-empty">Escolha uma imagem Desktop para ver como ficará no PC</div>
+              </div>
             </div>
           </div>
           <div class="prev-frame">
             <span class="lbl">Prévia no Celular (3 : 1)</span>
-            <div class="prev-stage mob">
-              <img id="prev-mob-img" alt="Prévia Mobile" hidden>
-              <div id="prev-mob-empty" class="prev-empty">Prévia mobile</div>
-              <span id="prev-mob-badge" class="prev-badge">Patrocinado</span>
+            <div class="prev-card mob">
+              <div id="prev-mob-bar" class="prev-bar"><span id="prev-mob-badge" class="prev-badge">Patrocinado</span></div>
+              <div class="prev-stage mob">
+                <img id="prev-mob-img" alt="Prévia Mobile" hidden>
+                <div id="prev-mob-empty" class="prev-empty">Prévia mobile</div>
+              </div>
             </div>
           </div>
         </div>
@@ -314,13 +322,13 @@ function atualizarPrevia(){
   var dSrc=state.desktopDataUrl||(state.editing&&state.editing.img_desktop?imgUrl(state.editing.img_desktop):"");
   var mSrc=state.mobileDataUrl||(state.editing&&state.editing.img_mobile?imgUrl(state.editing.img_mobile):"")||dSrc;
 
-  var pd=$("prev-desk-img"),pde=$("prev-desk-empty"),pdb=$("prev-desk-badge");
+  var pd=$("prev-desk-img"),pde=$("prev-desk-empty"),pdb=$("prev-desk-badge"),pdbar=$("prev-desk-bar");
   if(dSrc){pd.src=dSrc;pd.hidden=false;pde.hidden=true}else{pd.hidden=true;pde.hidden=false}
-  pdb.textContent=selo;pdb.hidden=!selo;
+  pdb.textContent=selo;if(pdbar)pdbar.hidden=!selo;
 
-  var pm=$("prev-mob-img"),pme=$("prev-mob-empty"),pmb=$("prev-mob-badge");
+  var pm=$("prev-mob-img"),pme=$("prev-mob-empty"),pmb=$("prev-mob-badge"),pmbar=$("prev-mob-bar");
   if(mSrc){pm.src=mSrc;pm.hidden=false;pme.hidden=true}else{pm.hidden=true;pme.hidden=false}
-  pmb.textContent=selo;pmb.hidden=!selo;
+  pmb.textContent=selo;if(pmbar)pmbar.hidden=!selo;
 }
 
 function statusBanner(b){
