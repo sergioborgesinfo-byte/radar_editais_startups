@@ -13,6 +13,12 @@ const GEMINI_MODELS = [
   "gemini-2.5-flash-lite",
   "gemini-2.0-flash",
 ];
+const GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+const OPENROUTER_MODELS = [
+  "meta-llama/llama-3.3-70b-instruct:free",
+  "google/gemma-3-27b-it:free",
+  "qwen/qwen3-32b:free",
+];
 
 function norm(s) {
   return String(s || "")
@@ -343,6 +349,58 @@ async function chamarGemini(prompt, chave) {
   return null;
 }
 
+async function chamarOpenAICompat(endpoint, modelos, prompt, chave, extraHeaders, useJsonFormat) {
+  for (const modelo of modelos) {
+    try {
+      const body = {
+        model: modelo,
+        temperature: 0.2,
+        messages: [{ role: "user", content: prompt }],
+      };
+      if (useJsonFormat) body.response_format = { type: "json_object" };
+      const r = await fetch(endpoint, {
+        method: "POST",
+        headers: Object.assign(
+          { Authorization: `Bearer ${chave}`, "Content-Type": "application/json" },
+          extraHeaders || {}
+        ),
+        body: JSON.stringify(body),
+      });
+      if (!r.ok) continue;
+      const data = await r.json();
+      const txt = data?.choices?.[0]?.message?.content || "";
+      const limpo = txt.replace(/^```(?:json)?|```$/gm, "").trim();
+      const m = limpo.match(/\{[\s\S]*\}/);
+      return JSON.parse(m ? m[0] : limpo);
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
+
+async function chamarGroq(prompt, chave) {
+  return chamarOpenAICompat(
+    "https://api.groq.com/openai/v1/chat/completions",
+    GROQ_MODELS,
+    prompt,
+    chave,
+    null,
+    true
+  );
+}
+
+async function chamarOpenRouter(prompt, chave) {
+  return chamarOpenAICompat(
+    "https://openrouter.ai/api/v1/chat/completions",
+    OPENROUTER_MODELS,
+    prompt,
+    chave,
+    { "HTTP-Referer": "https://radareditaisstartups-docs.vercel.app", "X-Title": "Radar Editais" },
+    false
+  );
+}
+
 async function chamarAnthropic(prompt, chave) {
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -392,8 +450,9 @@ module.exports = async function handler(req, res) {
     const prompt = montarPromptParecerista(projeto, edital, textoSite);
 
     let resultado = null;
-    if (process.env.GEMINI_API_KEY) {
-      const bruto = await chamarGemini(prompt, process.env.GEMINI_API_KEY);
+    const tentar = async (fn, chave) => {
+      if (resultado || !chave) return;
+      const bruto = await fn(prompt, chave);
       if (bruto) {
         try {
           resultado = normalizarRespostaIA(bruto, projeto);
@@ -401,17 +460,11 @@ module.exports = async function handler(req, res) {
           resultado = null;
         }
       }
-    }
-    if (!resultado && process.env.ANTHROPIC_API_KEY) {
-      const bruto = await chamarAnthropic(prompt, process.env.ANTHROPIC_API_KEY);
-      if (bruto) {
-        try {
-          resultado = normalizarRespostaIA(bruto, projeto);
-        } catch {
-          resultado = null;
-        }
-      }
-    }
+    };
+    await tentar(chamarGroq, process.env.GROQ_API_KEY);
+    await tentar(chamarGemini, process.env.GEMINI_API_KEY);
+    await tentar(chamarOpenRouter, process.env.OPENROUTER_API_KEY);
+    await tentar(chamarAnthropic, process.env.ANTHROPIC_API_KEY);
     if (!resultado) {
       resultado = diagnosticoDeterministico(projeto, edital);
     }

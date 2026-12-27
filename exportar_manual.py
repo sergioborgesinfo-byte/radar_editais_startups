@@ -41,13 +41,20 @@ def eh_fluxo_continuo(e, titulos_vencidos):
 def ano_antigo_detectado(e, ano_atual=None, titulos_vencidos=()):
     if ano_atual is None:
         ano_atual = datetime.now().year
+    hoje_str = datetime.now().strftime('%Y-%m-%d')
+
+    # 0. Se possui prazo explícito de inscrição vigente (ex: edital 07/2026 com prazo em 2027-03-05), NUNCA é fantasma
+    prazo = (e.get('prazo') or '').strip()
+    if prazo and re.match(r'^\d{4}-\d{2}-\d{2}$', prazo) and prazo >= hoje_str:
+        return False
+
     texto_completo = f"{e.get('titulo','')} {e.get('url','')} {e.get('descricao','')} {e.get('requisitos','')} {e.get('trecho_prazo','')}".lower()
 
     # 1. Se for fluxo contínuo, NUNCA é fantasma (mesmo se citado ano anterior)
     if eh_fluxo_continuo(e, titulos_vencidos):
         return False
 
-    # 2. Se tiver menção a anos anteriores ao atual, é fantasma
+    # 2. Se tiver menção a anos anteriores ao atual sem prazo vigente, é fantasma
     anos_antigos = [str(a) for a in range(2020, ano_atual)]
     for ano in anos_antigos:
         if ano in texto_completo:

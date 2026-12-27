@@ -204,15 +204,126 @@ def candidatos(fonte):
 
 
 # ---------- extração com IA ----------
+class IAIndisponivelError(RuntimeError):
+    """Sinaliza que todos os provedores de IA configurados estão sem cota/indisponíveis."""
+
+
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
 GEMINI_FALLBACKS = ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash")
+GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-8b-instant")
+OPENROUTER_MODELS = (
+    "meta-llama/llama-3.3-70b-instruct:free",
+    "google/gemma-3-27b-it:free",
+    "qwen/qwen3-32b:free",
+)
 _ultima_chamada = [0.0]
-_modelos_pausados = {}  # modelo -> timestamp até quando está em cooldown após HTTP 429
+_modelos_pausados = {}  # chave_modelo -> timestamp até quando está em cooldown
+_ia_chamadas_rodada = [0]
+MAX_IA_CHAMADAS = int(os.getenv("RADAR_MAX_IA_CHAMADAS", "40"))
+MAX_MINUTOS_RUN = int(os.getenv("RADAR_MAX_MINUTOS", "18"))
 
 
 def _limpar_json(bruto):
     bruto = re.sub(r"^\x60{3}(?:json)?|\x60{3}$", "", bruto.strip(), flags=re.M).strip()
-    return json.loads(bruto)
+    try:
+        return json.loads(bruto)
+    except json.JSONDecodeError:
+        m = re.search(r"\{[\s\S]*\}", bruto)
+        if m:
+            return json.loads(m.group(0))
+        raise
+
+
+def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_seg=3.5, max_chars=12000, extra_headers=None):
+    agora_ts = time.time()
+    disponiveis = [m for m in modelos if _modelos_pausados.get(f"{prefixo}:{m}", 0) <= agora_ts]
+    if not disponiveis:
+        return None, f"{prefixo} em cooldown"
+
+    headers = {"Authorization": f"Bearer {chave}", "Content-Type": "application/json"}
+    if extra_headers:
+        headers.update(extra_headers)
+    sys_prompt = PROMPT.replace("{hoje}", agora().date().isoformat())
+    user_msg = f"URL: {url}\n\nTEXTO:\n{texto[:max_chars]}"
+    ultimo_erro = None
+
+    for modelo in disponiveis:
+        chave_m = f"{prefixo}:{modelo}"
+        espera = pausa_seg - (time.time() - _ultima_chamada[0])
+        if espera > 0:
+            time.sleep(espera)
+        _ultima_chamada[0] = time.time()
+        corpo = {
+            "model": modelo,
+            "temperature": 0,
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": user_msg},
+            ],
+        }
+        if prefixo == "groq":
+            corpo["response_format"] = {"type": "json_object"}
+        try:
+            r = requests.post(endpoint, headers=headers, json=corpo, timeout=90)
+        except Exception as e:
+            ultimo_erro = f"{prefixo}/{modelo}: {e}"
+            continue
+        if r.status_code == 413:
+            r.close()
+            corpo["messages"][1]["content"] = f"URL: {url}\n\nTEXTO:\n{texto[:6000]}"
+            r = requests.post(endpoint, headers=headers, json=corpo, timeout=90)
+        if r.status_code in (401, 403, 404):
+            ultimo_erro = f"{prefixo}/{modelo} HTTP {r.status_code}"
+            r.close()
+            _modelos_pausados[chave_m] = time.time() + 3600
+            continue
+        if r.status_code == 429:
+            ultimo_erro = f"{prefixo}/{modelo} HTTP 429"
+            r.close()
+            _modelos_pausados[chave_m] = time.time() + 900
+            continue
+        if r.status_code == 400 and "response_format" in corpo:
+            r.close()
+            corpo.pop("response_format", None)
+            r = requests.post(endpoint, headers=headers, json=corpo, timeout=90)
+        if not r.ok:
+            ultimo_erro = f"{prefixo}/{modelo} HTTP {r.status_code}"
+            r.close()
+            if r.status_code >= 500:
+                continue
+            _modelos_pausados[chave_m] = time.time() + 600
+            continue
+        data = r.json()
+        txt = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+        return _limpar_json(txt), None
+    return None, ultimo_erro
+
+
+def extrair_groq(texto, url, chave):
+    return _extrair_openai_compat(
+        "https://api.groq.com/openai/v1/chat/completions",
+        "groq",
+        GROQ_MODELS,
+        texto,
+        url,
+        chave,
+        pausa_seg=4.0,
+        max_chars=12000,
+    )
+
+
+def extrair_openrouter(texto, url, chave):
+    return _extrair_openai_compat(
+        "https://openrouter.ai/api/v1/chat/completions",
+        "openrouter",
+        OPENROUTER_MODELS,
+        texto,
+        url,
+        chave,
+        pausa_seg=3.5,
+        max_chars=18000,
+        extra_headers={"HTTP-Referer": "https://radareditaisstartups-docs.vercel.app", "X-Title": "Radar Editais"},
+    )
 
 
 def extrair_gemini(texto, url, chave):
@@ -224,12 +335,13 @@ def extrair_gemini(texto, url, chave):
     }
     agora_ts = time.time()
     modelos = list(dict.fromkeys([GEMINI_MODEL, *GEMINI_FALLBACKS]))
-    disponiveis = [m for m in modelos if _modelos_pausados.get(m, 0) <= agora_ts]
+    disponiveis = [m for m in modelos if _modelos_pausados.get(f"gemini:{m}", 0) <= agora_ts]
     if not disponiveis:
-        raise RuntimeError("Cota gratuita do Gemini temporariamente esgotada em todos os modelos (HTTP 429); pulando sem travar")
+        return None, "Gemini em cooldown (HTTP 429/403)"
 
     ultimo_codigo = None
     for modelo in disponiveis:
+        chave_m = f"gemini:{modelo}"
         for tentativa in range(2):
             espera = 5 - (time.time() - _ultima_chamada[0])  # respeita o limite por minuto
             if espera > 0:
@@ -241,38 +353,77 @@ def extrair_gemini(texto, url, chave):
                 json=corpo,
                 timeout=90,
             )
-            if r.status_code == 404:
+            if r.status_code in (400, 401, 403, 404):
+                ultimo_codigo = r.status_code
                 r.close()
-                _modelos_pausados[modelo] = time.time() + 3600
+                _modelos_pausados[chave_m] = time.time() + 3600
                 break
             if r.status_code == 429:
                 ultimo_codigo = 429
                 r.close()
                 if tentativa == 0:
-                    time.sleep(8)
+                    time.sleep(5)
                     continue
-                # Coloca este modelo em pausa por 10 min e tenta o próximo modelo de fallback imediatamente
-                _modelos_pausados[modelo] = time.time() + 600
+                _modelos_pausados[chave_m] = time.time() + 900
                 break
             if 500 <= r.status_code <= 599:
                 ultimo_codigo = r.status_code
                 r.close()
                 if tentativa == 0:
-                    time.sleep(5)
+                    time.sleep(4)
                     continue
                 break
             r.raise_for_status()
             partes = r.json()["candidates"][0]["content"]["parts"]
-            time.sleep(2)
-            return _limpar_json("".join(x.get("text", "") for x in partes))
-    raise RuntimeError(f"Gemini indisponível nos modelos disponíveis (HTTP {ultimo_codigo or 429}); a página será tentada na próxima execução")
+            time.sleep(1.5)
+            return _limpar_json("".join(x.get("text", "") for x in partes)), None
+    return None, f"Gemini HTTP {ultimo_codigo or 429}"
+
+
+def _chaves_ia_configuradas():
+    return any(os.getenv(k) for k in ("GROQ_API_KEY", "OPENROUTER_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"))
 
 
 def extrair(texto, url):
-    chave = os.getenv("GEMINI_API_KEY")
-    if chave:
-        return extrair_gemini(texto, url, chave)
-    return extrair_anthropic(texto, url)
+    if _ia_chamadas_rodada[0] >= MAX_IA_CHAMADAS:
+        raise IAIndisponivelError(f"Limite seguro de {MAX_IA_CHAMADAS} chamadas de IA nesta rodada atingido.")
+    _ia_chamadas_rodada[0] += 1
+
+    erros = []
+    # Ordem voltada a custo zero: Groq (1.000/dia grátis) -> OpenRouter (:free) -> Gemini (free) -> Anthropic
+    chave_groq = os.getenv("GROQ_API_KEY")
+    if chave_groq:
+        res, err = extrair_groq(texto, url, chave_groq)
+        if res is not None:
+            return res
+        if err:
+            erros.append(err)
+
+    chave_or = os.getenv("OPENROUTER_API_KEY")
+    if chave_or:
+        res, err = extrair_openrouter(texto, url, chave_or)
+        if res is not None:
+            return res
+        if err:
+            erros.append(err)
+
+    chave_gemini = os.getenv("GEMINI_API_KEY")
+    if chave_gemini:
+        res, err = extrair_gemini(texto, url, chave_gemini)
+        if res is not None:
+            return res
+        if err:
+            erros.append(err)
+
+    chave_anth = os.getenv("ANTHROPIC_API_KEY")
+    if chave_anth and _modelos_pausados.get("anthropic", 0) <= time.time():
+        try:
+            return extrair_anthropic(texto, url)
+        except Exception as e:
+            erros.append(f"Anthropic: {e}")
+            _modelos_pausados["anthropic"] = time.time() + 900
+
+    raise IAIndisponivelError("Nenhum provedor de IA disponível (" + "; ".join(erros or ["sem chave configurada"]) + ")")
 
 
 def extrair_anthropic(texto, url):
@@ -613,7 +764,7 @@ def buscar_aberta(consulta, n, chave):
         return [x["url"] for x in buscar_ddg(consulta, n)]
 
 
-def busca_aberta(con, cfg, total):
+def busca_aberta(con, cfg, total, limite_consultas=None, prazo_fim=None):
     ba = cfg.get("busca_aberta")
     chave = os.getenv("TAVILY_API_KEY")
     if not ba:
@@ -623,29 +774,37 @@ def busca_aberta(con, cfg, total):
     # rodízio: primeiro as consultas nunca feitas, depois as mais antigas
     ordem = sorted(ba.get("consultas", []), key=lambda c: feitas.get(c, ""))
     visitadas = set()
-    for modelo in ordem[: ba.get("por_execucao", 6)]:
+    qtd = limite_consultas if limite_consultas is not None else ba.get("por_execucao", 6)
+    for modelo in ordem[:qtd]:
+        if prazo_fim and time.monotonic() >= prazo_fim:
+            print("⏱️ Tempo máximo da rodada atingido na busca aberta; continuaremos na próxima execução.")
+            break
         consulta = modelo.replace("{ano}", str(agora().date().year))
         print(f"Busca aberta: {consulta}")
         try:
-            urls = buscar_aberta(consulta, ba.get("resultados", 5), chave)
+            urls = buscar_aberta(consulta, min(ba.get("resultados", 5), 6), chave)
         except Exception as e:
             print(f"  erro na busca: {e}")
             continue
         con.execute("INSERT OR REPLACE INTO consultas_feitas VALUES(?,?)", (modelo, _agora().isoformat(timespec="seconds")))
         con.commit()
         for url in dict.fromkeys(urls):
+            if prazo_fim and time.monotonic() >= prazo_fim:
+                return
             if url in visitadas:
                 continue
             try:
                 alvos = candidatos({
                     "url": url,
                     "tipo": "listagem",
-                    "max_links": ba.get("links_por_resultado", 3),
+                    "max_links": min(ba.get("links_por_resultado", 3), 2),
                 })
             except Exception as e:
                 print(f"  erro ao listar links de {url}: {e}")
                 alvos = [url]
             for alvo in alvos:
+                if prazo_fim and time.monotonic() >= prazo_fim:
+                    return
                 if alvo in visitadas:
                     continue
                 visitadas.add(alvo)
@@ -703,14 +862,18 @@ def cmd_aprovar(args):
 
 
 def cmd_buscar(args):
-    if not (os.getenv("GEMINI_API_KEY") or os.getenv("ANTHROPIC_API_KEY")):
-        raise RuntimeError("Configure GEMINI_API_KEY ou ANTHROPIC_API_KEY antes da coleta")
+    if not _chaves_ia_configuradas():
+        raise RuntimeError("Configure GROQ_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY ou ANTHROPIC_API_KEY antes da coleta")
     con = conectar()
     with open(args.fontes, encoding="utf-8") as f:
         cfg = json.load(f)
     cfg = preparar(con, cfg)
+    _ia_chamadas_rodada[0] = 0
     total = {"novo": 0, "atualizado": 0, "ignorado": 0, "erro": 0}
-    busca_aberta(con, cfg, total)
+    try:
+        busca_aberta(con, cfg, total)
+    except IAIndisponivelError as e:
+        print(f"⏸️ {e}")
     print("Resumo:", total)
     cmd_export(SimpleNamespace(saida=args.saida))
 
@@ -749,38 +912,94 @@ def fontes_descobertas(con):
     return fontes
 
 
+def _selecionar_rodizio(con, itens, chave_fn, limite):
+    con.execute("CREATE TABLE IF NOT EXISTS rodizio_fontes(chave TEXT PRIMARY KEY, visto_em TEXT)")
+    vistos = dict(con.execute("SELECT chave, visto_em FROM rodizio_fontes"))
+    ordenados = sorted(itens, key=lambda x: (vistos.get(chave_fn(x), ""), chave_fn(x)))
+    return ordenados[:limite]
+
+
+def _marcar_rodizio(con, chave_item):
+    con.execute(
+        "INSERT OR REPLACE INTO rodizio_fontes VALUES(?,?)",
+        (chave_item, _agora().isoformat(timespec="seconds")),
+    )
+    con.commit()
+
+
 def cmd_run(args):
-    if not (os.getenv("GEMINI_API_KEY") or os.getenv("ANTHROPIC_API_KEY")):
-        raise RuntimeError("Configure GEMINI_API_KEY ou ANTHROPIC_API_KEY antes da coleta")
+    if not _chaves_ia_configuradas():
+        raise RuntimeError("Configure GROQ_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY ou ANTHROPIC_API_KEY antes da coleta")
     con = conectar()
     with open(args.fontes, encoding="utf-8") as f:
         cfg = json.load(f)
     cfg = preparar(con, cfg)
+    _ia_chamadas_rodada[0] = 0
+    prazo_fim = time.monotonic() + MAX_MINUTOS_RUN * 60
     total = {"novo": 0, "atualizado": 0, "ignorado": 0, "erro": 0}
-    for fonte in fontes_descobertas(con) + [x for x in cfg.get("fontes", []) if x.get("ativo", True)]:
-        print(f"Fonte: {fonte['nome']}")
-        try:
-            urls = candidatos(fonte)
-        except Exception as e:
-            print(f"  erro ao listar: {e}")
-            total["erro"] += 1
-            continue
-        for url in urls:
-            processar_url(con, fonte["nome"], url, total)
-    for prog in [x for x in cfg.get("programas", []) if x.get("ativo", True)]:
-        print(f"Programa: {prog['nome']}")
-        for base in urls_programa(con, prog):
+
+    max_fontes = int(os.getenv("RADAR_FONTES_POR_RODADA", "14"))
+    max_progs = int(os.getenv("RADAR_PROGRAMAS_POR_RODADA", "6"))
+    max_buscas = int(os.getenv("RADAR_BUSCAS_POR_RODADA", "4"))
+    max_links_teto = int(os.getenv("RADAR_MAX_LINKS_POR_FONTE", "18"))
+
+    fontes_ativas = [x for x in cfg.get("fontes", []) if x.get("ativo", True)]
+    progs_ativos = [x for x in cfg.get("programas", []) if x.get("ativo", True)]
+    lote_fontes = _selecionar_rodizio(con, fontes_ativas, lambda x: "fonte:" + str(x.get("url") or x.get("nome")), max_fontes)
+    lote_progs = _selecionar_rodizio(con, progs_ativos, lambda x: "prog:" + str(x.get("nome")), max_progs)
+
+    print(f"Rodízio desta execução: {len(lote_fontes)}/{len(fontes_ativas)} fontes, {len(lote_progs)}/{len(progs_ativos)} programas, {max_buscas} buscas abertas (teto: {MAX_MINUTOS_RUN} min, {MAX_IA_CHAMADAS} chamadas IA).")
+
+    try:
+        for fonte in lote_fontes:
+            if time.monotonic() >= prazo_fim:
+                print("⏱️ Tempo máximo da rodada atingido nas fontes; encerrando sem timeout.")
+                break
+            print(f"Fonte: {fonte['nome']}")
+            fonte_lote = dict(fonte)
+            if fonte_lote.get("tipo") != "pagina":
+                fonte_lote["max_links"] = min(int(fonte_lote.get("max_links") or 20), max_links_teto)
             try:
-                urls = candidatos({"url": base, "tipo": "listagem", "max_links": 3})
+                urls = candidatos(fonte_lote)
             except Exception as e:
-                print(f"  erro ao abrir {base}: {e}")
+                print(f"  erro ao listar: {e}")
                 total["erro"] += 1
+                _marcar_rodizio(con, "fonte:" + str(fonte.get("url") or fonte.get("nome")))
                 continue
             for url in urls:
-                processar_url(con, prog["nome"], url, total)
-    busca_aberta(con, cfg, total)
-    reconferir(sys.modules[__name__], con, total)
-    print("Resumo:", total)
+                if time.monotonic() >= prazo_fim:
+                    break
+                processar_url(con, fonte["nome"], url, total)
+            _marcar_rodizio(con, "fonte:" + str(fonte.get("url") or fonte.get("nome")))
+
+        for prog in lote_progs:
+            if time.monotonic() >= prazo_fim:
+                print("⏱️ Tempo máximo da rodada atingido nos programas; encerrando sem timeout.")
+                break
+            print(f"Programa: {prog['nome']}")
+            for base in urls_programa(con, prog):
+                if time.monotonic() >= prazo_fim:
+                    break
+                try:
+                    urls = candidatos({"url": base, "tipo": "listagem", "max_links": 3})
+                except Exception as e:
+                    print(f"  erro ao abrir {base}: {e}")
+                    total["erro"] += 1
+                    continue
+                for url in urls:
+                    if time.monotonic() >= prazo_fim:
+                        break
+                    processar_url(con, prog["nome"], url, total)
+            _marcar_rodizio(con, "prog:" + str(prog.get("nome")))
+
+        if time.monotonic() < prazo_fim:
+            busca_aberta(con, cfg, total, limite_consultas=max_buscas, prazo_fim=prazo_fim)
+        if time.monotonic() < prazo_fim:
+            reconferir(sys.modules[__name__], con, total)
+    except IAIndisponivelError as e:
+        print(f"⏸️ {e} — encerrando coleta de IA sem travar o workflow.")
+
+    print(f"Resumo (chamadas IA={_ia_chamadas_rodada[0]}):", total)
     cmd_export(SimpleNamespace(saida=args.saida))
 
 

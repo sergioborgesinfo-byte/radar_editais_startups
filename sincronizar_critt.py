@@ -240,14 +240,14 @@ def sincronizar():
         if not titulo or not orgao or not url.startswith("http"):
             continue
 
-        # Ignora chamadas explicitamente de anos anteriores (ex: 2024 ou 2025) ou links de controle de 2025
-        texto_ano = f"{titulo} {url}".lower()
-        if any(str(a) in texto_ano for a in range(2020, ano_atual)) and "2027" not in texto_ano:
+        prazo_iso, expirou = interpretar_data_critt(item.get("Prazo"), item.get("Fluxo Contínuo"))
+        if expirou:
             ignorados_vencidos += 1
             continue
 
-        prazo_iso, expirou = interpretar_data_critt(item.get("Prazo"), item.get("Fluxo Contínuo"))
-        if expirou:
+        # Ignora chamadas sem prazo futuro que mencionem explicitamente anos antigos (ex: 2024 ou 2025)
+        texto_ano = f"{titulo} {url}".lower()
+        if not prazo_iso and any(str(a) in texto_ano for a in range(2020, ano_atual)) and str(ano_atual) not in texto_ano and str(ano_atual + 1) not in texto_ano:
             ignorados_vencidos += 1
             continue
 

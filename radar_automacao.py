@@ -276,9 +276,22 @@ def processar(r, con, nome, url, total, resolver=True):
             if not conferido[1] and agora() - datetime.fromisoformat(conferido[0]) < timedelta(hours=22):
                 total["ignorado"] += 1
                 return True
+        if visto and visto["hash"] == h and not conferido:
+            pend = con.execute(
+                "SELECT motivo, tentado_em FROM pendencias_automaticas WHERE url=?",
+                (url,),
+            ).fetchone()
+            if pend and pend[0] == "Público startup não comprovado":
+                try:
+                    if agora() - datetime.fromisoformat(pend[1]) < timedelta(days=7):
+                        total["ignorado"] += 1
+                        return False
+                except Exception:
+                    pass
         d = r.conferir_resposta(r.extrair(texto, url))
         publico = d.get("publico_startup") is True and _literal(r, d.get("trecho_publico"), texto)
         if d.get("e_edital") is not True or not publico:
+            con.execute("INSERT OR REPLACE INTO paginas VALUES(?,?,?)", (url, h, r._agora().isoformat()))
             _pendente(con, url, "Público startup não comprovado", d)
             total["descartado"] = total.get("descartado", 0) + 1
             return False
@@ -342,6 +355,9 @@ def processar(r, con, nome, url, total, resolver=True):
         return not revisar
     except Exception as e:
         con.rollback()
+        ia_err = getattr(r, "IAIndisponivelError", None)
+        if ia_err and isinstance(e, ia_err):
+            raise
         total["erro"] += 1
         print(f"  erro em {url}: {e}")
         return False
