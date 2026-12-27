@@ -212,10 +212,10 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
 GEMINI_FALLBACKS = ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash")
 GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-8b-instant")
 OPENROUTER_MODELS = (
-    "google/gemma-4-26b-a4b-it:free",
-    "google/gemma-4-31b-it:free",
     "openrouter/free",
     "nvidia/nemotron-3.5-lightning:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "google/gemma-4-31b-it:free",
 )
 _ultima_chamada = [0.0]
 _modelos_pausados = {}  # chave_modelo -> timestamp até quando está em cooldown
@@ -257,6 +257,7 @@ def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_
         corpo = {
             "model": modelo,
             "temperature": 0,
+            "max_tokens": 1400,
             "messages": [
                 {"role": "system", "content": sys_prompt},
                 {"role": "user", "content": user_msg},
@@ -265,7 +266,7 @@ def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_
         if prefixo == "groq":
             corpo["response_format"] = {"type": "json_object"}
         try:
-            r = requests.post(endpoint, headers=headers, json=corpo, timeout=90)
+            r = requests.post(endpoint, headers=headers, json=corpo, timeout=45)
         except Exception as e:
             ultimo_erro = f"{prefixo}/{modelo}: {e}"
             continue

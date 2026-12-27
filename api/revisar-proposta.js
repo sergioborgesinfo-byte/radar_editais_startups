@@ -15,10 +15,9 @@ const GEMINI_MODELS = [
 ];
 const GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
 const OPENROUTER_MODELS = [
-  "google/gemma-4-26b-a4b-it:free",
-  "google/gemma-4-31b-it:free",
   "openrouter/free",
   "nvidia/nemotron-3.5-lightning:free",
+  "google/gemma-4-26b-a4b-it:free",
 ];
 
 function norm(s) {
@@ -367,10 +366,13 @@ async function chamarGemini(prompt, chave) {
 
 async function chamarOpenAICompat(endpoint, modelos, prompt, chave, extraHeaders, useJsonFormat, errosLog) {
   for (const modelo of modelos) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 14000);
     try {
       const body = {
         model: modelo,
         temperature: 0.2,
+        max_tokens: 1600,
         messages: [{ role: "user", content: prompt }],
       };
       if (useJsonFormat) body.response_format = { type: "json_object" };
@@ -381,21 +383,26 @@ async function chamarOpenAICompat(endpoint, modelos, prompt, chave, extraHeaders
           extraHeaders || {}
         ),
         body: JSON.stringify(body),
+        signal: ctrl.signal,
       });
       if (!r.ok) {
-        let msg = "";
-        try { msg = (await r.text()).slice(0, 120); } catch {}
-        if (errosLog) errosLog.push(`${modelo}:HTTP_${r.status}${msg ? ":" + msg : ""}`);
+        if (errosLog) errosLog.push(`${modelo}:HTTP_${r.status}`);
         continue;
       }
       const data = await r.json();
       const txt = data?.choices?.[0]?.message?.content || "";
       const limpo = txt.replace(/^```(?:json)?|```$/gm, "").trim();
       const m = limpo.match(/\{[\s\S]*\}/);
-      return JSON.parse(m ? m[0] : limpo);
+      if (!m) {
+        if (errosLog) errosLog.push(`${modelo}:NO_JSON`);
+        continue;
+      }
+      return JSON.parse(m[0]);
     } catch (e) {
-      if (errosLog) errosLog.push(`${modelo}:ERR:${String(e.message || e).slice(0, 60)}`);
+      if (errosLog) errosLog.push(`${modelo}:${e && e.name === "AbortError" ? "TIMEOUT" : "ERR"}`);
       continue;
+    } finally {
+      clearTimeout(timer);
     }
   }
   return null;
