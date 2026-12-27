@@ -257,7 +257,7 @@ def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_
         corpo = {
             "model": modelo,
             "temperature": 0,
-            "max_tokens": 1400,
+            "max_tokens": 2400,
             "messages": [
                 {"role": "system", "content": sys_prompt},
                 {"role": "user", "content": user_msg},
@@ -265,6 +265,8 @@ def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_
         }
         if prefixo == "groq":
             corpo["response_format"] = {"type": "json_object"}
+        if prefixo == "openrouter":
+            corpo["reasoning"] = {"enabled": False}
         try:
             r = requests.post(endpoint, headers=headers, json=corpo, timeout=45)
         except Exception as e:
@@ -273,7 +275,7 @@ def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_
         if r.status_code == 413:
             r.close()
             corpo["messages"][1]["content"] = f"URL: {url}\n\nTEXTO:\n{texto[:6000]}"
-            r = requests.post(endpoint, headers=headers, json=corpo, timeout=90)
+            r = requests.post(endpoint, headers=headers, json=corpo, timeout=45)
         if r.status_code in (401, 403, 404):
             ultimo_erro = f"{prefixo}/{modelo} HTTP {r.status_code}"
             r.close()
@@ -284,10 +286,11 @@ def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_
             r.close()
             _modelos_pausados[chave_m] = time.time() + 900
             continue
-        if r.status_code == 400 and "response_format" in corpo:
+        if r.status_code == 400 and ("response_format" in corpo or "reasoning" in corpo):
             r.close()
             corpo.pop("response_format", None)
-            r = requests.post(endpoint, headers=headers, json=corpo, timeout=90)
+            corpo.pop("reasoning", None)
+            r = requests.post(endpoint, headers=headers, json=corpo, timeout=45)
         if not r.ok:
             ultimo_erro = f"{prefixo}/{modelo} HTTP {r.status_code}"
             r.close()
@@ -296,8 +299,13 @@ def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_
             _modelos_pausados[chave_m] = time.time() + 600
             continue
         data = r.json()
-        txt = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
-        return _limpar_json(txt), None
+        msg_obj = (data.get("choices") or [{}])[0].get("message") or {}
+        txt = msg_obj.get("content") or msg_obj.get("reasoning") or ""
+        try:
+            return _limpar_json(txt), None
+        except Exception as e:
+            ultimo_erro = f"{prefixo}/{modelo} JSON invalido: {e}"
+            continue
     return None, ultimo_erro
 
 

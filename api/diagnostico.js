@@ -357,10 +357,11 @@ async function chamarOpenAICompat(endpoint, modelos, prompt, chave, extraHeaders
       const body = {
         model: modelo,
         temperature: 0.2,
-        max_tokens: 1500,
+        max_tokens: 3000,
         messages: [{ role: "user", content: prompt }],
       };
       if (useJsonFormat) body.response_format = { type: "json_object" };
+      if (endpoint.includes("openrouter.ai")) body.reasoning = { enabled: false };
       const r = await fetch(endpoint, {
         method: "POST",
         headers: Object.assign(
@@ -372,7 +373,8 @@ async function chamarOpenAICompat(endpoint, modelos, prompt, chave, extraHeaders
       });
       if (!r.ok) continue;
       const data = await r.json();
-      const txt = data?.choices?.[0]?.message?.content || "";
+      const msg = data?.choices?.[0]?.message || {};
+      const txt = msg.content || msg.reasoning || "";
       const limpo = txt.replace(/^```(?:json)?|```$/gm, "").trim();
       const m = limpo.match(/\{[\s\S]*\}/);
       if (!m) continue;
