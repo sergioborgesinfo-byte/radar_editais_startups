@@ -71,16 +71,33 @@ h1{font-size:clamp(1.35rem,4.4vw,1.85rem);font-weight:800;margin:0 0 3px;line-he
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 @media (min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
-.kpi span{display:block;font-size:.74rem;color:var(--mute);text-transform:uppercase;font-weight:700}
-.kpi strong{display:block;font-size:1.25rem;font-weight:800;color:var(--ink);margin-top:2px}
+.kpi span{display:block;font-size:.72rem;color:var(--mute);text-transform:uppercase;font-weight:700;letter-spacing:.02em}
+.kpi strong{display:block;font-size:1.25rem;font-weight:800;color:var(--ink);margin-top:3px}
+.kpi small{display:block;font-size:.72rem;color:var(--mute);margin-top:2px;line-height:1.25}
 .tbl-wrap{width:100%;overflow-x:auto}
 table.tbl{width:100%;border-collapse:collapse;font-size:.84rem}
-table.tbl th{background:#1c4b5f;color:#fff;text-align:left;padding:8px;font-size:.74rem;text-transform:uppercase}
-table.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
-table.tbl td.num,table.tbl th.num{text-align:right}
-.orc-form{display:grid;gap:8px;grid-template-columns:1fr;margin-bottom:12px}
-@media (min-width:680px){.orc-form{grid-template-columns:1.3fr 1.3fr .8fr 1fr .8fr auto}}
-.orc-form input,.orc-form select{font:inherit;font-size:.84rem;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+table.tbl th{background:#1c4b5f;color:#fff;text-align:left;padding:9px 10px;font-size:.73rem;text-transform:uppercase;letter-spacing:.02em}
+table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
+.orc-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.orc-box-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.orc-box-head strong{font-size:.94rem;color:var(--ink)}
+.orc-row-1{display:grid;gap:10px;grid-template-columns:1fr;margin-bottom:10px}
+@media (min-width:640px){.orc-row-1{grid-template-columns:1.15fr 1fr}}
+.orc-row-2{display:grid;gap:10px;grid-template-columns:1fr;align-items:end}
+@media (min-width:640px){.orc-row-2{grid-template-columns:0.85fr 1.35fr 1fr auto}}
+.orc-fld label{display:block;font-size:.77rem;font-weight:700;margin-bottom:4px;color:var(--ink)}
+.orc-fld input,.orc-fld select{font:inherit;font-size:.87rem;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;height:40px}
+.orc-fld input:focus,.orc-fld select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.orc-dica{font-size:.79rem;padding:7px 10px;border-radius:8px;margin-bottom:10px;line-height:1.35;background:var(--acc-t);color:var(--acc);font-weight:600}
+.orc-dica.warn{background:var(--warn-t);color:var(--warn)}
+.orc-dica.bad{background:var(--bad-t);color:var(--bad)}
+.orc-err{font-size:.8rem;padding:7px 10px;border-radius:8px;margin-top:10px;background:var(--bad-t);color:var(--bad);font-weight:600}
+.orc-err[hidden]{display:none}
+.fonte-pill{display:inline-block;font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.fonte-pill.fom{background:var(--acc-t);color:var(--acc)}
+.fonte-pill.cfin{background:var(--ok-t);color:var(--ok)}
+.fonte-pill.ceco{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
 .rev-box{border-radius:10px;padding:12px 14px;margin-bottom:12px;border-left:4px solid var(--acc);background:var(--bg)}
 .rev-box.bad{border-left-color:var(--bad);background:var(--bad-t)}
 .rev-box.warn{border-left-color:var(--warn);background:var(--warn-t)}
@@ -229,43 +246,87 @@ table.tbl td.num,table.tbl th.num{text-align:right}
   <!-- ABA 2: ORÇAMENTO E CONTRAPARTIDA -->
   <section id="t-orcamento" class="pane" hidden>
     <div class="card">
-      <p class="sub" style="margin-bottom:12px">Lance abaixo os gastos previstos para o projeto. O sistema confere automaticamente se alguma despesa é proibida pelo edital escolhido e calcula a contrapartida da empresa.</p>
+      <p class="sub" style="margin-bottom:12px">Informe abaixo os principais custos do projeto. O sistema calcula automaticamente o valor pedido ao edital, a contrapartida da empresa e avisa se algum gasto costuma ser proibido.</p>
       <div class="kpis">
-        <div class="kpi"><span>Valor pedido ao Edital</span><strong id="k-fomento">R$ 0</strong></div>
-        <div class="kpi"><span>Contrapartida em Dinheiro</span><strong id="k-cfin">R$ 0</strong></div>
-        <div class="kpi"><span>Contrapartida em Estrutura/Horas</span><strong id="k-ceco">R$ 0</strong></div>
-        <div class="kpi"><span>Total do Projeto (% Contrap.)</span><strong id="k-total">R$ 0 (0%)</strong></div>
+        <div class="kpi"><span>Pedido ao Edital</span><strong id="k-fomento">R$ 0</strong><small>Dinheiro solicitado ao órgão</small></div>
+        <div class="kpi"><span>Contrapartida em Dinheiro</span><strong id="k-cfin">R$ 0</strong><small>Valor desembolsado pela empresa</small></div>
+        <div class="kpi"><span>Contrapartida em Estrutura</span><strong id="k-ceco">R$ 0</strong><small>Horas/equipamentos já existentes</small></div>
+        <div class="kpi"><span>Total do Projeto</span><strong id="k-total">R$ 0 (0%)</strong><small id="k-pct-sub">Contrapartida total da empresa</small></div>
       </div>
+
       <div id="orc-alertas" class="live-alerts" style="margin-bottom:12px"></div>
-      <div class="orc-form no-print">
-        <select id="o-rubrica">
-          <option value="equipe">Equipe técnica dedicada ao projeto (CLT)</option>
-          <option value="servicos_ict">Serviços de Universidade / ICT / Consultoria Técnica</option>
-          <option value="equipamentos">Equipamentos e máquinas usados no projeto</option>
-          <option value="consumo">Material de consumo (insumos, peças, testes)</option>
-          <option value="software">Softwares, servidores em nuvem e licenças</option>
-          <option value="diarias">Viagens, diárias e passagens técnicas</option>
-          <option value="pi">Registro de patente e propriedade intelectual</option>
-          <option value="bolsas">⚠️ Bolsas (proibido na FINEP; permitido em FAPs)</option>
-          <option value="pro_labore">🚫 Pró-labore de sócios / bônus (proibido na FINEP)</option>
-          <option value="obras_civis">🚫 Obras civis / reformas / construção</option>
-          <option value="veiculos_mobiliario">🚫 Compra de veículos ou móveis</option>
-          <option value="overhead">🚫 Despesas administrativas gerais (aluguel, luz, internet)</option>
-          <option value="marketing_geral">🚫 Marketing e propaganda fora do escopo do projeto</option>
-        </select>
-        <input id="o-desc" type="text" placeholder="Descrição do item (ex.: Servidor GPU p/ treino IA)">
-        <input id="o-etapa" type="text" placeholder="Etapa (ex.: Etapa 2)">
-        <select id="o-fonte">
-          <option value="fomento">Recurso de Fomento</option>
-          <option value="contrapartida_fin">Contrapartida Financeira</option>
-          <option value="contrapartida_eco">Contrapartida Econômica</option>
-        </select>
-        <input id="o-valor" type="number" min="0" step="100" placeholder="Valor (R$)">
-        <button type="button" class="btn pri" id="btn-add-orc">+ Adicionar</button>
+
+      <div class="orc-box no-print">
+        <div class="orc-box-head">
+          <strong>➕ Adicionar gasto ao orçamento</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn sm" id="btn-orc-exemplo">✨ Preencher com exemplo</button>
+            <button type="button" class="btn sm" id="btn-orc-limpar" hidden style="border-color:var(--bad);color:var(--bad)">🗑️ Limpar tudo</button>
+          </div>
+        </div>
+
+        <div class="orc-row-1">
+          <div class="orc-fld">
+            <label for="o-rubrica">1. Tipo de gasto</label>
+            <select id="o-rubrica">
+              <optgroup label="✅ Permitidos na maioria dos editais">
+                <option value="equipe">Equipe técnica do projeto (CLT)</option>
+                <option value="servicos_ict">Universidade / ICT / Consultoria técnica</option>
+                <option value="equipamentos">Equipamentos e máquinas do projeto</option>
+                <option value="consumo">Material de consumo (peças, insumos, testes)</option>
+                <option value="software">Softwares, nuvem e licenças técnicas</option>
+                <option value="diarias">Viagens, diárias e passagens técnicas</option>
+                <option value="pi">Registro de patente e propriedade intelectual</option>
+              </optgroup>
+              <optgroup label="⚠️ Atenção — regras restritas ou proibidos">
+                <option value="bolsas">⚠️ Bolsas (proibido na FINEP; comum em FAPs)</option>
+                <option value="pro_labore">🚫 Pró-labore de sócios / bônus</option>
+                <option value="obras_civis">🚫 Obras civis / reformas / construção</option>
+                <option value="veiculos_mobiliario">🚫 Compra de veículos ou móveis</option>
+                <option value="overhead">🚫 Custos fixos gerais (aluguel, luz, internet)</option>
+                <option value="marketing_geral">🚫 Marketing e propaganda geral</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="orc-fld">
+            <label for="o-fonte">2. Quem paga este gasto?</label>
+            <select id="o-fonte">
+              <option value="fomento">💰 Dinheiro do Edital (Fomento)</option>
+              <option value="contrapartida_fin">💵 Minha empresa — em dinheiro (Contrapartida)</option>
+              <option value="contrapartida_eco">🏢 Minha empresa — estrutura/horas que já tem</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="o-dica-rubrica" class="orc-dica"></div>
+
+        <div class="orc-row-2">
+          <div class="orc-fld">
+            <label for="o-valor">3. Valor total (R$)</label>
+            <input id="o-valor" type="text" inputmode="decimal" placeholder="Ex.: 40.000">
+          </div>
+          <div class="orc-fld">
+            <label for="o-desc">4. Descrição curta (opcional)</label>
+            <input id="o-desc" type="text" placeholder="Ex.: 2 desenvolvedores CLT por 12 meses">
+          </div>
+          <div class="orc-fld">
+            <label for="o-etapa">5. Fase do projeto</label>
+            <select id="o-etapa">
+              <option value="Todo o projeto">Todo o projeto</option>
+              <option value="Etapa 1 — Pesquisa e Arquitetura">Etapa 1 — Pesquisa</option>
+              <option value="Etapa 2 — Protótipo e Testes">Etapa 2 — Protótipo</option>
+              <option value="Etapa 3 — Piloto e Validação">Etapa 3 — Piloto</option>
+              <option value="Etapa 4 — Entrega Final">Etapa 4 — Entrega</option>
+            </select>
+          </div>
+          <button type="button" class="btn pri" id="btn-add-orc" style="height:40px;white-space:nowrap">+ Adicionar gasto</button>
+        </div>
+        <div id="orc-err" class="orc-err" hidden></div>
       </div>
+
       <div class="tbl-wrap">
         <table class="tbl">
-          <thead><tr><th>Rubrica</th><th>Descrição</th><th>Etapa</th><th>Fonte</th><th class="num">Valor (R$)</th><th class="no-print"></th></tr></thead>
+          <thead><tr><th>Tipo de gasto</th><th>Descrição</th><th>Fase</th><th>Quem paga</th><th class="num">Valor (R$)</th><th class="no-print"></th></tr></thead>
           <tbody id="orc-tbody"></tbody>
         </table>
       </div>
@@ -436,7 +497,22 @@ var RUBRICAS_LBL={
   bolsas:"Bolsas (atenção FINEP)",pro_labore:"Pró-labore / PLR",obras_civis:"Obras civis",
   veiculos_mobiliario:"Veículos / Mobiliário",overhead:"Overhead / Adm.",marketing_geral:"Marketing geral"
 };
-var FONTES_LBL={fomento:"Fomento",contrapartida_fin:"Contrap. Financeira",contrapartida_eco:"Contrap. Econômica"};
+var FONTES_LBL={fomento:"Dinheiro do Edital",contrapartida_fin:"Empresa (Dinheiro)",contrapartida_eco:"Empresa (Estrutura)"};
+var RUBRICAS_DICA={
+  equipe:{ph:"Ex.: 2 desenvolvedores CLT por 12 meses",dica:"💡 Inclua salários + encargos da equipe técnica dedicada ao projeto."},
+  servicos_ict:{ph:"Ex.: Laboratório da universidade (ensaios e protótipo)",dica:"💡 Contratação de universidade, instituto de pesquisa (ICT) ou consultoria técnica especializada."},
+  equipamentos:{ph:"Ex.: Servidor GPU ou equipamento de laboratório",dica:"💡 Máquinas e equipamentos usados diretamente no desenvolvimento do projeto."},
+  consumo:{ph:"Ex.: Componentes eletrônicos, reagentes e peças de teste",dica:"💡 Insumos, matérias-primas e materiais consumidos nos protótipos e testes."},
+  software:{ph:"Ex.: Servidores em nuvem (AWS/GCP) e licenças por 12 meses",dica:"💡 Licenças técnicas, APIs e servidores de nuvem necessários para executar o projeto."},
+  diarias:{ph:"Ex.: Visitas técnicas a clientes piloto e ensaios em campo",dica:"💡 Deslocamentos diretamente ligados a testes, visitas técnicas ou parcerias do projeto."},
+  pi:{ph:"Ex.: Depósito de patente ou registro de software no INPI",dica:"💡 Custos de proteção intelectual (patentes, registro de software, busca de anterioridade)."},
+  bolsas:{ph:"Ex.: Bolsa de pesquisador (Mestrado/Doutorado)",dica:"⚠️ Atenção: bolsas são comuns em FAPs (FAPEMIG/FAPESP), mas PROIBIDAS na FINEP.",cls:"warn"},
+  pro_labore:{ph:"Ex.: Remuneração de sócio",dica:"🚫 Atenção: pró-labore de sócios e bônus costumam ser proibidos em subvenção pública.",cls:"bad"},
+  obras_civis:{ph:"Ex.: Reforma de sala ou obra",dica:"🚫 Atenção: obras civis e reformas normalmente não podem ser pagas com dinheiro de subvenção.",cls:"bad"},
+  veiculos_mobiliario:{ph:"Ex.: Compra de carro ou móveis de escritório",dica:"🚫 Atenção: compra de veículos e mobiliário geral costuma ser proibida nos editais.",cls:"bad"},
+  overhead:{ph:"Ex.: Aluguel, luz ou internet do escritório",dica:"🚫 Atenção: despesas fixas gerais da empresa não entram como fomento (use apenas se o edital aceitar como estrutura).",cls:"bad"},
+  marketing_geral:{ph:"Ex.: Anúncios e campanhas comerciais",dica:"🚫 Atenção: marketing e publicidade comercial fora do escopo de P&D costumam ser proibidos.",cls:"bad"}
+};
 var CHECKLIST_GRUPOS=[
   {g:"Elegibilidade",itens:["UF, porte (ROB) e CNAE compatíveis com o edital","TRL atual igual ou superior ao mínimo, com evidência","Certidões negativas válidas na data da submissão","DRE e Balanço dos exercícios exigidos prontos","Sem pendências com a agência e no CADIN"]},
   {g:"Estrutura",itens:["Formulário da linha correta (ex.: Empresarial vs Tríplice Hélice)","Todos os campos obrigatórios preenchidos","Limites de caracteres respeitados em cada campo","Cada critério do barema respondido explicitamente","Pitch ou vídeo incluído, quando pedido no edital"]},
@@ -662,7 +738,37 @@ function renderCampos(){
   }
 }
 
+function parseValorBR(str){
+  var limpo=String(str||"").replace(/[^\d.,]/g,"").trim();
+  if(!limpo)return 0;
+  // Se tiver vírgula e ponto (ex: 40.000,50), ponto é milhar e vírgula é decimal
+  if(limpo.indexOf(",")>=0){
+    limpo=limpo.replace(/\./g,"").replace(",",".");
+  }else if(/^\d{1,3}(\.\d{3})+$/.test(limpo)){
+    // Padrão brasileiro de milhar sem centavos (ex: 40.000 ou 1.200.000)
+    limpo=limpo.replace(/\./g,"");
+  }
+  var n=Number(limpo);
+  return isFinite(n)&&n>0?n:0;
+}
+
+function atualizarDicaRubrica(){
+  var rub=$("o-rubrica").value;
+  var info=RUBRICAS_DICA[rub]||{ph:"Descreva rapidamente este gasto",dica:"💡 Informe o valor total previsto para esta despesa durante todo o projeto."};
+  var el=$("o-dica-rubrica");
+  var cls=info.cls||"";
+  var msg=info.dica;
+  if(rub==="bolsas"&&estado.agencia==="finep"){
+    cls="bad";
+    msg="🚫 PROIBIDO NA FINEP: a FINEP não aceita bolsas. Use 'Equipe técnica (CLT)' ou 'Universidade / ICT'.";
+  }
+  el.className="orc-dica"+(cls?" "+cls:"");
+  el.textContent=msg;
+  $("o-desc").placeholder=info.ph;
+}
+
 function renderOrcamento(){
+  atualizarDicaRubrica();
   var f=0,cf=0,ce=0;
   var alertas=[];
   var temIctOrc=false;
@@ -682,27 +788,28 @@ function renderOrcamento(){
     if(estado.agencia==="finep"&&it.rubrica==="equipamentos"&&v>=100000){
       alertas.push({cls:"warn",msg:'🟡 FINEP: equipamento "'+it.descricao+'" ('+brl(v)+') acima de R$ 100 mil exige justificativa técnica dedicada.'});
     }
-    if(!String(it.etapa||"").trim()){
-      alertas.push({cls:"warn",msg:'🟡 Item "'+it.descricao+'" sem etapa do cronograma vinculada.'});
-    }
-    return '<tr><td>'+esc(RUBRICAS_LBL[it.rubrica]||it.rubrica)+'</td><td>'+esc(it.descricao)+'</td><td>'+esc(it.etapa||"—")+'</td><td>'+esc(FONTES_LBL[it.fonte]||it.fonte)+'</td><td class="num"><strong>'+brl(v)+'</strong></td><td class="no-print"><button type="button" class="btn sm btn-del-orc" data-del="'+idx+'">✕</button></td></tr>';
+    var pillCls=it.fonte==="fomento"?"fom":it.fonte==="contrapartida_fin"?"cfin":"ceco";
+    return '<tr><td><strong>'+esc(RUBRICAS_LBL[it.rubrica]||it.rubrica)+'</strong></td><td>'+esc(it.descricao)+'</td><td style="font-size:.8rem;color:var(--mute)">'+esc(it.etapa||"Todo o projeto")+'</td><td><span class="fonte-pill '+pillCls+'">'+esc(FONTES_LBL[it.fonte]||it.fonte)+'</span></td><td class="num"><strong>'+brl(v)+'</strong></td><td class="no-print"><button type="button" class="btn sm btn-del-orc" data-del="'+idx+'" title="Remover gasto">✕</button></td></tr>';
   }).join("");
   var tot=f+cf+ce,pct=tot>0?(((cf+ce)/tot)*100):0;
   $("k-fomento").textContent=brl(f);
   $("k-cfin").textContent=brl(cf);
   $("k-ceco").textContent=brl(ce);
-  $("k-total").textContent=brl(tot)+" ("+pct.toFixed(1)+"%)";
+  $("k-total").textContent=brl(tot);
+  if($("k-pct-sub"))$("k-pct-sub").textContent=tot>0?("Contrapartida: "+pct.toFixed(1)+"% do total"):"Contrapartida total da empresa";
   if((estado.tem_ict||estado.agencia==="fapemig_triplice"||estado.agencia==="embrapii")&&!temIctOrc){
-    alertas.push({cls:"bad",msg:"🔴 Você marcou parceria com Universidade/ICT, mas ainda não lançou nenhum custo de Serviços de ICT no orçamento."});
+    alertas.push({cls:"bad",msg:"🔴 Falta lançar o custo da Universidade/ICT: escolha 'Universidade / ICT / Consultoria técnica' no campo '1. Tipo de gasto' e adicione o valor."});
   }
   if(estado.agencia==="embrapii"&&tot>0&&cf<=0){
-    alertas.push({cls:"bad",msg:"🔴 Na EMBRAPII, a empresa precisa entrar com uma parte de contrapartida em dinheiro novo."});
+    alertas.push({cls:"bad",msg:"🔴 Na EMBRAPII, falta a contrapartida em dinheiro da empresa: lance ao menos 1 gasto escolhendo '💵 Minha empresa — em dinheiro' no campo '2. Quem paga este gasto?'."});
   }
   if(tot>0&&ehSubvencao&&pct<5){
-    alertas.push({cls:"warn",msg:"🟡 Contrapartida em "+pct.toFixed(1)+"% — confira o percentual mínimo exigido no edital (normalmente 5% a 10% para pequenas empresas e até 50% para grandes)."});
+    var sugestao=Math.ceil((tot*0.1)/1000)*1000;
+    alertas.push({cls:"warn",msg:"🟡 Contrapartida atual está em "+pct.toFixed(1)+"% (o normal em editais é 5% a 10% para pequenas empresas). Para ajustar: lance um gasto escolhendo '💵 Minha empresa — em dinheiro' ou '🏢 estrutura/horas' no campo 2 (ex.: a partir de "+brl(sugestao)+")."});
   }
   $("orc-alertas").innerHTML=alertas.map(function(a){return '<div class="al '+a.cls+'">'+esc(a.msg)+'</div>'}).join("");
-  $("orc-tbody").innerHTML=rows||'<tr><td colspan="6" style="text-align:center;color:var(--mute);padding:18px">Nenhum item lançado ainda. Adicione as despesas do projeto acima para validar rubricas e contrapartida.</td></tr>';
+  $("orc-tbody").innerHTML=rows||'<tr><td colspan="6" style="text-align:center;color:var(--mute);padding:20px">Nenhum gasto lançado ainda. Preencha os campos acima ou clique em <strong>✨ Preencher com exemplo</strong> para ver como funciona.</td></tr>';
+  if($("btn-orc-limpar"))$("btn-orc-limpar").hidden=!estado.orcamento.length;
   $("orc-tbody").querySelectorAll("button[data-del]").forEach(function(b){
     b.onclick=function(){
       estado.orcamento.splice(+b.getAttribute("data-del"),1);
@@ -711,11 +818,53 @@ function renderOrcamento(){
   });
 }
 
-$("btn-add-orc").onclick=function(){
-  var rub=$("o-rubrica").value,desc=$("o-desc").value.trim(),et=$("o-etapa").value.trim(),fn=$("o-fonte").value,val=Number($("o-valor").value||0);
-  if(!desc||val<=0){alert("Informe a descrição e um valor maior que zero.");return}
+function adicionarGastoOrcamento(){
+  var err=$("orc-err");
+  var rub=$("o-rubrica").value;
+  var desc=$("o-desc").value.trim()||(RUBRICAS_LBL[rub]||"Despesa do projeto");
+  var et=$("o-etapa").value||"Todo o projeto";
+  var fn=$("o-fonte").value;
+  var val=parseValorBR($("o-valor").value);
+  if(val<=0){
+    err.textContent="Digite o valor em reais no campo '3. Valor total (R$)' — por exemplo: 40.000";
+    err.hidden=false;
+    $("o-valor").focus();
+    return;
+  }
+  err.hidden=true;
   estado.orcamento.push({rubrica:rub,descricao:desc,etapa:et,fonte:fn,valor:val});
   $("o-desc").value="";$("o-valor").value="";
+  salvarEstado();renderOrcamento();
+  $("o-valor").focus();
+}
+
+$("o-rubrica").addEventListener("change",atualizarDicaRubrica);
+$("o-valor").addEventListener("blur",function(){
+  var v=parseValorBR(this.value);
+  if(v>0)this.value=v.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2});
+});
+$("o-valor").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();adicionarGastoOrcamento()}});
+$("o-desc").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();adicionarGastoOrcamento()}});
+$("btn-add-orc").onclick=adicionarGastoOrcamento;
+$("btn-orc-exemplo").onclick=function(){
+  var exemplos=[
+    {rubrica:"equipe",descricao:"2 desenvolvedores CLT dedicados (12 meses)",etapa:"Todo o projeto",fonte:"fomento",valor:180000},
+    {rubrica:"software",descricao:"Servidores em nuvem e licenças técnicas",etapa:"Etapa 2 — Protótipo e Testes",fonte:"fomento",valor:24000},
+    {rubrica:"equipe",descricao:"Horas da equipe técnica atual da startup",etapa:"Todo o projeto",fonte:"contrapartida_eco",valor:36000}
+  ];
+  if(estado.tem_ict||estado.agencia==="fapemig_triplice"||estado.agencia==="embrapii"){
+    exemplos.splice(1,0,{rubrica:"servicos_ict",descricao:"Laboratório parceiro da Universidade (validação)",etapa:"Etapa 2 — Protótipo e Testes",fonte:"fomento",valor:60000});
+  }
+  if(estado.agencia==="embrapii"){
+    exemplos.push({rubrica:"servicos_ict",descricao:"Aporte financeiro da empresa na Unidade EMBRAPII",etapa:"Etapa 1 — Pesquisa e Arquitetura",fonte:"contrapartida_fin",valor:30000});
+  }
+  estado.orcamento=estado.orcamento.concat(exemplos);
+  $("orc-err").hidden=true;
+  salvarEstado();renderOrcamento();
+};
+$("btn-orc-limpar").onclick=function(){
+  if(!confirm("Remover todos os gastos lançados no orçamento?"))return;
+  estado.orcamento=[];
   salvarEstado();renderOrcamento();
 };
 
