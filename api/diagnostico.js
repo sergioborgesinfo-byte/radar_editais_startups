@@ -15,9 +15,10 @@ const GEMINI_MODELS = [
 ];
 const GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
 const OPENROUTER_MODELS = [
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "google/gemma-3-27b-it:free",
-  "qwen/qwen3-32b:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "google/gemma-4-31b-it:free",
+  "openrouter/free",
+  "nvidia/nemotron-3.5-lightning:free",
 ];
 
 function norm(s) {
@@ -462,8 +463,8 @@ module.exports = async function handler(req, res) {
       }
     };
     await tentar(chamarGroq, process.env.GROQ_API_KEY);
-    await tentar(chamarGemini, process.env.GEMINI_API_KEY);
     await tentar(chamarOpenRouter, process.env.OPENROUTER_API_KEY);
+    await tentar(chamarGemini, process.env.GEMINI_API_KEY);
     await tentar(chamarAnthropic, process.env.ANTHROPIC_API_KEY);
     if (!resultado) {
       resultado = diagnosticoDeterministico(projeto, edital);

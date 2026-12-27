@@ -15,9 +15,10 @@ const GEMINI_MODELS = [
 ];
 const GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
 const OPENROUTER_MODELS = [
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "google/gemma-3-27b-it:free",
-  "qwen/qwen3-32b:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "google/gemma-4-31b-it:free",
+  "openrouter/free",
+  "nvidia/nemotron-3.5-lightning:free",
 ];
 
 function norm(s) {
@@ -364,7 +365,7 @@ async function chamarGemini(prompt, chave) {
   return null;
 }
 
-async function chamarOpenAICompat(endpoint, modelos, prompt, chave, extraHeaders, useJsonFormat) {
+async function chamarOpenAICompat(endpoint, modelos, prompt, chave, extraHeaders, useJsonFormat, errosLog) {
   for (const modelo of modelos) {
     try {
       const body = {
@@ -381,38 +382,46 @@ async function chamarOpenAICompat(endpoint, modelos, prompt, chave, extraHeaders
         ),
         body: JSON.stringify(body),
       });
-      if (!r.ok) continue;
+      if (!r.ok) {
+        let msg = "";
+        try { msg = (await r.text()).slice(0, 120); } catch {}
+        if (errosLog) errosLog.push(`${modelo}:HTTP_${r.status}${msg ? ":" + msg : ""}`);
+        continue;
+      }
       const data = await r.json();
       const txt = data?.choices?.[0]?.message?.content || "";
       const limpo = txt.replace(/^```(?:json)?|```$/gm, "").trim();
       const m = limpo.match(/\{[\s\S]*\}/);
       return JSON.parse(m ? m[0] : limpo);
-    } catch {
+    } catch (e) {
+      if (errosLog) errosLog.push(`${modelo}:ERR:${String(e.message || e).slice(0, 60)}`);
       continue;
     }
   }
   return null;
 }
 
-async function chamarGroq(prompt, chave) {
+async function chamarGroq(prompt, chave, errosLog) {
   return chamarOpenAICompat(
     "https://api.groq.com/openai/v1/chat/completions",
     GROQ_MODELS,
     prompt,
     chave,
     null,
-    true
+    true,
+    errosLog
   );
 }
 
-async function chamarOpenRouter(prompt, chave) {
+async function chamarOpenRouter(prompt, chave, errosLog) {
   return chamarOpenAICompat(
     "https://openrouter.ai/api/v1/chat/completions",
     OPENROUTER_MODELS,
     prompt,
     chave,
     { "HTTP-Referer": "https://radareditaisstartups-docs.vercel.app", "X-Title": "Radar Editais" },
-    false
+    false,
+    errosLog
   );
 }
 
@@ -479,24 +488,27 @@ module.exports = async function handler(req, res) {
     const prompt = montarPromptRevisor(body, auditBase);
 
     let revisao = null;
-    const tentar = async (fn, chave) => {
+    const iaDebug = [];
+    const tentar = async (nome, fn, chave) => {
       if (revisao || !chave) return;
-      const bruto = await fn(prompt, chave);
+      const bruto = await fn(prompt, chave, iaDebug);
       if (bruto) {
         try {
           revisao = normalizarAuditoriaIA(bruto, auditBase);
-        } catch {
+          iaDebug.push(`${nome}:OK`);
+        } catch (e) {
+          iaDebug.push(`${nome}:NORM_ERR:${String(e.message || e).slice(0, 60)}`);
           revisao = null;
         }
       }
     };
-    await tentar(chamarGroq, process.env.GROQ_API_KEY);
-    await tentar(chamarGemini, process.env.GEMINI_API_KEY);
-    await tentar(chamarOpenRouter, process.env.OPENROUTER_API_KEY);
-    await tentar(chamarAnthropic, process.env.ANTHROPIC_API_KEY);
+    await tentar("groq", chamarGroq, process.env.GROQ_API_KEY);
+    await tentar("openrouter", chamarOpenRouter, process.env.OPENROUTER_API_KEY);
+    await tentar("gemini", chamarGemini, process.env.GEMINI_API_KEY);
+    await tentar("anthropic", chamarAnthropic, process.env.ANTHROPIC_API_KEY);
     if (!revisao) revisao = auditBase;
 
-    return res.status(200).json({ ok: true, revisado_em: new Date().toISOString(), revisao });
+    return res.status(200).json({ ok: true, revisado_em: new Date().toISOString(), revisao, ia_status: iaDebug });
   } catch (err) {
     return res.status(500).json({ ok: false, erro: "Falha ao revisar proposta.", detalhe: String(err) });
   }

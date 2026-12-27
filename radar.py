@@ -212,9 +212,10 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
 GEMINI_FALLBACKS = ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash")
 GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-8b-instant")
 OPENROUTER_MODELS = (
-    "meta-llama/llama-3.3-70b-instruct:free",
-    "google/gemma-3-27b-it:free",
-    "qwen/qwen3-32b:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "google/gemma-4-31b-it:free",
+    "openrouter/free",
+    "nvidia/nemotron-3.5-lightning:free",
 )
 _ultima_chamada = [0.0]
 _modelos_pausados = {}  # chave_modelo -> timestamp até quando está em cooldown
