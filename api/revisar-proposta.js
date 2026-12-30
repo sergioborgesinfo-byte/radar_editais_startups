@@ -16,8 +16,8 @@ const GEMINI_MODELS = [
 const GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
 const OPENROUTER_MODELS = [
   "openrouter/free",
-  "z-ai/glm-5.3:free",
-  "google/gemma-4-31b-it:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "nvidia/nemotron-3.5-lightning:free",
 ];
 
 function norm(s) {
@@ -526,7 +526,7 @@ module.exports = async function handler(req, res) {
     await tentar("anthropic", chamarAnthropic, process.env.ANTHROPIC_API_KEY);
     if (!revisao) revisao = auditBase;
 
-    return res.status(200).json({ ok: true, revisado_em: new Date().toISOString(), revisao, ia_status: iaDebug });
+    return res.status(200).json({ ok: true, revisado_em: new Date().toISOString(), revisao });
   } catch (err) {
     return res.status(500).json({ ok: false, erro: "Falha ao revisar proposta.", detalhe: String(err) });
   }

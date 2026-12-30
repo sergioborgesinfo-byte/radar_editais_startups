@@ -173,7 +173,12 @@ def para_texto(ctype, conteudo):
 
 
 IGNORAR_URL = re.compile(
-    r"politica[-_]?de[-_]?privacidade|politica[-_]?privacidade|privacidade|termos[-_]?de[-_]?uso|lgpd|cookies|trabalhe[-_]?conosco|fale[-_]?conosco|ouvidoria|login|signin|cadastro|sitemap|wp-login|/feed/?$",
+    r"politica[-_]?de[-_]?privacidade|politica[-_]?privacidade|privacidade|termos[-_]?de[-_]?uso|lgpd|cookies|"
+    r"trabalhe[-_]?conosco|fale[-_]?conosco|ouvidoria|login|signin|cadastro|sitemap|wp-login|/feed/?$|"
+    r"/tag/|/tags/|/author/|/autor/|/page/\d+|/categoria/|/category/|/formulario/|"
+    r"/(?:201\d|202[0-4])/|uploads/(?:201\d|202[0-4])/|"
+    r"resultado[-_]?final|vencedor(?:es|as)?|homologacao|ata[-_]?de[-_]?|extrato[-_]?de[-_]?|"
+    r"rocketreach\.co|instagram\.com|facebook\.com|linkedin\.com",
     re.I,
 )
 
@@ -210,17 +215,18 @@ class IAIndisponivelError(RuntimeError):
 
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
 GEMINI_FALLBACKS = ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash")
+GITHUB_MODELS = ("openai/gpt-4o-mini", "meta/llama-3.3-70b-instruct")
 GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-8b-instant")
 OPENROUTER_MODELS = (
     "openrouter/free",
-    "z-ai/glm-5.3:free",
+    "google/gemma-4-26b-a4b-it:free",
     "google/gemma-4-31b-it:free",
     "nvidia/nemotron-3.5-lightning:free",
 )
 _ultima_chamada = [0.0]
 _modelos_pausados = {}  # chave_modelo -> timestamp até quando está em cooldown
 _ia_chamadas_rodada = [0]
-MAX_IA_CHAMADAS = int(os.getenv("RADAR_MAX_IA_CHAMADAS", "40"))
+MAX_IA_CHAMADAS = int(os.getenv("RADAR_MAX_IA_CHAMADAS", "45"))
 MAX_MINUTOS_RUN = int(os.getenv("RADAR_MAX_MINUTOS", "18"))
 
 
@@ -263,7 +269,7 @@ def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_
                 {"role": "user", "content": user_msg},
             ],
         }
-        if prefixo == "groq":
+        if prefixo in ("groq", "github"):
             corpo["response_format"] = {"type": "json_object"}
         if prefixo == "openrouter":
             corpo["reasoning"] = {"enabled": False}
@@ -307,6 +313,20 @@ def _extrair_openai_compat(endpoint, prefixo, modelos, texto, url, chave, pausa_
             ultimo_erro = f"{prefixo}/{modelo} JSON invalido: {e}"
             continue
     return None, ultimo_erro
+
+
+def extrair_github_models(texto, url, chave):
+    return _extrair_openai_compat(
+        "https://models.github.ai/inference/chat/completions",
+        "github",
+        GITHUB_MODELS,
+        texto,
+        url,
+        chave,
+        pausa_seg=2.5,
+        max_chars=16000,
+        extra_headers={"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
+    )
 
 
 def extrair_groq(texto, url, chave):
@@ -391,7 +411,7 @@ def extrair_gemini(texto, url, chave):
 
 
 def _chaves_ia_configuradas():
-    return any(os.getenv(k) for k in ("GROQ_API_KEY", "OPENROUTER_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"))
+    return any(os.getenv(k) for k in ("GITHUB_TOKEN", "GROQ_API_KEY", "OPENROUTER_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"))
 
 
 def extrair(texto, url):
@@ -400,7 +420,15 @@ def extrair(texto, url):
     _ia_chamadas_rodada[0] += 1
 
     erros = []
-    # Ordem voltada a custo zero: Groq (1.000/dia grátis) -> OpenRouter (:free) -> Gemini (free) -> Anthropic
+    # Ordem 100% gratuita: GitHub Models (150/dia no Actions) -> Groq -> OpenRouter (:free) -> Gemini -> Anthropic
+    chave_gh = os.getenv("GITHUB_TOKEN")
+    if chave_gh:
+        res, err = extrair_github_models(texto, url, chave_gh)
+        if res is not None:
+            return res
+        if err:
+            erros.append(err)
+
     chave_groq = os.getenv("GROQ_API_KEY")
     if chave_groq:
         res, err = extrair_groq(texto, url, chave_groq)
@@ -785,11 +813,13 @@ def busca_aberta(con, cfg, total, limite_consultas=None, prazo_fim=None):
     ordem = sorted(ba.get("consultas", []), key=lambda c: feitas.get(c, ""))
     visitadas = set()
     qtd = limite_consultas if limite_consultas is not None else ba.get("por_execucao", 6)
+    hoje_dt = agora().date()
+    ano_busca = hoje_dt.year + 1 if hoje_dt.month == 12 else hoje_dt.year
     for modelo in ordem[:qtd]:
         if prazo_fim and time.monotonic() >= prazo_fim:
             print("⏱️ Tempo máximo da rodada atingido na busca aberta; continuaremos na próxima execução.")
             break
-        consulta = modelo.replace("{ano}", str(agora().date().year))
+        consulta = modelo.replace("{ano}", str(ano_busca))
         print(f"Busca aberta: {consulta}")
         try:
             urls = buscar_aberta(consulta, min(ba.get("resultados", 5), 6), chave)
@@ -922,10 +952,33 @@ def fontes_descobertas(con):
     return fontes
 
 
-def _selecionar_rodizio(con, itens, chave_fn, limite):
+_FONTES_ALTA_PRIORIDADE = re.compile(
+    r"finep|fapemig|fapesp|faperj|fapesc|fapes\.es|fap\.df|fapeam|fapesq|facepe|fapergs|fapesb|funcap|fara\.pr|fapeg|"
+    r"sebraestartups|sebrae\.com|embrapii|inovativa|gov\.br/desafios|enap\.gov|gov\.br/memp|gov\.br/mcti|abdi\.com|"
+    r"portaldaindustria|bnb\.gov|prosas\.com|embrapa\.br|cemig\.com|ufjf\.br/critt|hubgoias|startupsc|acate\.com",
+    re.I,
+)
+_FONTES_BAIXA_PRIORIDADE = re.compile(r"capitaai|alertaeditais|meufomento|stratago|seteia|santotech", re.I)
+
+
+def _prioridade_fonte(item):
+    url = str(item.get("url") or "")
+    if _FONTES_BAIXA_PRIORIDADE.search(url):
+        return 2
+    if _FONTES_ALTA_PRIORIDADE.search(url):
+        return 0
+    return 1
+
+
+def _selecionar_rodizio(con, itens, chave_fn, limite, priorizar=False):
     con.execute("CREATE TABLE IF NOT EXISTS rodizio_fontes(chave TEXT PRIMARY KEY, visto_em TEXT)")
     vistos = dict(con.execute("SELECT chave, visto_em FROM rodizio_fontes"))
-    ordenados = sorted(itens, key=lambda x: (vistos.get(chave_fn(x), ""), chave_fn(x)))
+    # Prioriza fontes nunca visitadas na ordem de rendimento (oficiais -> hubs -> agregadores), depois as mais antigas
+    def ordem(x):
+        v = vistos.get(chave_fn(x), "")
+        prio = _prioridade_fonte(x) if priorizar else 1
+        return (0 if not v else 1, prio if not v else 0, v, prio, chave_fn(x))
+    ordenados = sorted(itens, key=ordem)
     return ordenados[:limite]
 
 
@@ -939,7 +992,7 @@ def _marcar_rodizio(con, chave_item):
 
 def cmd_run(args):
     if not _chaves_ia_configuradas():
-        raise RuntimeError("Configure GROQ_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY ou ANTHROPIC_API_KEY antes da coleta")
+        raise RuntimeError("Configure GITHUB_TOKEN, GROQ_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY ou ANTHROPIC_API_KEY antes da coleta")
     con = conectar()
     with open(args.fontes, encoding="utf-8") as f:
         cfg = json.load(f)
@@ -948,63 +1001,71 @@ def cmd_run(args):
     prazo_fim = time.monotonic() + MAX_MINUTOS_RUN * 60
     total = {"novo": 0, "atualizado": 0, "ignorado": 0, "erro": 0}
 
-    max_fontes = int(os.getenv("RADAR_FONTES_POR_RODADA", "14"))
-    max_progs = int(os.getenv("RADAR_PROGRAMAS_POR_RODADA", "6"))
-    max_buscas = int(os.getenv("RADAR_BUSCAS_POR_RODADA", "4"))
-    max_links_teto = int(os.getenv("RADAR_MAX_LINKS_POR_FONTE", "18"))
+    max_fontes = int(os.getenv("RADAR_FONTES_POR_RODADA", "10"))
+    max_progs = int(os.getenv("RADAR_PROGRAMAS_POR_RODADA", "4"))
+    max_buscas = int(os.getenv("RADAR_BUSCAS_POR_RODADA", "3"))
+    max_links_teto = int(os.getenv("RADAR_MAX_LINKS_POR_FONTE", "6"))
+    teto_ia_fontes = max(10, int(MAX_IA_CHAMADAS * 0.65))
+    teto_ia_progs = max(teto_ia_fontes + 5, int(MAX_IA_CHAMADAS * 0.85))
 
     fontes_ativas = [x for x in cfg.get("fontes", []) if x.get("ativo", True)]
     progs_ativos = [x for x in cfg.get("programas", []) if x.get("ativo", True)]
-    lote_fontes = _selecionar_rodizio(con, fontes_ativas, lambda x: "fonte:" + str(x.get("url") or x.get("nome")), max_fontes)
-    lote_progs = _selecionar_rodizio(con, progs_ativos, lambda x: "prog:" + str(x.get("nome")), max_progs)
+    lote_fontes = _selecionar_rodizio(con, fontes_ativas, lambda x: "fonte:" + str(x.get("url") or x.get("nome")), max_fontes, priorizar=True)
+    lote_progs = _selecionar_rodizio(con, progs_ativos, lambda x: "prog:" + str(x.get("nome")), max_progs, priorizar=False)
 
-    print(f"Rodízio desta execução: {len(lote_fontes)}/{len(fontes_ativas)} fontes, {len(lote_progs)}/{len(progs_ativos)} programas, {max_buscas} buscas abertas (teto: {MAX_MINUTOS_RUN} min, {MAX_IA_CHAMADAS} chamadas IA).")
+    print(f"Rodízio desta execução: {len(lote_fontes)}/{len(fontes_ativas)} fontes (até {max_links_teto} links/fonte), {len(lote_progs)}/{len(progs_ativos)} programas, {max_buscas} buscas abertas (teto: {MAX_MINUTOS_RUN} min, {MAX_IA_CHAMADAS} chamadas IA).")
 
     try:
         for fonte in lote_fontes:
-            if time.monotonic() >= prazo_fim:
-                print("⏱️ Tempo máximo da rodada atingido nas fontes; encerrando sem timeout.")
+            if time.monotonic() >= prazo_fim or _ia_chamadas_rodada[0] >= teto_ia_fontes:
+                print("⏱️ Orçamento da etapa de fontes atingido; avançando para programas e busca aberta.")
                 break
+            chave_f = "fonte:" + str(fonte.get("url") or fonte.get("nome"))
             print(f"Fonte: {fonte['nome']}")
             fonte_lote = dict(fonte)
             if fonte_lote.get("tipo") != "pagina":
-                fonte_lote["max_links"] = min(int(fonte_lote.get("max_links") or 20), max_links_teto)
+                fonte_lote["max_links"] = min(int(fonte_lote.get("max_links") or 10), max_links_teto)
             try:
                 urls = candidatos(fonte_lote)
             except Exception as e:
                 print(f"  erro ao listar: {e}")
                 total["erro"] += 1
-                _marcar_rodizio(con, "fonte:" + str(fonte.get("url") or fonte.get("nome")))
+                _marcar_rodizio(con, chave_f)
                 continue
-            for url in urls:
-                if time.monotonic() >= prazo_fim:
-                    break
-                processar_url(con, fonte["nome"], url, total)
-            _marcar_rodizio(con, "fonte:" + str(fonte.get("url") or fonte.get("nome")))
+            try:
+                for url in urls:
+                    if time.monotonic() >= prazo_fim or _ia_chamadas_rodada[0] >= teto_ia_fontes:
+                        break
+                    processar_url(con, fonte["nome"], url, total)
+            finally:
+                _marcar_rodizio(con, chave_f)
 
         for prog in lote_progs:
-            if time.monotonic() >= prazo_fim:
-                print("⏱️ Tempo máximo da rodada atingido nos programas; encerrando sem timeout.")
+            if time.monotonic() >= prazo_fim or _ia_chamadas_rodada[0] >= teto_ia_progs:
+                print("⏱️ Orçamento da etapa de programas atingido; avançando para busca aberta.")
                 break
+            chave_p = "prog:" + str(prog.get("nome"))
             print(f"Programa: {prog['nome']}")
-            for base in urls_programa(con, prog):
-                if time.monotonic() >= prazo_fim:
-                    break
-                try:
-                    urls = candidatos({"url": base, "tipo": "listagem", "max_links": 3})
-                except Exception as e:
-                    print(f"  erro ao abrir {base}: {e}")
-                    total["erro"] += 1
-                    continue
-                for url in urls:
-                    if time.monotonic() >= prazo_fim:
+            try:
+                for base in urls_programa(con, prog):
+                    if time.monotonic() >= prazo_fim or _ia_chamadas_rodada[0] >= teto_ia_progs:
                         break
-                    processar_url(con, prog["nome"], url, total)
-            _marcar_rodizio(con, "prog:" + str(prog.get("nome")))
+                    try:
+                        urls = candidatos({"url": base, "tipo": "listagem", "max_links": 2})
+                    except Exception as e:
+                        print(f"  erro ao abrir {base}: {e}")
+                        total["erro"] += 1
+                        continue
+                    for url in urls:
+                        if time.monotonic() >= prazo_fim or _ia_chamadas_rodada[0] >= teto_ia_progs:
+                            break
+                        processar_url(con, prog["nome"], url, total)
+            finally:
+                _marcar_rodizio(con, chave_p)
 
-        if time.monotonic() < prazo_fim:
+        if time.monotonic() < prazo_fim and _ia_chamadas_rodada[0] < MAX_IA_CHAMADAS:
             busca_aberta(con, cfg, total, limite_consultas=max_buscas, prazo_fim=prazo_fim)
-        if time.monotonic() < prazo_fim:
+        if time.monotonic() < prazo_fim and _ia_chamadas_rodada[0] < MAX_IA_CHAMADAS:
             reconferir(sys.modules[__name__], con, total)
     except IAIndisponivelError as e:
         print(f"⏸️ {e} — encerrando coleta de IA sem travar o workflow.")

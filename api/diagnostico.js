@@ -16,8 +16,8 @@ const GEMINI_MODELS = [
 const GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
 const OPENROUTER_MODELS = [
   "openrouter/free",
-  "z-ai/glm-5.3:free",
-  "google/gemma-4-31b-it:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "nvidia/nemotron-3.5-lightning:free",
 ];
 
 function norm(s) {

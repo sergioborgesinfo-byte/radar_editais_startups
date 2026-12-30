@@ -266,6 +266,13 @@ def exportar():
 
     for row in rows:
         e = dict(row)
+        url_l = (e.get('url') or '').lower()
+        tit_norm = normalizar(e.get('titulo'))
+        # Ignora páginas genéricas de agregadores/listagens ou resultados que não são editais individuais
+        if re.search(r"capitaai\.com\.br/editais-abertos|alertaeditais\.com\.br/?$|meufomento\.com\.br/editais/?$", url_l):
+            continue
+        if re.search(r"^(?:editais (?:abertos |culturais )?para|editais culturais abertos|resultado da \d|lista de editais)", tit_norm):
+            continue
         if ano_antigo_detectado(e, hoje.year, titulos_vencidos):
             continue
 

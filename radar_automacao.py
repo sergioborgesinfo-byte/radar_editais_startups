@@ -165,11 +165,26 @@ def _literal(r, trecho, texto):
     return isinstance(trecho, str) and bool(trecho.strip()) and r.norm(trecho) in r.norm(texto)
 
 
+AGREGADORES_NAO_OFICIAIS = (
+    "capitaai.com.br", "alertaeditais.com.br", "meufomento.com.br",
+    "stratago.com.br", "seteia.com.br", "santotech.com.br",
+)
+TITULO_LISTAGEM_RE = re.compile(
+    r"^(?:editais?\s+(?:abertos?|culturais?|para\s+projetos)|lista\s+de\s+editais|resultado\s+(?:da|do|final|parcial)|"
+    r"homologacao|concluidas?\s+visitas)",
+    re.I,
+)
+
+
 def _responsavel(r, url, d, texto):
     if d.get("fonte_responsavel") is not True:
         return False
+    h = host(url)
+    if any(h == ag or h.endswith("." + ag) for ag in AGREGADORES_NAO_OFICIAIS):
+        return False
+    if TITULO_LISTAGEM_RE.search(normalizar(d.get("titulo"))):
+        return False
     if not institucional(url):
-        h = host(url)
         genericos = {"instituto", "fundacao", "programa", "startup", "startups", "aceleradora", "incubadora", "brasil", "universidade", "inovacao", "tecnologia", "grupo", "centro"}
         marcas = [x for x in normalizar(d.get("orgao")).split() if len(x)>=6 and x not in genericos]
         # Novas instituições podem entrar sem cadastro prévio quando a marca
@@ -179,7 +194,7 @@ def _responsavel(r, url, d, texto):
             return False
     if not _literal(r, d.get("trecho_responsavel"), texto):
         return False
-    orgao, h = normalizar(d.get("orgao")), host(url)
+    orgao = normalizar(d.get("orgao"))
     # Não aceitar apresentações de terceiros como documentos dessas instituições.
     for nome, dominio in (("finep", "finep.gov.br"), ("ifrn", "ifrn.edu.br"), ("ifmg", "ifmg.edu.br")):
         if nome in orgao.split() and not (h == dominio or h.endswith("." + dominio)):
@@ -251,8 +266,11 @@ def _resolver(r, con, url, d, total, ctype=None, conteudo=None):
 def abertura_explicita(trecho):
     s = normalizar(trecho)
     return bool(re.search(
-        r"(?:pre )?inscric(?:oes|ao) (?:estao |esta )?abert|candidaturas (?:estao )?abertas|"
-        r"recebendo (?:novas )?(?:propostas|inscricoes|candidaturas)|applications (?:are )?open|apply now", s
+        r"(?:pre )?inscric(?:oes|ao) (?:estao |esta )?abert|"
+        r"inscric(?:oes|ao)(?: [a-z]+){0,2} em fluxo continuo|"
+        r"candidaturas (?:estao )?abertas|"
+        r"recebendo (?:novas )?(?:propostas|inscricoes|candidaturas)|"
+        r"applications (?:are )?open|apply now", s
     )) and not re.search(r"encerrad|em breve|newsletter|pre inscri|pre cadastro|lista de espera", s)
 
 
@@ -290,7 +308,7 @@ def processar(r, con, nome, url, total, resolver=True):
                     pass
         d = r.conferir_resposta(r.extrair(texto, url))
         publico = d.get("publico_startup") is True and _literal(r, d.get("trecho_publico"), texto)
-        if d.get("e_edital") is not True or not publico:
+        if d.get("e_edital") is not True or not publico or TITULO_LISTAGEM_RE.search(normalizar(d.get("titulo"))):
             con.execute("INSERT OR REPLACE INTO paginas VALUES(?,?,?)", (url, h, r._agora().isoformat()))
             _pendente(con, url, "Público startup não comprovado", d)
             total["descartado"] = total.get("descartado", 0) + 1
